@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>noticed. your work, kept</title>
+<meta name="description" content="Noticed keeps a record of your work, one line at a time, and turns it into what you need next: a resume, a post, a self review, or a work test score a hiring manager can open.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<style>{{CSS}}</style>
+</head>
+<body data-tone="dark">
+<div id="prog"></div>
+
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="room">
+    <div class="dotsbg"></div>
+    <div class="backwall"></div>
+    <div class="rules" id="rules"></div>
+    <div class="floor"></div>
+  </div>
+  <canvas id="cloud"></canvas>
+  <div class="plinth"></div>
+  <h2 class="wordmark" id="wordmark"></h2>
+  <div class="pills" id="pills"></div>
+</div>
+
+<div class="hud" id="hud">
+  <header class="top">
+    <a class="home-mark" href="#/">noticed<b>.</b></a>
+    <nav class="contacts" aria-label="Sections">
+      <a href="#/test">Work test</a>
+      <a href="#/hiring">Hiring</a>
+      <a href="#" id="goStart">Start</a>
+    </nav>
+  </header>
+  <div class="panel left" id="pLeft" aria-live="polite"></div>
+  <div class="panel right" id="pRight"></div>
+  <a class="cue" id="cue" href="#"><span id="cueText">Next</span><i aria-hidden="true">&darr;</i></a>
+  <nav class="hud-rail rail" id="rail" aria-label="Chapters"></nav>
+</div>
+
+<div id="space" aria-hidden="true"></div>
+
+<main id="app">
+
+<div class="view" id="view-home" hidden>
+  <h1 class="sr">noticed. your work, kept. Then turned into the next thing.</h1>
+</div>
+<!-- ============ TEST ============ -->
+<div class="view" id="view-test" hidden>
+  <div class="testbar" id="testbar">
+    <div class="wrap testbar-in">
+      <span class="part" id="partLabel">Part 1 of 3 &nbsp;/&nbsp; the call</span>
+      <span class="clock" id="clock"><i></i><span id="clockText">20:00</span></span>
+    </div>
+    <div class="rail"><i id="railFill"></i></div>
+  </div>
+
+  <div class="wrap qwrap">
+    <div id="intro" hidden>
+      <p class="eyebrow"><i></i>Round 1 Pass &nbsp;/&nbsp; entry level sales</p>
+      <h1 style="font-size:clamp(2rem,6vw,3.2rem);max-width:20ch;margin-top:20px">Ten questions. Twenty minutes. One attempt.</h1>
+      <p class="lead" style="margin-top:20px">This is the work, not general aptitude. You will open a cold call, write the follow up email, and answer two objections. Answer as you would on a real call, in plain words.</p>
+      <ul class="free-list" style="max-width:560px;margin-top:24px">
+        <li><span class="y">1</span><span>Six of the ten are a choice. Pick the one you would actually say.</span></li>
+        <li><span class="y">2</span><span>Four ask you to write. Short is better than polished.</span></li>
+        <li><span class="y">3</span><span>The clock runs once. At zero the test submits what you have.</span></li>
+      </ul>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startBtn" type="button">Start the clock</button>
+        <a class="btn btn-ghost" href="#/">Not yet</a>
+      </div>
+      <p class="small" style="margin-top:20px;max-width:52ch">Your answers stay in this browser. Nothing is sent to a server in this prototype.</p>
+    </div>
+
+    <div id="qbox" hidden>
+      <div class="qblock" id="qblock">
+        <div class="qmeta">
+          <span class="num" id="qNum">01</span>
+          <span class="of" id="qOf">/ 10</span>
+          <span class="what" id="qWhat">Opening</span>
+        </div>
+        <h2 class="qtext" id="qText" aria-live="polite"></h2>
+        <p class="qnote" id="qNote"></p>
+        <div class="opts" id="opts" role="group" aria-labelledby="qText"></div>
+        <div id="writeWrap" hidden>
+          <label class="sr" for="writeBox">Your answer</label>
+          <textarea class="answer" id="writeBox" placeholder="Write it the way you would say it."></textarea>
+          <div class="hintline"><span id="writeHint">Plain words. Short is fine.</span><span id="wordCount">0 words</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="qfoot" id="qfoot" hidden>
+    <div class="qfoot-in">
+      <span class="hint" id="footHint">Pick one, then press enter</span>
+      <button class="btn btn-primary" id="nextBtn" type="button">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ RESULT ============ -->
+<div class="view" id="view-result" hidden>
+  <div class="wrap">
+    <div class="score-hero">
+      <div>
+        <p class="eyebrow"><i></i>Round 1 Pass &nbsp;/&nbsp; your result</p>
+        <div class="score-figure" style="margin-top:20px">
+          <span class="score-big" id="scoreNum">0</span>
+          <span class="score-of">out of 100</span>
+        </div>
+        <span class="pass" id="passBadge"><i></i><span id="passText">Bar is 70</span></span>
+        <div class="scale" id="scoreScale" aria-hidden="true">
+          <span class="track"></span>
+          <span class="fill" id="scaleFill"></span>
+          <span class="mark" id="scaleMark" style="left:70%"></span>
+          <span class="markbar" id="scaleMarkLabel" style="left:70%">bar 70</span>
+          <span class="dot" id="scaleDot"></span>
+        </div>
+      </div>
+      <div>
+        <p class="verdict" id="verdictLine">Your result is loading.</p>
+        <p class="small" id="meaningLine" style="margin-top:14px;max-width:44ch"></p>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn-primary" href="#jobs">Find real jobs and apply now</a>
+          <button class="btn" id="againBtn" type="button">Take it again</button>
+        </div>
+      </div>
+    </div>
+
+    <section style="padding-top:clamp(26px,4vw,40px)">
+      <div class="sec-head" style="margin-bottom:20px">
+        <div>
+          <p class="eyebrow"><i></i>The breakdown</p>
+          <h2 style="margin-top:14px;font-size:clamp(1.35rem,3vw,1.9rem)">Where the points went.</h2>
+        </div>
+        <p class="small" style="max-width:34ch">The bar is 70. Each part is scored on what a real sales conversation needs, not on fancy English.</p>
+      </div>
+      <div class="parts" id="partsBox"></div>
+    </section>
+
+    <section style="padding-top:clamp(26px,4vw,40px)">
+      <div class="sec-head" style="margin-bottom:20px">
+        <div>
+          <p class="eyebrow"><i></i>Question by question</p>
+          <h2 style="margin-top:14px;font-size:clamp(1.35rem,3vw,1.9rem)">What each question tested.</h2>
+        </div>
+      </div>
+      <ul class="skill-list" id="skillBox"></ul>
+    </section>
+
+    <section style="padding-top:clamp(26px,4vw,40px)">
+      <div class="fix rv" id="fixBox">
+        <p class="mono">One thing to fix</p>
+        <p id="fixText"></p>
+      </div>
+    </section>
+
+    <section id="jobs" style="padding-top:clamp(26px,4vw,40px)">
+      <div class="sec-head" style="margin-bottom:20px">
+        <div>
+          <p class="eyebrow"><i></i>Find and apply &nbsp;/&nbsp; free</p>
+          <h2 style="margin-top:14px;font-size:clamp(1.35rem,3vw,1.9rem)">Real jobs, real posts.</h2>
+        </div>
+        <p class="small" style="max-width:36ch">These open a filled in search on LinkedIn. We do not host listings and we do not read them. You apply on the real post.</p>
+      </div>
+      <div class="jobs" id="jobsBox"></div>
+      <p class="small" style="margin-top:18px;max-width:58ch">Never pay anyone to apply for a job. If a post asks for money, it is not a job.</p>
+    </section>
+
+    <section style="padding-top:clamp(26px,4vw,40px)">
+      <div class="promise" style="border-bottom:0">
+        <strong>Your work goes on the Friday shortlist.</strong>
+        <p class="small" style="max-width:56ch">Hiring managers who agreed to look get the tested people every Friday, with the call opening and the writing attached. Your phone number reaches them only after you say yes.</p>
+        <p class="small" style="max-width:56ch">We do not guarantee a job. And you never pay a placement fee.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ============ HIRING ============ -->
+<div class="view" id="view-hiring" hidden>
+  <div class="wrap" style="padding-top:clamp(30px,5vw,60px)">
+    <p class="eyebrow"><i></i>Company view &nbsp;/&nbsp; Friday shortlist</p>
+    <h1 style="font-size:clamp(2.1rem,6vw,3.6rem);max-width:18ch;margin-top:20px">Five tested people. No resumes.</h1>
+    <p class="lead" style="margin-top:20px;max-width:46ch">Everyone here took the same work test this week. The score is the test. The reason is what the test heard in their call and their writing.</p>
+    <div class="stats rv" style="margin-top:clamp(24px,4vw,36px)">
+      <div><b>5</b><span>tested this week</span></div>
+      <div><b>70</b><span>the bar to appear</span></div>
+      <div><b>3</b><span>parts scored</span></div>
+      <div><b>Fri</b><span>shortlist day</span></div>
+    </div>
+
+    <section style="margin-top:clamp(28px,5vw,48px);padding-top:0;border-top:0">
+      <div class="sec-head" style="margin-bottom:18px">
+        <div>
+          <p class="eyebrow"><i></i>Ranked by score</p>
+          <h2 style="margin-top:14px;font-size:clamp(1.35rem,3vw,1.9rem)">This week.</h2>
+        </div>
+        <p class="small" style="max-width:38ch">Sample candidates for this prototype. Every name, score and line below is made up, so you can see the shape of the view.</p>
+      </div>
+      <div class="rank" id="rankBox"></div>
+      <p class="note-inline">A candidate's phone number goes to you only after the candidate says yes. The full record stays private. You see what they chose to show: the call opening, the email, the objection answer and the score.</p>
+    </section>
+
+    <section style="padding-top:clamp(26px,4vw,40px)">
+      <div class="promise" style="border-bottom:0">
+        <strong>The bar stays at 70.</strong>
+        <p class="small" style="max-width:56ch">One weak shortlist and hiring managers stop opening it. Anyone under the bar gets their score and one thing to fix, and can take the test again.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+<script>{{JS}}</script>
+</body>
+</html>

@@ -11,9 +11,21 @@ import pathlib
 
 here = pathlib.Path(__file__).resolve().parent
 shell = (here / 'shell.html').read_text(encoding='utf-8')
-css = (here / 'site.css').read_text(encoding='utf-8')
-js = (here / 'site.js').read_text(encoding='utf-8')
+
+
+def block(name):
+    """A style or script block: on its own lines, blank line before the close.
+
+    Newlines at the edges of the source file are ignored, so an editor that
+    trims them does not change the built file.
+    """
+    body = (here / name).read_text(encoding='utf-8').strip('\n')
+    return '\n' + body + '\n\n'
+
 
 out = here / 'index.html'
-out.write_text(shell.replace('{{CSS}}', css).replace('{{JS}}', js), encoding='utf-8')
+out.write_text(
+    shell.replace('{{CSS}}', block('site.css')).replace('{{JS}}', block('site.js')),
+    encoding='utf-8',
+)
 print('wrote', out, out.stat().st_size, 'bytes')

@@ -1,0 +1,1467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>noticed. the fresher kit</title>
+<meta name="description" content="One job at a time: a resume cut for that job's description, four people to contact, a three line message with proof, one follow up on day four. Everything stays in this browser.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<!-- The site's own stylesheet: it carries the Archivo and JetBrains Mono faces
+     and the colour tokens page one uses, so this page is the same room. -->
+<link rel="stylesheet" href="site.css">
+<style>
+/* ---- the kit: same room as page one, one column, five steps ---- */
+:root{
+  --k-max:880px;
+  --k-line:#ff4a1c;
+  --k-card:#121213;
+  --k-card2:#161617;
+  --k-hair:rgba(236,233,227,.14);
+  --k-hair2:rgba(236,233,227,.07);
+  --k-dim:rgba(236,233,227,.55);
+  --k-dim2:rgba(236,233,227,.38);
+}
+html{background:#0b0b0c;scroll-behavior:smooth}
+body{
+  margin:0;background:#0b0b0c;color:#ece9e3;
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.k-mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+.k-wrap{max-width:var(--k-max);margin:0 auto;padding:0 20px}
+a{color:inherit}
+.k-skip{position:absolute;left:-9999px}
+.k-skip:focus{left:12px;top:12px;z-index:99;background:#ece9e3;color:#0b0b0c;padding:8px 12px;border-radius:6px}
+
+/* header */
+.k-top{border-bottom:1px solid var(--k-hair2);position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+.k-top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.k-home{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none;color:#ece9e3}
+.k-home b{color:var(--k-line)}
+.k-top-note{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--k-dim2)}
+
+/* masthead */
+.k-mast{padding:34px 0 10px}
+.k-mast h1{margin:0;font-size:clamp(26px,5.2vw,44px);line-height:1.06;letter-spacing:-.03em;font-weight:800;max-width:20ch}
+.k-mast h1 em{font-style:normal;color:var(--k-line)}
+.k-mast p{margin:14px 0 0;max-width:56ch;color:var(--k-dim);font-size:15px}
+
+/* rail */
+.k-railwrap{background:transparent}
+@media (min-width:900px){
+  .k-railwrap{position:sticky;top:56px;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--k-hair2);padding:12px 0 10px!important;margin-bottom:8px}
+}
+.k-rail{display:flex;gap:8px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.k-rail::-webkit-scrollbar{display:none}
+.k-rail li{flex:0 0 auto}
+.k-step{
+  appearance:none;border:1px solid var(--k-hair);background:transparent;color:var(--k-dim);
+  font:inherit;font-size:13px;padding:9px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;min-height:40px;
+}
+.k-step span.n{font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7}
+.k-step[aria-current="true"]{border-color:#ece9e3;color:#ece9e3;background:rgba(236,233,227,.06)}
+.k-step:focus-visible,.k-btn:focus-visible,.k-copy:focus-visible,.k-tab:focus-visible{outline:2px solid var(--k-line);outline-offset:2px}
+.k-step-link{
+  appearance:none;border:0;background:transparent;color:var(--k-dim);font:inherit;font-size:12px;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:0 0 6px;text-decoration:underline;text-underline-offset:4px;
+}
+.k-step-link[aria-current="true"]{color:#ece9e3}
+
+/* panels */
+.k-view{display:none}
+.k-view.on{display:block;padding-top:30px;padding-bottom:80px}
+.k-h2{margin:0 0 6px;font-size:clamp(20px,3.4vw,26px);letter-spacing:-.02em;font-weight:700}
+.k-h2:focus,.k-h2:focus-visible{outline:none}
+.k-lede{margin:0 0 22px;color:var(--k-dim);font-size:15px;max-width:62ch}
+.k-label{display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--k-dim2);margin:0 0 6px}
+.k-card{border:1px solid var(--k-hair);border-radius:12px;background:var(--k-card);padding:18px;margin:0 0 16px}
+.k-card h3{margin:0 0 12px;font-size:15px;letter-spacing:.01em}
+.k-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.k-field{display:flex;flex-direction:column;gap:6px}
+.k-field.full{grid-column:1/-1}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea,select{
+  width:100%;background:#0e0e0f;border:1px solid var(--k-hair);color:#ece9e3;border-radius:8px;
+  padding:11px 12px;font:inherit;font-size:15px;min-height:44px;
+}
+textarea{min-height:96px;resize:vertical;line-height:1.45}
+input::placeholder,textarea::placeholder{color:rgba(236,233,227,.28)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;background:#101011}
+.k-hint{margin:6px 0 0;font-size:12px;color:var(--k-dim2)}
+.k-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.k-btn{
+  appearance:none;font:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:11px 16px;
+  border:1px solid var(--k-hair);background:#1a1a1c;color:#ece9e3;cursor:pointer;min-height:44px;
+}
+.k-btn:hover{background:#202023}
+.k-btn.primary{background:#ece9e3;color:#0b0b0c;border-color:#ece9e3}
+.k-btn.primary:hover{background:#fff}
+.k-btn.ghost{background:transparent}
+.k-btn.small{font-size:13px;padding:8px 12px;min-height:38px}
+.k-btn[disabled]{opacity:.45;cursor:not-allowed}
+.k-del{appearance:none;border:1px solid var(--k-hair);background:transparent;color:var(--k-dim);border-radius:7px;
+  font:inherit;font-size:12px;padding:6px 9px;cursor:pointer;min-height:32px}
+.k-del:hover{color:#ff8a6a;border-color:#ff8a6a66}
+.k-note{border-left:2px solid var(--k-line);padding:10px 0 10px 14px;margin:16px 0;color:var(--k-dim);font-size:14px}
+.k-warn{background:#1d1412;border:1px solid #5a2a1c;color:#ffb9a3;border-radius:10px;padding:12px 14px;font-size:13.5px;margin:12px 0}
+.k-ok{color:#9fe6b3}
+.k-empty{border:1px dashed var(--k-hair);border-radius:10px;padding:16px;color:var(--k-dim2);font-size:14px}
+</style>
+<style>
+/* ---- pills, tags, coverage ---- */
+.k-pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.k-pill{
+  display:inline-flex;align-items:center;gap:8px;border:1px solid var(--k-hair);
+  background:rgba(236,233,227,.07);color:#ece9e3;border-radius:999px;padding:6px 8px 6px 12px;font-size:13px;
+}
+.k-pill.must{border-color:rgba(255,74,28,.5);background:rgba(255,74,28,.10)}
+.k-pill button{appearance:none;border:0;background:transparent;color:var(--k-dim);font-size:15px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:50%}
+.k-pill button:hover{color:#ff8a6a}
+.k-pill.plain{padding-right:12px}
+.k-add{display:flex;gap:8px;margin-top:10px;max-width:420px}
+.k-add input{min-height:40px;font-size:14px}
+.k-cov{margin:6px 0 0}
+.k-bar{height:7px;border-radius:99px;background:rgba(236,233,227,.10);overflow:hidden;margin:10px 0 8px}
+.k-bar i{display:block;height:100%;background:var(--k-line);border-radius:99px;transition:width .25s}
+.k-miss{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+.k-miss button{appearance:none;font:inherit;font-size:12.5px;border:1px dashed rgba(255,74,28,.55);color:#ffb9a3;
+  background:transparent;border-radius:999px;padding:5px 10px;cursor:pointer;min-height:32px}
+.k-miss button:hover{background:rgba(255,74,28,.10)}
+
+/* ---- the resume sheet: white, one column, black text ---- */
+.k-sheet-wrap{background:#e9e9e6;border-radius:12px;padding:14px;overflow:auto;margin:16px 0}
+.k-sheet{
+  background:#fff;color:#111;width:100%;max-width:760px;margin:0 auto;padding:44px 48px;
+  font-family:'Archivo',system-ui,sans-serif;font-size:13.5px;line-height:1.5;min-height:520px;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+.k-sheet h1{margin:0;font-size:25px;letter-spacing:-.01em;color:#111}
+.k-sheet .who{margin:2px 0 0;font-size:12.5px;color:#333}
+.k-sheet h2{margin:20px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#111;border-bottom:1px solid #d8d8d8;padding-bottom:4px}
+.k-sheet p{margin:0 0 6px}
+.k-sheet .item{margin:0 0 11px}
+.k-sheet .item .t{font-weight:700;color:#111}
+.k-sheet .item .m{color:#444;font-size:12.5px}
+.k-sheet ul{margin:4px 0 0;padding-left:18px}
+.k-sheet li{margin:0 0 3px}
+.k-sheet .sk{color:#111}
+
+/* ---- people ---- */
+.k-person{border:1px solid var(--k-hair);border-radius:12px;padding:16px;margin:0 0 12px;background:var(--k-card)}
+.k-person.next{border-color:rgba(255,74,28,.6);background:#15100e}
+.k-person h4{margin:0;font-size:15px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.k-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--k-dim2);border:1px solid var(--k-hair);border-radius:99px;padding:3px 8px}
+.k-tag.go{color:#0b0b0c;background:var(--k-line);border-color:var(--k-line)}
+.k-q{font-family:'JetBrains Mono',monospace;font-size:12.5px;background:#0e0e0f;border:1px solid var(--k-hair2);border-radius:8px;padding:10px 12px;margin:10px 0;word-break:break-word}
+.k-links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+.k-links a{font-size:13px;color:#ece9e3;text-decoration:underline;text-underline-offset:3px;word-break:break-word;flex:0 0 auto}
+.k-mini{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:12px}
+
+/* ---- messages ---- */
+.k-msg{border:1px solid var(--k-hair);border-radius:12px;padding:16px;margin:0 0 14px;background:var(--k-card)}
+.k-msg .to{font-size:13px;color:var(--k-dim);margin:0 0 10px}
+.k-lines{counter-reset:l}
+.k-line{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;margin:0 0 8px}
+.k-line .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--k-dim2);padding-top:14px}
+.k-line textarea{min-height:66px}
+.k-count{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--k-dim2);display:flex;justify-content:space-between;gap:10px;margin:6px 0 0}
+.k-count b{color:#ece9e3;font-weight:500}
+.k-count b.over{color:#ffb9a3}
+.k-proof{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+/* ---- follow up ---- */
+.k-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.k-table th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--k-dim2);padding:0 10px 8px 0;font-weight:400}
+.k-table td{padding:10px 10px 10px 0;border-top:1px solid var(--k-hair2);vertical-align:top}
+.k-table td.a{white-space:nowrap}
+.k-follow{border:1px solid var(--k-hair);border-radius:12px;padding:16px;margin:0 0 12px;background:var(--k-card)}
+.k-follow h4{margin:0 0 4px;font-size:15px}
+.k-follow .two{margin:10px 0 0;font-size:14px;color:#ece9e3;background:#0e0e0f;border:1px solid var(--k-hair2);border-radius:8px;padding:12px}
+
+/* ---- toast ---- */
+#k-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);z-index:80;
+  background:#ece9e3;color:#0b0b0c;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+#k-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+#k-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---- phone ---- */
+@media (max-width:640px){
+  .k-grid,.k-mini{grid-template-columns:1fr}
+  .k-mast{padding:22px 0 4px}
+  .k-sheet{padding:24px 20px;font-size:12.5px;min-height:0}
+  .k-sheet h1{font-size:20px}
+  .k-card,.k-person,.k-msg,.k-follow{padding:14px}
+  .k-table th:nth-child(4),.k-table td:nth-child(4){display:none}
+  /* the sent table reads as stacked rows on a phone, not four squeezed columns */
+  .k-table thead{display:none}
+  .k-table,.k-table tbody,.k-table tr,.k-table td{display:block;width:auto}
+  .k-table tr{border-top:1px solid var(--k-hair2);padding:11px 0}
+  .k-table tr:first-child{border-top:0}
+  .k-table td{border-top:0;padding:2px 0;display:flex;gap:10px}
+  .k-table td::before{content:attr(data-l);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--k-dim2);flex:0 0 68px;padding-top:3px}
+  .k-table td.a{white-space:normal}
+  .k-line{grid-template-columns:18px 1fr;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* ---- print: only the sheet ---- */
+@media print{
+  body{background:#fff;color:#000}
+  body *{visibility:hidden!important}
+  .k-sheet-wrap,.k-sheet,.k-sheet *{visibility:visible!important}
+  .k-sheet-wrap{position:absolute;left:0;top:0;width:100%;background:#fff;padding:0;border-radius:0;overflow:visible}
+  .k-sheet{box-shadow:none;max-width:none;width:auto;padding:0;margin:0}
+  @page{size:A4;margin:16mm}
+}
+</style>
+</head>
+<body>
+<a class="k-skip" href="#main">Skip to the kit</a>
+<div id="k-toast" role="status" aria-live="polite"></div>
+<div id="k-live" aria-live="polite"></div>
+
+<header class="k-top">
+  <div class="k-wrap k-top-in">
+    <a class="k-home" href="index.html">noticed<b>.</b></a>
+    <span class="k-top-note k-mono" id="storage-note">stays in this browser</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="k-wrap">
+    <div class="k-mast">
+      <h1>100 applications. Silence. <em>Here is where it breaks.</em></h1>
+      <p>One job at a time. Cut a resume for that job's description, find four people to write to, send three lines with proof, then follow up once on day four. Nothing leaves this browser.</p>
+    </div>
+    <div class="k-railwrap" style="padding:22px 0 0">
+      <button class="k-step-link" id="goto-me" type="button" aria-current="false">Your details, kept for every job</button>
+      <ol class="k-rail" role="list">
+        <li><button class="k-step" type="button" data-step="job"><span class="n">01</span> The job</button></li>
+        <li><button class="k-step" type="button" data-step="resume"><span class="n">02</span> The resume</button></li>
+        <li><button class="k-step" type="button" data-step="people"><span class="n">03</span> The people</button></li>
+        <li><button class="k-step" type="button" data-step="message"><span class="n">04</span> The message</button></li>
+        <li><button class="k-step" type="button" data-step="follow"><span class="n">05</span> The follow up</button></li>
+      </ol>
+    </div>
+  </div>
+
+  <section class="k-view k-wrap" id="v-me" aria-labelledby="h-me">
+    <h2 class="k-h2" id="h-me">Your details</h2>
+    <p class="k-lede">Fill this once. Every job you work through reuses it, so you never type your degree again. Nothing here is sent anywhere.</p>
+
+    <div class="k-card">
+      <h3>Who you are</h3>
+      <div class="k-grid">
+        <div class="k-field"><label class="k-label" for="me-name">Full name</label><input id="me-name" type="text" autocomplete="name" placeholder="Aditi Rao"></div>
+        <div class="k-field"><label class="k-label" for="me-college">College</label><input id="me-college" type="text" placeholder="VIT Vellore"></div>
+        <div class="k-field"><label class="k-label" for="me-degree">Degree</label><input id="me-degree" type="text" placeholder="B.Tech Computer Science"></div>
+        <div class="k-field"><label class="k-label" for="me-gradYear">Graduating year</label><input id="me-gradYear" type="text" inputmode="numeric" placeholder="2026"></div>
+        <div class="k-field"><label class="k-label" for="me-email">Email</label><input id="me-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="k-field"><label class="k-label" for="me-phone">Phone</label><input id="me-phone" type="tel" autocomplete="tel" placeholder="+91 90000 00000"></div>
+        <div class="k-field"><label class="k-label" for="me-city">City</label><input id="me-city" type="text" placeholder="Bengaluru"></div>
+        <div class="k-field"><label class="k-label" for="me-linkedin">LinkedIn profile</label><input id="me-linkedin" type="url" placeholder="linkedin.com/in/you"></div>
+      </div>
+    </div>
+
+    <div class="k-card">
+      <h3>Skills you actually have</h3>
+      <label class="k-label" for="skill-input">Add a skill and press Enter</label>
+      <div class="k-add">
+        <input id="skill-input" type="text" placeholder="Python, React, SQL, cold calling">
+        <button class="k-btn small" id="skill-add" type="button">Add</button>
+      </div>
+      <div class="k-pills" id="skills-pills"></div>
+      <p class="k-hint">Type them the way a job description would. The job step matches these against the description, so plain names work better than sentences.</p>
+    </div>
+
+    <div class="k-card" id="score-wrap" hidden>
+      <h3>Work test score</h3>
+      <div class="k-grid">
+        <div class="k-field"><label class="k-label" for="me-score">Score out of 100</label><input id="me-score" type="text" inputmode="numeric" placeholder="78"></div>
+        <div class="k-field"><label class="k-label" for="me-scoreUrl">Score link</label><input id="me-scoreUrl" type="url" placeholder="https://"></div>
+      </div>
+      <p class="k-hint">With a score and a link, the proof line in your message points at the score instead of a project.</p>
+    </div>
+    <div class="k-card">
+      <h3>Projects</h3>
+      <p class="k-hint" style="margin:0 0 12px">Two or three is plenty. Each one needs a link, because that link is the proof in your message.</p>
+      <div id="projects"></div>
+      <button class="k-btn small" id="project-add" type="button">+ Add a project</button>
+    </div>
+
+    <div class="k-card">
+      <h3>Internships <span class="k-tag" style="margin-left:6px">optional</span></h3>
+      <div id="interns"></div>
+      <button class="k-btn small" id="intern-add" type="button">+ Add an internship</button>
+    </div>
+
+    <div class="k-row">
+      <button class="k-btn primary" type="button" data-goto="job">Next: the job</button>
+      <button class="k-btn ghost" type="button" id="load-sample">Load the sample fresher</button>
+    </div>
+  </section>
+
+  <section class="k-view k-wrap" id="v-job" aria-labelledby="h-job">
+    <h2 class="k-h2" id="h-job">The job</h2>
+    <p class="k-lede">Paste the description as it is. The page reads it and splits it into what the job insists on and what it would like, then the resume is cut for exactly that.</p>
+
+    <div class="k-card">
+      <div class="k-grid">
+        <div class="k-field"><label class="k-label" for="job-company">Company</label><input id="job-company" type="text" placeholder="Zoho"></div>
+        <div class="k-field"><label class="k-label" for="job-role">Role</label><input id="job-role" type="text" placeholder="Software Engineer, fresher"></div>
+        <div class="k-field full"><label class="k-label" for="job-url">Job link (optional)</label><input id="job-url" type="url" placeholder="https://"></div>
+        <div class="k-field full"><label class="k-label" for="job-jd">The job description</label><textarea id="job-jd" rows="9" placeholder="Paste the whole thing. Requirements, responsibilities, the lot."></textarea></div>
+      </div>
+      <div class="k-row">
+        <button class="k-btn" type="button" id="job-parse">Read the description</button>
+        <span class="k-hint" style="margin:0" id="parse-note">Nothing read yet.</span>
+      </div>
+    </div>
+
+    <div class="k-card">
+      <h3>What they insist on <span class="k-tag" style="margin-left:6px">must have</span></h3>
+      <div class="k-pills" id="must-pills"></div>
+      <div class="k-add"><input id="must-input" type="text" placeholder="Add a must have"><button class="k-btn small" id="must-add" type="button">Add</button></div>
+      <h3 style="margin-top:22px">What they would like <span class="k-tag" style="margin-left:6px">nice to have</span></h3>
+      <div class="k-pills" id="nice-pills"></div>
+      <div class="k-add"><input id="nice-input" type="text" placeholder="Add a nice to have"><button class="k-btn small" id="nice-add" type="button">Add</button></div>
+    </div>
+
+    <div class="k-row">
+      <button class="k-btn primary" type="button" data-goto="resume">Next: the resume</button>
+      <button class="k-btn ghost" type="button" data-goto="me">Back to your details</button>
+    </div>
+  </section>
+
+  <section class="k-view k-wrap" id="v-resume" aria-labelledby="h-resume">
+    <h2 class="k-h2" id="h-resume">The resume, cut for this job</h2>
+    <p class="k-lede">The same projects you already have, reordered so the ones that match this description come first. One page, plain, black on white, so it reads like a document and not a design.</p>
+
+    <div class="k-card">
+      <h3>How much of what they insist on you cover</h3>
+      <div class="k-cov">
+        <div class="k-bar"><i id="cov-bar" style="width:0%"></i></div>
+        <p class="k-hint" id="cov-text" style="margin:0">Read a job description first.</p>
+        <div class="k-miss" id="miss-list"></div>
+      </div>
+      <p class="k-note" id="cov-advice">Aim for about 60% of the must haves. Below that the screen is doing the work for them, and the resume rarely gets read.</p>
+    </div>
+
+    <div class="k-sheet-wrap">
+      <article class="k-sheet" id="sheet" aria-label="Resume preview"></article>
+    </div>
+
+    <div id="resume-flags"></div>
+
+    <div class="k-row">
+      <button class="k-btn" type="button" id="resume-copy">Copy the text</button>
+      <button class="k-btn" type="button" id="resume-print">Print or save as PDF</button>
+      <button class="k-btn ghost" type="button" data-goto="people">Next: the people</button>
+    </div>
+    <p class="k-hint" id="resume-fallback" hidden>If the print dialog does not open, press Ctrl and P, or Command and P, and choose Save as PDF.</p>
+  </section>
+  <section class="k-view k-wrap" id="v-people" aria-labelledby="h-people">
+    <h2 class="k-h2" id="h-people">Four people, in this order</h2>
+    <p class="k-lede">Not the CEO. Not the founder. They get hundreds of these and cannot help you. These four can, and one of them is only one or two years ahead of you.</p>
+    <div id="people"></div>
+    <p class="k-note">Work down the list one at a time. Message the first, wait for a reply or four days, then move to the next. Four at once reads like a mail merge.</p>
+    <div class="k-row">
+      <button class="k-btn primary" type="button" data-goto="message">Next: the message</button>
+      <button class="k-btn ghost" type="button" data-goto="resume">Back to the resume</button>
+    </div>
+  </section>
+
+  <section class="k-view k-wrap" id="v-message" aria-labelledby="h-message">
+    <h2 class="k-h2" id="h-message">Three lines</h2>
+    <p class="k-lede">Who you are, one piece of proof they can open, one small ask they can answer with a yes or a no. No referral request in the first message, ever.</p>
+    <div id="msgs"></div>
+    <div class="k-row">
+      <button class="k-btn primary" type="button" data-goto="follow">Next: the follow up</button>
+      <button class="k-btn ghost" type="button" data-goto="people">Back to the people</button>
+    </div>
+  </section>
+
+  <section class="k-view k-wrap" id="v-follow" aria-labelledby="h-follow">
+    <h2 class="k-h2" id="h-follow">One follow up, on day four</h2>
+    <p class="k-lede">Two lines, one new thing to open. Then stop. A second follow up turns a maybe into a no.</p>
+    <div id="follows"></div>
+    <div id="history-wrap" hidden>
+      <h3 class="k-h2" style="font-size:17px;margin:34px 0 10px">Jobs you have worked through</h3>
+      <div id="history"></div>
+    </div>
+    <div class="k-row">
+      <button class="k-btn" type="button" id="new-job">Start a new job</button>
+      <button class="k-btn ghost" type="button" id="reset-all">Erase everything</button>
+    </div>
+    <p class="k-hint">Starting a new job keeps your details, skills, projects and internships, and keeps this job in the list above. It clears the job, the tags, the people and the messages.</p>
+    <p class="k-hint" id="privacy-note">Everything on this page is stored in this browser on this device. Nothing is uploaded, and there is no account.</p>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   noticed. kit — one job at a time
+   No framework, no build step, no server, no network calls.
+   Everything lives in one key of this browser's localStorage.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var KEY = 'noticed.kit.v3';
+  var SHOW_SCORE = false;          /* one flag: true brings the work test fields back */
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var uid = function () { return 'i' + Math.random().toString(36).slice(2, 9); };
+  var today = function () { return new Date().toISOString().slice(0, 10); };
+  var dayMs = 86400000;
+
+  function blank() {
+    return {
+      v: 3,
+      me: { name: '', college: '', degree: '', gradYear: '', email: '', phone: '', city: '', linkedin: '' },
+      skills: [],
+      projects: [],
+      interns: [],
+      score: '', scoreUrl: '',
+      job: { company: '', role: '', jd: '', url: '', musts: [], nices: [], parsed: false },
+      people: [],
+      msgs: {},
+      follow: {},
+      history: [],
+      step: 'me'
+    };
+  }
+
+  var state = blank();
+  var storageOk = true;
+
+  /* ---------- storage: one key, versioned, never fatal ---------- */
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return false;
+      var got = JSON.parse(raw);
+      if (!got || got.v !== 3) return false;
+      var b = blank();
+      state = {
+        v: 3,
+        me: Object.assign(b.me, got.me || {}),
+        skills: Array.isArray(got.skills) ? got.skills : [],
+        projects: Array.isArray(got.projects) ? got.projects : [],
+        interns: Array.isArray(got.interns) ? got.interns : [],
+        score: got.score || '', scoreUrl: got.scoreUrl || '',
+        job: Object.assign(b.job, got.job || {}),
+        people: Array.isArray(got.people) ? got.people : [],
+        msgs: got.msgs || {},
+        follow: got.follow || {},
+        history: Array.isArray(got.history) ? got.history : [],
+        step: got.step || 'me'
+      };
+      if (!Array.isArray(state.job.musts)) state.job.musts = [];
+      if (!Array.isArray(state.job.nices)) state.job.nices = [];
+      return true;
+    } catch (e) { storageOk = false; return false; }
+  }
+  function save() {
+    if (!storageOk) return;
+    try { window.localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { storageOk = false; noteStorage(); }
+  }
+  function noteStorage() {
+    var el = $('storage-note');
+    if (!el) return;
+    el.textContent = storageOk ? 'stays in this browser' : 'storage is off here';
+    var p = $('privacy-note');
+    if (p && !storageOk) p.textContent = 'This browser is blocking local storage, so the page works but forgets everything when you close it.';
+  }
+
+  /* ---------- small ui helpers ---------- */
+  var toastT = null;
+  function toast(msg) {
+    var t = $('k-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { t.classList.remove('on'); }, 1900);
+    var live = $('k-live');
+    if (live) live.textContent = msg;
+  }
+  function copyText(text, label) {
+    function done() { toast(label || 'Copied'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        toast(ok ? (label || 'Copied') : 'Copy failed, select the text instead');
+      } catch (e) { toast('Copy failed, select the text instead'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+
+  /* ---------- the words a job description uses ---------- */
+  var SKILLS = {
+    'Languages': ['javascript','typescript','python','java','c++','c#','go','rust','ruby','php','swift','kotlin','sql','nosql','scala','dart','matlab','bash','shell','html','css','sass','perl','objective c'],
+    'Front end': ['react','react native','next js','angular','vue','svelte','redux','webpack','vite','tailwind','bootstrap','material ui','jquery','responsive design','web accessibility','storybook','three js','d3 js'],
+    'Back end': ['node js','express','django','flask','fastapi','spring','spring boot','rails','laravel','dotnet','graphql','rest api','microservices','grpc','websockets','message queues','caching'],
+    'Data': ['pandas','numpy','matplotlib','seaborn','scipy','jupyter','mysql','postgresql','mongodb','redis','sqlite','oracle','snowflake','bigquery','hadoop','spark','airflow','kafka','etl','data warehouse','data modelling','power bi','tableau','looker','google analytics','excel','google sheets','data cleaning','data visualisation'],
+    'Machine learning': ['machine learning','deep learning','natural language processing','computer vision','tensorflow','pytorch','keras','opencv','hugging face','transformers','large language models','prompt engineering','statistics','regression','classification','clustering','feature engineering','model evaluation'],
+    'Cloud and ops': ['aws','azure','gcp','docker','kubernetes','terraform','ansible','jenkins','github actions','gitlab ci','ci cd','linux','unix','nginx','apache','serverless','lambda','ec2','s3','monitoring','logging'],
+    'Tools': ['git','github','gitlab','jira','confluence','notion','slack','figma','postman','swagger','vs code','intellij','eclipse','powerpoint','ms office','asana','trello'],
+    'Testing': ['unit testing','integration testing','pytest','jest','selenium','cypress','test automation','tdd','qa','debugging','load testing'],
+    'Design': ['ui design','ux design','ux research','wireframing','prototyping','sketch','adobe xd','photoshop','illustrator','indesign','canva','design systems','typography','user testing'],
+    'Business and sales': ['salesforce','hubspot','zoho crm','crm','cold calling','cold email','lead generation','prospecting','negotiation','account management','customer success','seo','sem','google ads','meta ads','content writing','copywriting','email marketing','social media','market research','competitor analysis','b2b sales','saas','sales pipeline','upselling'],
+    'Finance and ops': ['financial modelling','valuation','accounting','bookkeeping','tally','gst','taxation','audit','budgeting','forecasting','supply chain','inventory management','payroll','reconciliation'],
+    'Core computer science': ['data structures','algorithms','operating systems','computer networks','dbms','object oriented programming','system design','distributed systems','concurrency','multithreading','compilers','computer architecture','cyber security','cryptography','api design','version control'],
+    'Engineering': ['autocad','solidworks','catia','ansys','verilog','vhdl','embedded c','arduino','raspberry pi','iot','plc','robotics','cad','3d printing','revit','staad pro'],
+    'Working with people': ['communication','teamwork','leadership','problem solving','critical thinking','time management','adaptability','presentation','public speaking','stakeholder management','documentation','mentoring','ownership','attention to detail','collaboration','customer service','agile','scrum','kanban','product management','user stories','roadmapping','kpi','okr','dashboards','reporting']
+  };
+
+  var ALL_TERMS = (function () {
+    var out = [];
+    Object.keys(SKILLS).forEach(function (group) {
+      SKILLS[group].forEach(function (t) {
+        out.push({ key: norm(t), label: title(t), group: group });
+      });
+    });
+    /* longest first so "spring boot" wins over "spring" */
+    out.sort(function (a, b) { return b.key.length - a.key.length; });
+    return out;
+  })();
+
+  function norm(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[^a-z0-9+#]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function title(s) {
+    return String(s).split(' ').map(function (w) {
+      if (/^[a-z]{1,3}$/.test(w) && ['sql','api','aws','gcp','css','html','js','ci','qa','kpi','okr','crm','seo','sem','ui','ux','tdd','ms','gst','plc','iot','cad','b2b','saas','nlp','llm'].indexOf(w) >= 0) return w.toUpperCase();
+      if (w === 'javascript') return 'JavaScript';
+      if (w === 'typescript') return 'TypeScript';
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    }).join(' ');
+  }
+
+  var MUST_CUES = /\b(must|required|requirement|requirements|minimum|essential|mandatory|needs?|should have|strong in|proficien\w* in|expertise in|hands on)\b/i;
+  var NICE_CUES = /\b(preferred|preferably|plus|good to have|nice to have|bonus|desirable|advantage\w*|familiarity|exposure|optional|added advantage)\b/i;
+  var MUST_LINE = /\b(requirements?|must have|must-have|essential|minimum|qualifications?|what you need|skills? required|responsibilities)\b/i;
+  var NICE_LINE = /\b(preferred|good to have|nice to have|bonus|desirable|added advantage|plus)\b/i;
+
+  function parseJD(text) {
+    var musts = [], nices = [];
+    var seen = {};
+    var section = 'nice';
+    var lines = String(text || '').split(/\r?\n/);
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) return;
+      if (MUST_LINE.test(line) && !NICE_LINE.test(line)) section = 'must';
+      else if (NICE_LINE.test(line)) section = 'nice';
+      var n = ' ' + norm(line) + ' ';
+      ALL_TERMS.forEach(function (t) {
+        var idx = n.indexOf(' ' + t.key + ' ');
+        if (idx < 0) return;
+        var before = n.slice(Math.max(0, idx - 70), idx);
+        var kind = section;
+        if (NICE_CUES.test(before)) kind = 'nice';
+        else if (MUST_CUES.test(before)) kind = 'must';
+        if (seen[t.key]) return;
+        seen[t.key] = true;
+        (kind === 'must' ? musts : nices).push(t.label);
+      });
+    });
+    return { musts: musts, nices: nices };
+  }
+
+  /* ---------- tags ---------- */
+  function pills(el, list, opts) {
+    opts = opts || {};
+    if (!list.length) {
+      el.innerHTML = '<span class="k-empty">' + esc(opts.empty || 'Nothing yet.') + '</span>';
+      return;
+    }
+    el.innerHTML = list.map(function (t, i) {
+      return '<span class="k-pill ' + (opts.must ? 'must' : '') + '">' + esc(t) +
+        (opts.remove === false ? '' : '<button type="button" data-rm="' + i + '" aria-label="Remove ' + esc(t) + '">&times;</button>') + '</span>';
+    }).join('');
+  }
+  function addTag(list, value) {
+    var v = String(value || '').trim();
+    if (!v) return false;
+    if (v.length > 48) v = v.slice(0, 48);
+    var low = v.toLowerCase();
+    for (var i = 0; i < list.length; i++) if (list[i].toLowerCase() === low) return false;
+    list.push(v);
+    return true;
+  }
+
+  /* ---------- which step is on ---------- */
+  var STEPS = ['me', 'job', 'resume', 'people', 'message', 'follow'];
+  function show(step, focus) {
+    if (STEPS.indexOf(step) < 0) step = 'me';
+    state.step = step;
+    STEPS.forEach(function (s) {
+      var v = $('v-' + s);
+      if (v) v.classList.toggle('on', s === step);
+    });
+    var btns = document.querySelectorAll('.k-step');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-current', btns[i].getAttribute('data-step') === step ? 'true' : 'false');
+    }
+    var gm = $('goto-me');
+    if (gm) gm.setAttribute('aria-current', step === 'me' ? 'true' : 'false');
+    /* on a phone the rail scrolls sideways: bring the current step into view */
+    var rail = document.querySelector('.k-rail');
+    if (rail) {
+      var act = rail.querySelector('.k-step[aria-current="true"]');
+      if (!act) rail.scrollLeft = 0;
+      else {
+        var rr = rail.getBoundingClientRect(), ar = act.getBoundingClientRect();
+        if (ar.left < rr.left + 8 || ar.right > rr.right - 8) {
+          var next = rail.scrollLeft + (ar.left - rr.left) - 12;
+          rail.scrollLeft = next < 0 ? 0 : next;
+        }
+      }
+    }
+    if (step === 'resume') renderResume();
+    if (step === 'people') renderPeople();
+    if (step === 'message') renderMsgs();
+    if (step === 'follow') renderFollow();
+    save();
+    if (focus !== false) {
+      var h = document.querySelector('#v-' + step + ' .k-h2');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      /* a step change lands at the top at once, not a long smooth glide up */
+      var de = document.documentElement, sb = de.style.scrollBehavior;
+      de.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      de.style.scrollBehavior = sb;
+    }
+  }
+
+  /* ---------- your details ---------- */
+  var ME_FIELDS = ['name', 'college', 'degree', 'gradYear', 'email', 'phone', 'city', 'linkedin'];
+  function renderMe() {
+    ME_FIELDS.forEach(function (f) {
+      var el = $('me-' + f);
+      if (el) el.value = state.me[f] || '';
+    });
+    $('score-wrap').hidden = !SHOW_SCORE;
+    if (SHOW_SCORE) { $('me-score').value = state.score || ''; $('me-scoreUrl').value = state.scoreUrl || ''; }
+    pills($('skills-pills'), state.skills, { empty: 'No skills yet. Add three or four.' });
+    renderProjects();
+    renderInterns();
+  }
+
+  function projectCard(p, i) {
+    return '<div class="k-card" style="background:#0e0e0f;margin-bottom:12px" data-pid="' + p.id + '">' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">' +
+        '<span class="k-label" style="margin:0">Project ' + (i + 1) + '</span>' +
+        '<button class="k-del" type="button" data-delproj="' + p.id + '">Remove</button>' +
+      '</div>' +
+      '<div class="k-grid">' +
+        '<div class="k-field"><label class="k-label" for="p-name-' + p.id + '">Name</label>' +
+          '<input id="p-name-' + p.id + '" type="text" data-p="' + p.id + '" data-f="name" value="' + esc(p.name) + '" placeholder="Campus lost and found"></div>' +
+        '<div class="k-field"><label class="k-label" for="p-link-' + p.id + '">Link</label>' +
+          '<input id="p-link-' + p.id + '" type="url" data-p="' + p.id + '" data-f="link" value="' + esc(p.link) + '" placeholder="github.com/you/project"></div>' +
+        '<div class="k-field full"><label class="k-label" for="p-tags-' + p.id + '">What it uses, comma separated</label>' +
+          '<input id="p-tags-' + p.id + '" type="text" data-p="' + p.id + '" data-f="tags" value="' + esc(p.tags) + '" placeholder="React, Node.js, MongoDB"></div>' +
+        '<div class="k-field full"><label class="k-label" for="p-bullets-' + p.id + '">What you did, one line each</label>' +
+          '<textarea id="p-bullets-' + p.id + '" rows="3" data-p="' + p.id + '" data-f="bullets" placeholder="Built a lost and found board used by 400 students in the first month">' + esc(p.bullets) + '</textarea>' +
+          '<p class="k-hint">One line per bullet. Put a number in each if you can: users, time saved, marks, anything measured.</p></div>' +
+      '</div></div>';
+  }
+  function renderProjects() {
+    var box = $('projects');
+    if (!state.projects.length) {
+      box.innerHTML = '<div class="k-empty">No projects yet. Add one: it is the proof your message points at.</div>';
+    } else {
+      box.innerHTML = state.projects.map(projectCard).join('');
+    }
+  }
+  function internCard(p, i) {
+    return '<div class="k-card" style="background:#0e0e0f;margin-bottom:12px" data-iid="' + p.id + '">' +
+      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">' +
+        '<span class="k-label" style="margin:0">Internship ' + (i + 1) + '</span>' +
+        '<button class="k-del" type="button" data-delintern="' + p.id + '">Remove</button>' +
+      '</div>' +
+      '<div class="k-grid">' +
+        '<div class="k-field"><label class="k-label" for="i-co-' + p.id + '">Company</label>' +
+          '<input id="i-co-' + p.id + '" type="text" data-i="' + p.id + '" data-f="company" value="' + esc(p.company) + '"></div>' +
+        '<div class="k-field"><label class="k-label" for="i-role-' + p.id + '">Role</label>' +
+          '<input id="i-role-' + p.id + '" type="text" data-i="' + p.id + '" data-f="role" value="' + esc(p.role) + '"></div>' +
+        '<div class="k-field"><label class="k-label" for="i-when-' + p.id + '">When</label>' +
+          '<input id="i-when-' + p.id + '" type="text" data-i="' + p.id + '" data-f="when" value="' + esc(p.when) + '" placeholder="May to July 2025"></div>' +
+        '<div class="k-field"><label class="k-label" for="i-tags-' + p.id + '">What it used</label>' +
+          '<input id="i-tags-' + p.id + '" type="text" data-i="' + p.id + '" data-f="tags" value="' + esc(p.tags) + '" placeholder="Excel, SQL"></div>' +
+        '<div class="k-field full"><label class="k-label" for="i-bullets-' + p.id + '">What you did, one line each</label>' +
+          '<textarea id="i-bullets-' + p.id + '" rows="2" data-i="' + p.id + '" data-f="bullets" placeholder="Rebuilt the stock sheet, cut the weekly count from two hours to twenty minutes">' + esc(p.bullets) + '</textarea></div>' +
+      '</div></div>';
+  }
+  function renderInterns() {
+    var box = $('interns');
+    if (!state.interns.length) {
+      box.innerHTML = '<div class="k-empty">None yet. Skip it if you have not done one.</div>';
+    } else {
+      box.innerHTML = state.interns.map(internCard).join('');
+    }
+  }
+  function newProject() { return { id: uid(), name: '', link: '', tags: '', bullets: '' }; }
+  function newIntern() { return { id: uid(), company: '', role: '', when: '', tags: '', bullets: '' }; }
+
+  /* ---------- matching ---------- */
+  function itemTags(item) {
+    return norm(item.tags || '').split(' ').filter(Boolean).join(' ');
+  }
+  function hasTag(item, term) {
+    var hay = ' ' + norm((item.tags || '') + ' ' + (item.name || item.role || '') + ' ' + (item.bullets || '')) + ' ';
+    return hay.indexOf(' ' + norm(term) + ' ') >= 0;
+  }
+  function rankItems(items, musts, nices) {
+    return items.map(function (it, i) {
+      var s = 0, hits = [];
+      musts.forEach(function (m) { if (hasTag(it, m)) { s += 2; hits.push(m); } });
+      nices.forEach(function (m) { if (hasTag(it, m)) { s += 1; hits.push(m); } });
+      return { it: it, s: s, i: i, hits: hits };
+    }).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+  }
+  function skillHit(skill, musts, nices) {
+    var low = norm(skill);
+    var hit = 0;
+    musts.forEach(function (m) { if (norm(m) === low || norm(m).indexOf(low) === 0 || low.indexOf(norm(m)) === 0) hit = Math.max(hit, 2); });
+    nices.forEach(function (m) { if (norm(m) === low || norm(m).indexOf(low) === 0 || low.indexOf(norm(m)) === 0) hit = Math.max(hit, 1); });
+    return hit;
+  }
+  function coveredMusts() {
+    var musts = state.job.musts || [], nices = state.job.nices || [];
+    var pool = state.skills.slice();
+    state.projects.forEach(function (p) { pool.push(p.tags || ''); });
+    state.interns.forEach(function (p) { pool.push(p.tags || ''); });
+    var hay = ' ' + norm(pool.join(' , ')) + ' ';
+    return musts.map(function (m) {
+      var k = norm(m);
+      return { term: m, ok: hay.indexOf(' ' + k + ' ') >= 0 };
+    });
+  }
+
+  /* ---------- the resume ---------- */
+  function renderResume() {
+    var musts = state.job.musts || [], nices = state.job.nices || [];
+    var me = state.me;
+    var sheet = $('sheet');
+    var flags = [];
+
+    var proj = rankItems(state.projects, musts, nices);
+    var intern = rankItems(state.interns, musts, nices);
+    var skills = state.skills.map(function (s, i) { return { s: s, hit: skillHit(s, musts, nices), i: i }; })
+      .sort(function (a, b) { return b.hit - a.hit || a.i - b.i; }).map(function (x) { return x.s; });
+
+    var who = [];
+    if (me.degree) who.push(esc(me.degree) + (me.college ? ' · ' + esc(me.college) : '') + (me.gradYear ? ' · ' + esc(me.gradYear) : ''));
+    else if (me.college) who.push(esc(me.college));
+    var contact = [me.email, me.phone, me.city, me.linkedin].filter(Boolean).map(esc).join(' · ');
+
+    var html = '';
+    html += '<h1>' + esc(me.name || 'Your name') + '</h1>';
+    html += '<p class="who">' + (who[0] || 'Degree · college · year') + (contact ? '<br>' + contact : '') + '</p>';
+
+    html += '<h2>Education</h2>';
+    html += '<p><b>' + esc(me.degree || 'Your degree') + '</b>' + (me.college ? ', ' + esc(me.college) : '') +
+      (me.gradYear ? ' · expected ' + esc(me.gradYear) : '') + '</p>';
+
+    html += '<h2>Skills</h2>';
+    html += '<p class="sk">' + (skills.length ? skills.map(esc).join(' · ') : 'Add your skills in the details step') + '</p>';
+
+    html += '<h2>Projects</h2>';
+    if (!proj.length) html += '<p>Add a project in the details step.</p>';
+    proj.forEach(function (r) {
+      var p = r.it;
+      html += '<div class="item"><p class="t">' + esc(p.name || 'Project') +
+        (p.link ? ' <span class="m">· ' + esc(p.link) + '</span>' : '') + '</p>';
+      var lines = String(p.bullets || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+      if (lines.length) {
+        html += '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+      }
+      lines.forEach(function (l) { if (!/\d/.test(l)) flags.push({ where: p.name || 'Project', line: l }); });
+      html += '</div>';
+    });
+
+    if (intern.length) {
+      html += '<h2>Internships</h2>';
+      intern.forEach(function (r) {
+        var p = r.it;
+        html += '<div class="item"><p class="t">' + esc(p.role || 'Intern') + (p.company ? ' · ' + esc(p.company) : '') +
+          (p.when ? ' <span class="m">· ' + esc(p.when) + '</span>' : '') + '</p>';
+        var lines = String(p.bullets || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+        if (lines.length) html += '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+        lines.forEach(function (l) { if (!/\d/.test(l)) flags.push({ where: p.company || 'Internship', line: l }); });
+        html += '</div>';
+      });
+    }
+
+    sheet.innerHTML = html;
+
+    /* coverage */
+    var cov = coveredMusts();
+    var total = cov.length, ok = cov.filter(function (c) { return c.ok; }).length;
+    var pct = total ? Math.round(ok / total * 100) : 0;
+    $('cov-bar').style.width = pct + '%';
+    if (!state.job.parsed && !total) {
+      $('cov-text').textContent = 'Read a job description first, then this counts what you cover.';
+      $('miss-list').innerHTML = '';
+      $('cov-advice').hidden = true;
+    } else {
+      $('cov-advice').hidden = false;
+      $('cov-text').innerHTML = '<b>' + ok + ' of ' + total + '</b> must haves covered' + (total ? ' (' + pct + '%)' : '');
+      var miss = cov.filter(function (c) { return !c.ok; });
+      $('miss-list').innerHTML = miss.length
+        ? miss.map(function (c) { return '<button type="button" data-miss="' + esc(c.term) + '">' + esc(c.term) + ' &rarr; add it</button>'; }).join('')
+        : '<span class="k-ok">Every must have is covered.</span>';
+      if (total && pct < 60) {
+        $('cov-advice').textContent = 'Under 60%. Either add the missing skills you really have, or put this job down and pick one you are closer to. Applying at 20% is how the silence happens.';
+      } else if (total) {
+        $('cov-advice').textContent = 'Above 60%, which is the line where a fresher resume starts getting read. Apply, then message the people in the next step.';
+      }
+    }
+
+    /* flags, outside the sheet */
+    var fb = $('resume-flags');
+    if (flags.length) {
+      fb.innerHTML = '<div class="k-warn"><b>' + flags.length + '</b> bullet' + (flags.length > 1 ? 's have no number in them' : ' has no number in it') +
+        '. A number is what makes a line believable:<ul style="margin:8px 0 0;padding-left:18px">' +
+        flags.slice(0, 6).map(function (f) { return '<li>' + esc(f.line) + '</li>'; }).join('') + '</ul></div>';
+    } else if (state.projects.length) {
+      fb.innerHTML = '<div class="k-note">Every bullet has a number in it. That is the part most fresher resumes miss.</div>';
+    } else {
+      fb.innerHTML = '';
+    }
+  }
+
+  function resumeText() {
+    var sheet = $('sheet');
+    if (!sheet) return '';
+    return sheet.innerText.replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  /* ---------- the four people ---------- */
+  var PTYPES = [
+    { k: 'alum', label: 'College alumnus at the company', why: 'Same college. One shared thing to open with, and they usually answer.' },
+    { k: 'peer', label: 'Peer one or two years ahead', why: 'They sat where you sit. They remember exactly how it felt.' },
+    { k: 'recruiter', label: 'Recruiter', why: 'They own the req. Role and link is all they need from you.' },
+    { k: 'manager', label: 'Hiring manager', why: 'They will work with you. A project tells them more than a resume does.' }
+  ];
+  function ensurePeople() {
+    if (!Array.isArray(state.people)) state.people = [];
+    PTYPES.forEach(function (t) {
+      if (!state.people.some(function (p) { return p.type === t.k; })) {
+        state.people.push({ type: t.k, name: '', url: '' });
+      }
+    });
+    state.people = state.people.filter(function (p) { return PTYPES.some(function (t) { return t.k === p.type; }); });
+  }
+  function personOf(type) { ensurePeople(); return state.people.filter(function (p) { return p.type === type; })[0]; }
+  function searchQuery(type) {
+    var c = state.job.company || 'the company', r = state.job.role || 'this role';
+    var col = state.me.college || 'my college';
+    if (type === 'alum') return '"' + c + '" "' + col + '"';
+    if (type === 'peer') return '"' + c + '" "' + r + '"';
+    if (type === 'recruiter') return '"' + c + '" recruiter';
+    return '"' + c + '" "' + r + '" manager';
+  }
+  function searchUrl(type) {
+    return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(searchQuery(type));
+  }
+  function nextPerson() {
+    ensurePeople();
+    var sent = state.msgs || {};
+    for (var i = 0; i < PTYPES.length; i++) {
+      var p = personOf(PTYPES[i].k);
+      if (p && p.name && !(sent[p.type] && sent[p.type].sentAt)) return p;
+    }
+    return null;
+  }
+  function renderPeople() {
+    ensurePeople();
+    var next = nextPerson();
+    var html = '';
+    if (!state.job.company && !state.job.role) {
+      html += '<div class="k-empty">Fill the company and role in the job step first, then these searches carry the right words.</div>';
+    }
+    PTYPES.forEach(function (t) {
+      var p = personOf(t.k);
+      var isNext = next && next.type === t.k;
+      html += '<div class="k-person' + (isNext ? ' next' : '') + '">' +
+        '<h4>' + esc(t.label) + (isNext ? ' <span class="k-tag go">message this one first</span>' : '') + '</h4>' +
+        '<p class="k-hint" style="margin:6px 0 0">' + esc(t.why) + '</p>' +
+        '<div class="k-q">' + esc(searchQuery(t.k)) + '</div>' +
+        '<div class="k-links">' +
+          '<a href="' + esc(searchUrl(t.k)) + '" target="_blank" rel="noopener">Open the LinkedIn search</a>' +
+          '<button class="k-btn small ghost" type="button" data-copyq="' + t.k + '">Copy the search words</button>' +
+        '</div>' +
+        '<div class="k-mini">' +
+          '<div class="k-field"><label class="k-label" for="pn-' + t.k + '">Name you found</label>' +
+            '<input id="pn-' + t.k + '" type="text" data-person="' + t.k + '" data-f="name" value="' + esc(p.name) + '" placeholder="First name is enough"></div>' +
+          '<div class="k-field"><label class="k-label" for="pu-' + t.k + '">Profile link</label>' +
+            '<input id="pu-' + t.k + '" type="url" data-person="' + t.k + '" data-f="url" value="' + esc(p.url) + '" placeholder="linkedin.com/in/..."></div>' +
+        '</div>' +
+      '</div>';
+    });
+    html += '<p class="k-note">Not the CEO, not the founder. They get hundreds of these, cannot help you, and a message to them costs you the one person who could.</p>';
+    $('people').innerHTML = html;
+  }
+
+  /* ---------- the three lines ---------- */
+  function firstWord(name) {
+    var n = String(name || '').trim();
+    if (!n) return 'there';
+    return n.split(/\s+/)[0];
+  }
+  function bestProject() {
+    var musts = state.job.musts || [], nices = state.job.nices || [];
+    var ranked = rankItems(state.projects, musts, nices).map(function (r) { return r.it; });
+    var withLink = ranked.filter(function (p) { return p.link; });
+    return withLink[0] || ranked[0] || null;
+  }
+  function proofLine() {
+    if (SHOW_SCORE && state.scoreUrl) {
+      var s = state.score ? 'My work test score is ' + state.score + ' out of 100' : 'My work test score is here';
+      return s + ', with the result open at ' + state.scoreUrl + '.';
+    }
+    var p = bestProject();
+    if (!p) return 'I have a project I can send if it is useful.';
+    var nm = p.name || 'a project';
+    return 'I built ' + nm + (p.link ? ', and it is here: ' + p.link + '.' : '.');
+  }
+  function askLine(type) {
+    var c = state.job.company || 'the company', r = state.job.role || 'this role';
+    if (type === 'alum') return 'Is ' + c + ' taking freshers for ' + r + ' this year? A yes or a no is enough.';
+    if (type === 'peer') return 'Would you say ' + r + ' at ' + c + ' is a fit for someone with work like that? A yes or a no is fine.';
+    if (type === 'recruiter') return 'Is ' + r + ' still open, and is it worth applying with project work like that?';
+    return 'Would a two line look at that project be worth your time?';
+  }
+  function introLine(type, person) {
+    var me = state.me;
+    var who = me.degree || 'a fresher';
+    var at = me.college ? ' at ' + me.college : '';
+    var yr = me.gradYear ? ', graduating ' + me.gradYear : '';
+    var hello = 'Hi ' + firstWord(person.name) + ', I am ' + (me.name || 'a fresher') + ', ' + who + at + yr + '.';
+    if (type === 'peer') return hello + ' I am a year or two behind you.';
+    if (type === 'recruiter') return hello + ' I am applying for ' + (state.job.role || 'this role') + (state.job.company ? ' at ' + state.job.company : '') + '.';
+    if (type === 'manager') return hello + ' I would like to work on ' + (state.job.role || 'this team') + (state.job.company ? ' at ' + state.job.company : '') + '.';
+    return hello;
+  }
+  function draftFor(type) {
+    var p = personOf(type);
+    return [introLine(type, p), proofLine(), askLine(type)];
+  }
+  function noteFor(type) {
+    var p = personOf(type);
+    var me = state.me;
+    var s = 'Hi ' + firstWord(p.name) + ', ' + (me.name || 'this is me') + ' here';
+    if (me.degree) s += ', ' + me.degree + (me.college ? ' at ' + me.college : '');
+    if (me.gradYear) s += ', ' + me.gradYear;
+    s += '. ';
+    if (type === 'recruiter') s += 'Applying for ' + (state.job.role || 'the role') + ' at ' + (state.job.company || 'your company') + '. One quick question.';
+    else if (type === 'alum') s += 'Fellow ' + (me.college || 'college') + ' alum, one quick question about ' + (state.job.company || 'your company') + '.';
+    else s += 'One quick question about ' + (state.job.role || 'the role') + ' at ' + (state.job.company || 'your company') + '.';
+    return s.slice(0, 200);
+  }
+  function msgOf(type) {
+    if (!state.msgs) state.msgs = {};
+    if (!state.msgs[type]) {
+      var d = draftFor(type);
+      state.msgs[type] = { lines: d, note: noteFor(type), sentAt: '', followedAt: '' };
+    }
+    var m = state.msgs[type];
+    if (!Array.isArray(m.lines) || m.lines.length !== 3) m.lines = draftFor(type);
+    return m;
+  }
+  function wordCount(t) {
+    var w = String(t || '').trim().split(/\s+/).filter(Boolean);
+    return w.length;
+  }
+  function msgWarnings(lines, note) {
+    var all = lines.join('\n');
+    var words = wordCount(all);
+    var out = [];
+    if (/\brefer(rals?|red|ring)?\b/i.test(all)) out.push('It asks for a referral. That is the fastest way to get ignored in a first message. Ask a question instead, and let the referral come from them.');
+    if (/\b(sir|madam|respected|kindly|humble request|i would be grateful|i hope you are doing well|to whom it may concern|please guide me|looking for opportunities)\b/i.test(all)) out.push('It sounds like a cover letter. Cut the sir, the kindly and the hope-you-are-well, and say the thing.');
+    if (lines.filter(function (l) { return l.trim(); }).length > 3) out.push('That is more than three lines. Three is the whole point.');
+    if (words > 60) out.push('That is ' + words + ' words. Keep it under 60.');
+    if (note && note.length > 200) out.push('The connection note is over 200 characters, so LinkedIn will cut it.');
+    if (!/https?:\/\//i.test(all) && !(SHOW_SCORE && state.scoreUrl)) out.push('There is no link in it. The link is the only part of this that is not a claim.');
+    return out;
+  }
+  function renderMsgs() {
+    ensurePeople();
+    var box = $('msgs');
+    var withName = PTYPES.filter(function (t) { var p = personOf(t.k); return p && p.name; });
+    if (!withName.length) {
+      box.innerHTML = '<div class="k-empty">No names saved yet. Go back one step, run the search, and put the name of the person you found against that row. Then the three lines write themselves here.</div>';
+      return;
+    }
+    var html = '';
+    withName.forEach(function (t) {
+      var p = personOf(t.k);
+      var m = msgOf(t.k);
+      var w = msgWarnings(m.lines, m.note);
+      html += '<div class="k-msg">' +
+        '<p class="to">To <b>' + esc(p.name) + '</b> · ' + esc(t.label) + (m.sentAt ? ' · <span class="k-ok">sent ' + esc(m.sentAt) + '</span>' : '') + '</p>' +
+        '<div class="k-lines">' +
+        m.lines.map(function (l, i) {
+          return '<div class="k-line"><span class="n">' + (i + 1) + '</span>' +
+            '<textarea rows="2" data-msg="' + t.k + '" data-i="' + i + '" aria-label="Line ' + (i + 1) + ' to ' + esc(p.name) + '">' + esc(l) + '</textarea></div>';
+        }).join('') +
+        '</div>' +
+        '<div class="k-count"><span id="wc-' + t.k + '">' + wordCount(m.lines.join(' ')) + ' words</span><span>3 lines</span></div>' +
+        '<div class="k-field" style="margin-top:14px"><label class="k-label" for="note-' + t.k + '">Connection note, 200 characters</label>' +
+          '<input id="note-' + t.k + '" type="text" data-note="' + t.k + '" value="' + esc(m.note) + '" maxlength="260">' +
+          '<div class="k-count"><span>LinkedIn cuts it at 200</span><span id="nc-' + t.k + '"><b>' + m.note.length + '</b>/200</span></div>' +
+        '</div>' +
+        (w.length ? '<div class="k-warn">' + w.map(esc).join('<br>') + '</div>' : '') +
+        '<div class="k-row">' +
+          '<button class="k-btn small" type="button" data-copymsg="' + t.k + '">Copy the three lines</button>' +
+          '<button class="k-btn small ghost" type="button" data-copynote="' + t.k + '">Copy the note</button>' +
+          '<button class="k-btn small ghost" type="button" data-sent="' + t.k + '">Mark as sent</button>' +
+          '<button class="k-btn small ghost" type="button" data-redraft="' + t.k + '">Write it again</button>' +
+        '</div>' +
+      '</div>';
+    });
+    html += '<div class="k-card"><h3>What to send if they reply</h3>' +
+      '<p class="k-hint" style="margin:0 0 10px">A reply usually asks for one thing. Have these ready to paste.</p>' +
+      '<div class="k-links">' +
+        (state.me.linkedin ? '<a href="' + esc(state.me.linkedin) + '" target="_blank" rel="noopener">Your LinkedIn profile</a>' : '') +
+        state.projects.filter(function (p) { return p.link; }).map(function (p) {
+          return '<a href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.name || p.link) + '</a>';
+        }).join('') +
+        (SHOW_SCORE && state.scoreUrl ? '<a href="' + esc(state.scoreUrl) + '" target="_blank" rel="noopener">Your work test result</a>' : '') +
+      '</div>' +
+      '<p class="k-hint" style="margin-top:10px">The resume is a file. Save it as a PDF in the step before this and keep it where you can attach it in one tap.</p>' +
+    '</div>';
+    box.innerHTML = html;
+    growAll();
+  }
+
+  function grow(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.max(66, el.scrollHeight + 2) + 'px';
+  }
+  function growAll() {
+    var list = document.querySelectorAll('#msgs textarea');
+    for (var i = 0; i < list.length; i++) grow(list[i]);
+  }
+
+  /* ---------- the follow up ---------- */
+  function followDate(sentAt) {
+    if (!sentAt) return '';
+    var d = new Date(sentAt + 'T09:00:00');
+    if (isNaN(d.getTime())) return '';
+    d.setTime(d.getTime() + 4 * dayMs);
+    return d.toISOString().slice(0, 10);
+  }
+  function followLines(type) {
+    var p = personOf(type);
+    var ranked = rankItems(state.projects, state.job.musts || [], state.job.nices || []).map(function (r) { return r.it; });
+    var first = bestProject();
+    var other = ranked.filter(function (x) { return x.link && (!first || x.id !== first.id); })[0] || first;
+    var l1 = 'Hi ' + firstWord(p.name) + ', one more thing and then I will leave it: ' +
+      (other ? (other.name || 'a second project') + (other.link ? ' is here, ' + other.link : '') + '.' : 'my work is here if it helps.');
+    var l2 = 'If it is not a fit, no problem at all. Just say so and I will stop.';
+    return [l1, l2];
+  }
+  function renderFollow() {
+    ensurePeople();
+    var box = $('follows');
+    var rows = [], any = false;
+    PTYPES.forEach(function (t) {
+      var p = personOf(t.k);
+      var m = (state.msgs || {})[t.k];
+      if (!p || !p.name) return;
+      if (!m || !m.sentAt) return;
+      any = true;
+      rows.push({ t: t, p: p, m: m });
+    });
+
+    if (!any) {
+      box.innerHTML = '<div class="k-empty">Nothing sent yet. Once you mark a message as sent in the step before, it appears here with the day four follow up ready to copy.</div>';
+    } else {
+      var html = '<div class="k-card" style="padding:6px 14px"><table class="k-table"><thead><tr>' +
+        '<th>Company</th><th>Person</th><th>Type</th><th>Sent</th><th>Status</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        var due = followDate(r.m.sentAt);
+        var status = r.m.followedAt ? 'followed up ' + esc(r.m.followedAt)
+          : (today() >= due ? '<span style="color:#ffb9a3">follow up now</span>' : 'follow up on ' + esc(due));
+        html += '<tr><td data-l="Company">' + esc(state.job.company || '-') + '</td><td data-l="Person">' + esc(r.p.name) + '</td><td data-l="Type">' + esc(r.t.label) + '</td><td class="a" data-l="Sent">' + esc(r.m.sentAt) + '</td><td data-l="Status">' + status + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+
+      rows.forEach(function (r) {
+        var due = followDate(r.m.sentAt);
+        if (r.m.followedAt) {
+          html += '<div class="k-follow"><h4>' + esc(r.p.name) + '</h4>' +
+            '<p class="k-hint" style="margin:0">Followed up on ' + esc(r.m.followedAt) + '. That is it for this person. No second follow up.</p></div>';
+          return;
+        }
+        var ready = today() >= due;
+        var lines = followLines(r.t.k);
+        html += '<div class="k-follow"><h4>' + esc(r.p.name) + ' · ' + esc(r.t.label) + '</h4>' +
+          '<p class="k-hint" style="margin:0 0 6px">Sent ' + esc(r.m.sentAt) + '. Follow up on ' + esc(due) + (ready ? ', which is now.' : '.') + '</p>' +
+          '<div class="two" id="fl-' + r.t.k + '">' + lines.map(esc).join('<br>') + '</div>' +
+          '<div class="k-row"><button class="k-btn small" type="button" data-copyfollow="' + r.t.k + '">Copy the two lines</button>' +
+          '<button class="k-btn small ghost" type="button" data-followed="' + r.t.k + '">Mark as followed up</button></div>' +
+        '</div>';
+      });
+      box.innerHTML = html;
+    }
+
+    var nx = nextPerson();
+    if (nx) {
+      box.innerHTML += '<div class="k-note">Next to message: <b>' + esc(nx.name) + '</b> (' +
+        esc((PTYPES.filter(function (t) { return t.k === nx.type; })[0] || {}).label || '') + '). One at a time.</div>';
+    } else if (any) {
+      box.innerHTML += '<div class="k-note">All four have been messaged. Wait for replies before starting the next job.</div>';
+    }
+
+    var hist = $('history-wrap');
+    if (state.history && state.history.length) {
+      hist.hidden = false;
+      $('history').innerHTML = '<div class="k-card" style="padding:6px 14px"><table class="k-table"><thead><tr><th>Company</th><th>Role</th><th>Worked</th><th>People</th></tr></thead><tbody>' +
+        state.history.map(function (h) {
+          return '<tr><td data-l="Company">' + esc(h.company || '-') + '</td><td data-l="Role">' + esc(h.role || '-') + '</td><td class="a" data-l="Worked">' + esc(h.when || '') + '</td><td data-l="People">' + esc(h.people || 0) + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    } else hist.hidden = true;
+  }
+
+  /* ---------- the sample ---------- */
+  var SAMPLE_JD = [
+    'About the role',
+    'We are hiring fresher software engineers for our Chennai office. You will join the platform team and ship to production in your first month.',
+    '',
+    'Requirements',
+    '- Strong programming skills in Python or Java',
+    '- Must have a good understanding of data structures and algorithms',
+    '- Required: SQL and relational databases',
+    '- Familiar with REST API design and Git',
+    '- Understanding of operating systems and computer networks',
+    '',
+    'Good to have',
+    '- React or another front end framework',
+    '- Experience with Docker',
+    '- Exposure to AWS',
+    '- Excellent communication and teamwork'
+  ].join('\n');
+
+  function loadSample() {
+    state = blank();
+    state.me = {
+      name: 'Aditi Rao', college: 'VIT Vellore', degree: 'B.Tech Computer Science', gradYear: '2026',
+      email: 'aditi.rao@example.com', phone: '+91 98765 43210', city: 'Bengaluru', linkedin: 'linkedin.com/in/aditirao'
+    };
+    state.skills = ['Python', 'SQL', 'React', 'Git', 'Data Structures', 'Operating Systems', 'Excel', 'Communication'];
+    state.projects = [
+      { id: uid(), name: 'Campus lost and found', tags: 'React, Node.js, MongoDB, REST API', link: 'github.com/aditirao/lost-found',
+        bullets: 'Built a lost and found board 400 students used, 180 items returned in the first month\nCut the search from a 300 message WhatsApp group to one filtered page' },
+      { id: uid(), name: 'Attendance dashboard', tags: 'Python, pandas, SQL, Tableau', link: 'github.com/aditirao/attendance',
+        bullets: 'Turned four years of attendance sheets into one dashboard for the department office\nCut the monthly report from three hours to ten minutes' },
+      { id: uid(), name: 'Expense splitter', tags: 'JavaScript, HTML, CSS', link: 'github.com/aditirao/split',
+        bullets: 'A small app three hostels use to settle shared bills' }
+    ];
+    state.interns = [
+      { id: uid(), company: 'Zoho', role: 'QA intern', when: 'May to July 2025', tags: 'Testing, SQL',
+        bullets: 'Wrote 60 test cases for the mail app and logged 24 bugs, 18 of them fixed before release' }
+    ];
+    state.job = { company: 'Freshworks', role: 'Software Engineer, fresher', url: '', jd: SAMPLE_JD, musts: [], nices: [], parsed: false };
+    var got = parseJD(SAMPLE_JD);
+    state.job.musts = got.musts; state.job.nices = got.nices; state.job.parsed = true;
+    state.people = []; state.msgs = {}; state.follow = {}; state.history = [];
+    ensurePeople();
+  }
+
+  /* ---------- drawing the tags and the rest ---------- */
+  function renderJob() {
+    if ($('job-company')) $('job-company').value = state.job.company || '';
+    if ($('job-role')) $('job-role').value = state.job.role || '';
+    if ($('job-url')) $('job-url').value = state.job.url || '';
+    if ($('job-jd')) $('job-jd').value = state.job.jd || '';
+    var n = (state.job.musts || []).length, m = (state.job.nices || []).length;
+    if ($('parse-note')) {
+      $('parse-note').textContent = state.job.parsed
+        ? n + ' must have' + (n === 1 ? '' : 's') + ', ' + m + ' nice to have' + (m === 1 ? '' : 's') + ' read from it.'
+        : 'Nothing read yet.';
+    }
+  }
+  function renderTags() {
+    pills($('must-pills'), state.job.musts, { must: true, empty: 'Nothing yet. Press Read the description above, or add them yourself.' });
+    pills($('nice-pills'), state.job.nices, { empty: 'Nothing yet.' });
+  }
+  function projById(id) { return state.projects.filter(function (p) { return p.id === id; })[0]; }
+  function internById(id) { return state.interns.filter(function (p) { return p.id === id; })[0]; }
+
+  var saveT = null;
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 250); }
+
+  function addSkill() {
+    var v = $('skill-input').value;
+    if (addTag(state.skills, v)) { $('skill-input').value = ''; renderMe(); save(); toast('Added'); }
+    else toast(v.trim() ? 'That one is already there' : 'Type a skill first');
+  }
+  function addTagFrom(inputId, list, after) {
+    var el = $(inputId);
+    if (addTag(list, el.value)) { el.value = ''; after(); save(); }
+    else toast(el.value.trim() ? 'That one is already there' : 'Type something first');
+  }
+
+  function parseFromForm() {
+    var jd = $('job-jd').value;
+    if (!jd.trim()) { toast('Paste the job description first'); $('job-jd').focus(); return; }
+    var got = parseJD(jd);
+    state.job.jd = jd;
+    state.job.musts = got.musts;
+    state.job.nices = got.nices;
+    state.job.parsed = true;
+    renderTags();
+    $('parse-note').textContent = got.musts.length + ' must have' + (got.musts.length === 1 ? '' : 's') + ', ' +
+      got.nices.length + ' nice to have' + (got.nices.length === 1 ? '' : 's') + ' read from it.';
+    save();
+    toast('Read it: ' + got.musts.length + ' must haves');
+  }
+
+  /* ---------- events ---------- */
+  function onClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var stepBtn = t.closest('[data-step]');
+    if (stepBtn) { show(stepBtn.getAttribute('data-step')); return; }
+    var go = t.closest('[data-goto]');
+    if (go) { show(go.getAttribute('data-goto')); return; }
+    if (t.closest('#goto-me')) { show('me'); return; }
+
+    var rm = t.closest('[data-rm]');
+    if (rm) {
+      var host = rm.closest('.k-pills');
+      var i = parseInt(rm.getAttribute('data-rm'), 10);
+      if (host && host.id === 'skills-pills') { state.skills.splice(i, 1); renderMe(); }
+      else if (host && host.id === 'must-pills') { state.job.musts.splice(i, 1); renderTags(); }
+      else if (host && host.id === 'nice-pills') { state.job.nices.splice(i, 1); renderTags(); }
+      save(); return;
+    }
+    var miss = t.closest('[data-miss]');
+    if (miss) {
+      show('me');
+      $('skill-input').value = miss.getAttribute('data-miss');
+      $('skill-input').focus();
+      toast('Add it if you really have it, then come back');
+      return;
+    }
+    var delp = t.closest('[data-delproj]');
+    if (delp) { state.projects = state.projects.filter(function (p) { return p.id !== delp.getAttribute('data-delproj'); }); renderProjects(); save(); return; }
+    var deli = t.closest('[data-delintern]');
+    if (deli) { state.interns = state.interns.filter(function (p) { return p.id !== deli.getAttribute('data-delintern'); }); renderInterns(); save(); return; }
+
+    if (t.closest('#skill-add')) { addSkill(); return; }
+    if (t.closest('#project-add')) { state.projects.push(newProject()); renderProjects(); save(); return; }
+    if (t.closest('#intern-add')) { state.interns.push(newIntern()); renderInterns(); save(); return; }
+    if (t.closest('#job-parse')) { parseFromForm(); return; }
+    if (t.closest('#must-add')) { addTagFrom('must-input', state.job.musts, renderTags); return; }
+    if (t.closest('#nice-add')) { addTagFrom('nice-input', state.job.nices, renderTags); return; }
+    if (t.closest('#load-sample')) { loadSample(); renderMe(); renderTags(); renderJob(); show('me'); sampleBanner(); save(); toast('Sample loaded'); return; }
+    if (t.closest('#resume-copy')) { copyText(resumeText(), 'Resume text copied'); return; }
+    if (t.closest('#resume-print')) {
+      var ok = false;
+      try { window.print(); ok = true; } catch (err) { ok = false; }
+      if (!ok) { $('resume-fallback').hidden = false; }
+      else { $('resume-fallback').hidden = false; }
+      return;
+    }
+    var cq = t.closest('[data-copyq]');
+    if (cq) { copyText(searchQuery(cq.getAttribute('data-copyq')), 'Search words copied'); return; }
+    var cm = t.closest('[data-copymsg]');
+    if (cm) { var k = cm.getAttribute('data-copymsg'); copyText(msgOf(k).lines.join('\n\n'), 'Three lines copied'); return; }
+    var cn = t.closest('[data-copynote]');
+    if (cn) { copyText(msgOf(cn.getAttribute('data-copynote')).note, 'Note copied'); return; }
+    var st = t.closest('[data-sent]');
+    if (st) {
+      var kk = st.getAttribute('data-sent');
+      msgOf(kk).sentAt = today();
+      renderMsgs(); save();
+      toast('Marked sent today. Follow up on ' + followDate(today()) + '.');
+      return;
+    }
+    var rd = t.closest('[data-redraft]');
+    if (rd) {
+      var kr = rd.getAttribute('data-redraft');
+      var keepSent = (state.msgs[kr] || {}).sentAt || '';
+      state.msgs[kr] = { lines: draftFor(kr), note: noteFor(kr), sentAt: keepSent, followedAt: '' };
+      renderMsgs(); save(); toast('Written again from your details');
+      return;
+    }
+    var cf = t.closest('[data-copyfollow]');
+    if (cf) { copyText(followLines(cf.getAttribute('data-copyfollow')).join('\n\n'), 'Follow up copied'); return; }
+    var fd = t.closest('[data-followed]');
+    if (fd) {
+      var kf = fd.getAttribute('data-followed');
+      msgOf(kf).followedAt = today();
+      renderFollow(); save();
+      var nx = nextPerson();
+      toast(nx ? 'Done. Next: ' + nx.name : 'That is all four. No second follow up.');
+      return;
+    }
+    if (t.closest('#new-job')) {
+      var sentCount = PTYPES.filter(function (tt) { var m = (state.msgs || {})[tt.k]; return m && m.sentAt; }).length;
+      if (state.job.company || state.job.role) {
+        state.history.push({ company: state.job.company, role: state.job.role, when: today(), people: sentCount });
+      }
+      state.job = { company: '', role: '', jd: '', url: '', musts: [], nices: [], parsed: false };
+      state.people = []; state.msgs = {}; state.follow = {};
+      ensurePeople();
+      $('job-company').value = ''; $('job-role').value = ''; $('job-jd').value = ''; $('job-url').value = '';
+      $('parse-note').textContent = 'Nothing read yet.';
+      renderTags(); renderJob(); show('job'); save();
+      toast('New job. Your details are still here.');
+      return;
+    }
+    if (t.closest('#reset-all')) {
+      if (!window.confirm('Erase everything on this device? Your details, projects, jobs and messages all go.')) return;
+      state = blank(); ensurePeople(); renderMe(); renderTags(); show('me'); save();
+      toast('Everything erased');
+      return;
+    }
+  }
+
+  function onInput(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.hasAttribute && t.hasAttribute('data-p')) {
+      var p = projById(t.getAttribute('data-p'));
+      if (p) { p[t.getAttribute('data-f')] = t.value; saveSoon(); }
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-i')) {
+      var it = internById(t.getAttribute('data-i'));
+      if (it) { it[t.getAttribute('data-f')] = t.value; saveSoon(); }
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-person')) {
+      var pp = personOf(t.getAttribute('data-person'));
+      if (pp) { pp[t.getAttribute('data-f')] = t.value; saveSoon(); }
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-msg')) {
+      var k = t.getAttribute('data-msg'), idx = parseInt(t.getAttribute('data-i'), 10);
+      var m = msgOf(k);
+      m.lines[idx] = t.value;
+      var wc = $('wc-' + k);
+      if (wc) wc.textContent = wordCount(m.lines.join(' ')) + ' words';
+      grow(t);
+      saveSoon();
+      return;
+    }
+    if (t.hasAttribute && t.hasAttribute('data-note')) {
+      var kn = t.getAttribute('data-note');
+      msgOf(kn).note = t.value;
+      var nc = $('nc-' + kn);
+      if (nc) nc.innerHTML = '<b class="' + (t.value.length > 200 ? 'over' : '') + '">' + t.value.length + '</b>/200';
+      saveSoon();
+      return;
+    }
+    var id = t.id || '';
+    if (id.indexOf('me-') === 0) {
+      var f = id.slice(3);
+      if (f === 'score') state.score = t.value;
+      else if (f === 'scoreUrl') state.scoreUrl = t.value;
+      else state.me[f] = t.value;
+      saveSoon();
+      return;
+    }
+    if (id.indexOf('job-') === 0) {
+      var jf = id.slice(4);
+      if (jf === 'jd' || jf === 'company' || jf === 'role' || jf === 'url') { state.job[jf] = t.value; saveSoon(); }
+    }
+  }
+
+  function onKey(e) {
+    if (e.key !== 'Enter') return;
+    var id = e.target && e.target.id;
+    if (id === 'skill-input') { e.preventDefault(); addSkill(); }
+    else if (id === 'must-input') { e.preventDefault(); addTagFrom('must-input', state.job.musts, renderTags); }
+    else if (id === 'nice-input') { e.preventDefault(); addTagFrom('nice-input', state.job.nices, renderTags); }
+  }
+
+  function sampleBanner() {
+    var v = $('v-me');
+    if (!v || $('sample-note')) return;
+    var d = document.createElement('div');
+    d.id = 'sample-note';
+    d.className = 'k-note';
+    d.innerHTML = 'This is a sample fresher, filled in so you can walk the whole thing in a minute. Type over any of it, or press Erase everything in the last step.';
+    v.insertBefore(d, v.children[1] || null);
+  }
+
+  function wire() {
+    document.addEventListener('click', onClick);
+    document.addEventListener('input', onInput);
+    document.addEventListener('change', function (e) {
+      onInput(e);
+      var t = e.target;
+      if (t && t.hasAttribute && (t.hasAttribute('data-msg') || t.hasAttribute('data-note'))) renderMsgs();
+    });
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('submit', function (e) { e.preventDefault(); });
+  }
+
+  function init() {
+    var had = load();
+    noteStorage();
+    if (!had) { loadSample(); }
+    renderMe();
+    renderTags();
+    renderJob();
+    show(had ? (state.step || 'me') : 'me', false);
+    if (!had) {
+      sampleBanner();
+      $('parse-note').textContent = state.job.musts.length + ' must haves, ' + state.job.nices.length + ' nice to haves read from the sample description.';
+    }
+    wire();
+  }
+
+  /* The AI layer goes here later. Today it writes nothing and returns null,
+     and every caller falls back to the local rules. Keep it async so switching
+     it on is a change inside this one function. */
+  async function aiWrite(instruction, data) {
+    return null;
+  }
+
+  /* a small seam for testing the parser and the state from the console */
+  window.__kit = {
+    parse: function (t) { return parseJD(t); },
+    state: function () { return state; },
+    sample: function () { loadSample(); renderMe(); renderTags(); renderJob(); show('me'); save(); },
+    terms: function () { return ALL_TERMS.length; },
+    aiWrite: aiWrite
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

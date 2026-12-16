@@ -349,6 +349,7 @@
     if (e && e.cancelable) e.preventDefault();
     pushing = true;
     pushed = true;
+    document.body.classList.add('hero-pushed');   /* the first-screen words step aside */
     pushT0 = 0;
     if (warp) warp.style.opacity = '1';
     if (window.scrollY) window.scrollTo(0, 0);
@@ -388,6 +389,7 @@
     var y = window.scrollY;
     /* the first screen is the word alone; from chapter 1 the live page returns */
     document.body.classList.toggle('wordscreen', !(y > window.innerHeight * 0.35) && !dead);
+    if (y > window.innerHeight * 0.35) document.body.classList.remove('hero-pushed');
     if (pushing) return;
     /* the word belongs to the hero screen; it is gone once the page has left */
     var away = y > window.innerHeight * 0.5;

@@ -1553,7 +1553,7 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
       pills: [{ t: 'today', x: 21, y: 33 }, { t: 'one line', x: 78, y: 34, hot: 1 }]
     }
   ];
-  var RAIL = ['Intro', 'Fresher', 'Switcher', 'LinkedIn', 'Appraisal', 'The log', 'Work test', 'Money', 'Start'];
+  var RAIL = ['Intro', 'Fresher', 'Switcher', 'LinkedIn', 'Appraisal', 'The log', 'Work test', 'Free', 'Start'];
 
 /* ---------- v3 home engine ---------- */
   function initScene() {
@@ -1628,9 +1628,13 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
       pL.classList.add('go'); pR.classList.add('go');
 
       var narrow = window.innerWidth < 760;
+      var wr = wm.getBoundingClientRect();
       pillsBox.innerHTML = ch.pills.filter(function (p, k) { return !narrow || k < 2; }).map(function (p, k) {
         var px = 50 + (p.x - 50) * (window.innerWidth < 760 ? 1 : 0.6);
-        return '<span class="pill' + (p.hot ? ' hot' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + p.y + '%;animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
+        /* on a phone a right-hand pill would land on the last letter, so it goes on a line above the word */
+        var top = p.y + '%';
+        if (narrow) top = '29%';   /* one line above the word, which sits at 31% on a phone */
+        return '<span class="pill' + (p.hot ? ' hot' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + top + ';animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
       }).join('');
       requestAnimationFrame(function () {
         Array.prototype.forEach.call(pillsBox.children, function (n) { n.setAttribute('data-on', ''); });

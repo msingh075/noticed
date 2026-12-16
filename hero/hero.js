@@ -26,7 +26,7 @@
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var STEP = 4.2;          /* device px between particles, the page's grain */
   var DOTFIX = 3.2;        /* device px dot */
-  var DRIFT = 0.5, PUSH_R = 78, PUSH_F = 26, DOT = 3.0;
+  var DRIFT = 0.9, PUSH_R = 96, PUSH_F = 26, DOT = 3.0;
 
   /* the move: first letter starts at 0, the last letter lands about 1.2s in */
   var ARRIVE_SPREAD = 520;   /* ms from the first letter to the last */
@@ -219,6 +219,10 @@
     var sinB = Math.sin(tNow * 0.00033), cosB = Math.cos(tNow * 0.00033);
     var landAll = stride > 2;        /* the frame rate gave up: finish now */
     var hx = DOT / 2;
+    /* once the word has landed, a slow wave crosses it every few seconds, so
+       the screen is never completely still */
+    var waveOn = state === 'holding' && !pushing && !releasing;
+    var waveX = ((tNow % 5200) / 5200 * 1.5 - 0.25) * W, waveW = W * 0.09, waveH = 5 * DPR;
 
     for (var bi = 0; bi < buckets.length; bi++) {
       var list = buckets[bi];
@@ -237,6 +241,10 @@
         /* the room's own drift, as on the live page */
         x += (sinA * p.c1 + cosA * p.s1) * dw;
         y += (cosB * p.c2 - sinB * p.s2) * dw;
+        if (waveOn) {
+          var wd = (x - waveX) / waveW;
+          if (wd > -1 && wd < 1) { var wk = 1 - wd * wd; y -= wk * wk * waveH; sz += wk * wk * DOT * 0.22; }
+        }
         if (pointer.on && e >= 1) {
           var dx = x - pointer.x, dy = y - pointer.y, d2 = dx * dx + dy * dy;
           if (d2 < pr * pr) {

@@ -567,30 +567,56 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
   }
 
   var MUST_CUES = /\b(must|required|requirement|requirements|minimum|essential|mandatory|needs?|should have|strong in|proficien\w* in|expertise in|hands on)\b/i;
+  var INTENS = /\b(excellent|strong|proven|solid|good|great|outstanding|demonstrated|track record|deep)\b/i;
+  /* a bullet can carry its number in words: "four years", "three hours to ten minutes" */
+  var NUM_WORDS = /\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|lakh|lakhs|crore|crores|million|billion|half|double|triple|twice)\b/i;
+  function hasNumber(s) { return /\d/.test(String(s || '')) || NUM_WORDS.test(String(s || '')); }
   var NICE_CUES = /\b(preferred|preferably|plus|good to have|nice to have|bonus|desirable|advantage\w*|familiarity|exposure|optional|added advantage)\b/i;
-  var MUST_LINE = /\b(requirements?|must have|must-have|essential|minimum|qualifications?|what you need|skills? required|responsibilities)\b/i;
+  /* a line is a heading, not a sentence, when it is short and does not end in punctuation */
+  function isHeading(line) {
+    return line.length <= 64 && !/[.;!?]$/.test(line) && line.split(/\s+/).length <= 8;
+  }
+  /* requirement and qualification language: the only place a must have can come from */
+  var HEAD_MUST = /\b(requirements?|must have|must-have|essential|minimum|qualifications?|what you need|what we.re looking for|required skills|skills? required|education and experience|education & experience|skills? and competencies|skills & competencies|skills?|competencies|competenc\w*|about you)\b/i;
+  /* everything that is not a requirement: duties, company blurb, perks */
+  var HEAD_OFF = /\b(responsibilities|what you.ll do|the role|about the role|about us|about the job|about the company|day to day|duties|why |benefits|perks|what we offer|the team|who we are)\b/i;
   var NICE_LINE = /\b(preferred|good to have|nice to have|bonus|desirable|added advantage|plus)\b/i;
 
   function parseJD(text) {
     var musts = [], nices = [];
-    var seen = {};
-    var section = 'nice';
+    var seen = {};        /* key -> 'must' or 'nice' */
+    var section = 'off';  /* off until a heading says otherwise */
     var lines = String(text || '').split(/\r?\n/);
     lines.forEach(function (raw) {
       var line = raw.trim();
       if (!line) return;
-      if (MUST_LINE.test(line) && !NICE_LINE.test(line)) section = 'must';
-      else if (NICE_LINE.test(line)) section = 'nice';
+      var head = isHeading(line);
+      /* a heading can also open a long paragraph, as in "Why MishiPay? You'll work with..." */
+      if (head && HEAD_OFF.test(line)) section = 'off';
+      else if (HEAD_OFF.test(line.slice(0, 45))) section = 'off';
+      else if (head && NICE_LINE.test(line)) section = 'nice';
+      else if (head && HEAD_MUST.test(line)) section = 'must';
       var n = ' ' + norm(line) + ' ';
       ALL_TERMS.forEach(function (t) {
         var idx = n.indexOf(' ' + t.key + ' ');
         if (idx < 0) return;
         var before = n.slice(Math.max(0, idx - 70), idx);
-        var kind = section;
+        var kind;
         if (NICE_CUES.test(before)) kind = 'nice';
-        else if (MUST_CUES.test(before)) kind = 'must';
-        if (seen[t.key]) return;
-        seen[t.key] = true;
+        else if (MUST_CUES.test(before) || INTENS.test(before)) kind = 'must';
+        else if (section === 'must') kind = 'must';
+        else kind = 'nice';
+        if (seen[t.key]) {
+          /* named in a duties paragraph first, asked for as a requirement later: promote it */
+          if (kind === 'must' && seen[t.key] === 'nice') {
+            var at = nices.indexOf(t.label);
+            if (at >= 0) nices.splice(at, 1);
+            musts.push(t.label);
+            seen[t.key] = 'must';
+          }
+          return;
+        }
+        seen[t.key] = kind;
         (kind === 'must' ? musts : nices).push(t.label);
       });
     });
@@ -780,14 +806,13 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
     var skills = state.skills.map(function (s, i) { return { s: s, hit: skillHit(s, musts, nices), i: i }; })
       .sort(function (a, b) { return b.hit - a.hit || a.i - b.i; }).map(function (x) { return x.s; });
 
-    var who = [];
-    if (me.degree) who.push(esc(me.degree) + (me.college ? ' · ' + esc(me.college) : '') + (me.gradYear ? ' · ' + esc(me.gradYear) : ''));
-    else if (me.college) who.push(esc(me.college));
+    /* the sub-line carries contact details only: the degree, college and year
+       already have their own line under Education, and no CV should say it twice */
     var contact = [me.email, me.phone, me.city, me.linkedin].filter(Boolean).map(esc).join(' · ');
 
     var html = '';
     html += '<h1>' + esc(me.name || 'Your name') + '</h1>';
-    html += '<p class="who">' + (who[0] || 'Degree · college · year') + (contact ? '<br>' + contact : '') + '</p>';
+    if (contact) html += '<p class="who">' + contact + '</p>';
 
     html += '<h2>Education</h2>';
     html += '<p><b>' + esc(me.degree || 'Your degree') + '</b>' + (me.college ? ', ' + esc(me.college) : '') +
@@ -806,7 +831,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
       if (lines.length) {
         html += '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
       }
-      lines.forEach(function (l) { if (!/\d/.test(l)) flags.push({ where: p.name || 'Project', line: l }); });
+      lines.forEach(function (l) { if (!hasNumber(l)) flags.push({ where: p.name || 'Project', line: l }); });
       html += '</div>';
     });
 
@@ -818,7 +843,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
           (p.when ? ' <span class="m">· ' + esc(p.when) + '</span>' : '') + '</p>';
         var lines = String(p.bullets || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
         if (lines.length) html += '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
-        lines.forEach(function (l) { if (!/\d/.test(l)) flags.push({ where: p.company || 'Internship', line: l }); });
+        lines.forEach(function (l) { if (!hasNumber(l)) flags.push({ where: p.company || 'Internship', line: l }); });
         html += '</div>';
       });
     }

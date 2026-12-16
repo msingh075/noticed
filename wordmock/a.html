@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>noticed. decode / A</title>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="stylesheet" href="../site.css">
+<style>
+html,body{height:100%}
+body.wm{overflow:hidden;background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased}
+
+/* the room: same dots, same wall and floor rules as the live root */
+.wm-room{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.wm-room .dotsbg{opacity:.55}
+.wm-room .backwall{opacity:.5}
+.wm-room .floor{opacity:.85}
+
+#rain{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+.wm-top{position:absolute;inset:0 0 auto;z-index:3;display:flex;
+  justify-content:space-between;align-items:baseline;
+  padding:var(--gutter);font-family:var(--mono),monospace;font-size:12px}
+.wm-top a{text-decoration:none}
+.wm-top .wm-tag{color:var(--dim);letter-spacing:.02em}
+
+.wm-mid{position:absolute;inset:0;z-index:2;display:flex;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:0 22px;text-align:center}
+
+.wm-eyebrow{display:flex;align-items:center;gap:10px;margin:0 0 clamp(16px,3.4vw,28px);
+  font-family:var(--mono),monospace;font-size:12px;letter-spacing:.02em;
+  text-transform:uppercase;color:var(--dim)}
+.wm-eyebrow i{width:6px;height:6px;background:var(--line);display:block;
+  border-radius:50%;flex:none}
+
+.wm-line{margin:0;max-width:24ch;
+  font-family:var(--sans),system-ui,sans-serif;
+  font-weight:500;font-size:clamp(21px,4.6vw,38px);line-height:1.32;
+  letter-spacing:-.015em;text-wrap:balance}
+
+.wm-word{margin:clamp(14px,3.4vw,34px) 0 0;
+  font-family:var(--sans),system-ui,sans-serif;
+  font-weight:800;font-stretch:75%;
+  font-size:clamp(56px,12.4vw,196px);line-height:.98;letter-spacing:-.02em;
+  white-space:nowrap;color:var(--ink)}
+
+/* one unit: a word, or a single letter in B. The width is frozen to the real
+   text so the line does not wobble while the glyphs change. */
+.u{display:inline-block;vertical-align:bottom;text-align:center;
+  font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+.wd{margin-right:.26em}
+.wd:last-child{margin-right:0}
+.w{display:inline-block;white-space:nowrap;margin-right:.26em}
+.w:last-child{margin-right:0}
+.u.s{color:var(--dim);font-stretch:62%}
+.u.d{color:var(--ink)}
+
+.wm-replay{margin-top:clamp(26px,5vw,46px)}
+
+.wm-foot{position:absolute;inset:auto 0 0;z-index:3;display:flex;
+  justify-content:space-between;gap:16px;
+  padding:var(--gutter);font-family:var(--mono),monospace;font-size:11px;
+  color:var(--dim);letter-spacing:.02em}
+
+@media (max-width:520px){
+  .wm-foot{flex-direction:column;gap:6px;align-items:center;text-align:center}
+}
+</style>
+</head>
+<body class="wm wm-a" data-tone="dark">
+<div class="wm-room">
+  <div class="dotsbg"></div>
+  <div class="backwall"></div>
+  <div class="floor"></div>
+</div>
+
+
+<div class="wm-top">
+  <a class="home-mark" href="../">noticed<b>.</b></a>
+  <span class="wm-tag">mock A &nbsp;/&nbsp; decode</span>
+</div>
+
+<main class="wm-mid">
+  <p class="wm-eyebrow"><i></i>Chapter 02 &nbsp;/&nbsp; Fresher</p>
+  <p class="wm-line" id="line">You will forget what you did. Noticed won't.</p>
+  <h1 class="wm-word" id="word">FRESHER</h1>
+  <button class="btn wm-replay" id="replay" type="button">Replay</button>
+</main>
+
+<div class="wm-foot">
+  <span>A &nbsp;/&nbsp; each word flickers, then locks &middot; word after word</span>
+  <span>same motion on phone and laptop</span>
+</div>
+
+<script>window.WM_V = {mode:"word",start:140,stag:130,dur:430,gap:160,wdur:620,wstag:70,tick:55,rain:false};</script>
+<script>
+(function(){
+  var LINE = "You will forget what you did. Noticed won't.";
+  var WORD = "FRESHER";
+  var V = window.WM_V;
+  var GLYPHS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&@*+=/<>';
+
+  var line = document.getElementById('line');
+  var wordEl = document.getElementById('word');
+  var units = [];
+  var total = 0;
+
+  /* deterministic noise: the same tick always yields the same glyphs, so a
+     capture can seek to any moment and get the frame that moment shows */
+  function hash(n){
+    n = (n ^ 61) ^ (n >>> 16);
+    n = n + (n << 3);
+    n = n ^ (n >>> 4);
+    n = Math.imul(n, 0x27d4eb2d);
+    n = n ^ (n >>> 15);
+    return n >>> 0;
+  }
+  function glyph(seed){ return GLYPHS[seed % GLYPHS.length]; }
+  function scramble(text, idx, tick){
+    var out = '';
+    for (var k = 0; k < text.length; k++){
+      var ch = text.charAt(k);
+      out += (ch === ' ') ? ' ' : glyph(hash(idx * 7919 + tick * 104729 + k * 31));
+    }
+    return out;
+  }
+
+  function unit(parent, text, idx, start, dur, cls){
+    var el = document.createElement('span');
+    el.className = 'u' + (cls ? ' ' + cls : '');
+    el.textContent = text;
+    parent.appendChild(el);
+    /* freeze the box at the real text's width */
+    var w = el.getBoundingClientRect().width;
+    el.style.width = w.toFixed(2) + 'px';
+    el.style.visibility = 'hidden';
+    var u = { el: el, text: text, idx: idx, start: start, dur: dur };
+    units.push(u);
+    if (start + dur > total) total = start + dur;
+    return u;
+  }
+  function gap(parent){
+    var s = document.createElement('span');
+    s.className = 'u sp';
+    parent.appendChild(s);
+  }
+
+  function build(){
+    units.length = 0;
+    total = 0;
+    line.innerHTML = '';
+    wordEl.innerHTML = '';
+
+    if (V.mode === 'letter'){
+      var n = 0;
+      LINE.split(' ').forEach(function(w){
+        var box = document.createElement('span');
+        box.className = 'w';
+        line.appendChild(box);
+        w.split('').forEach(function(ch){
+          var lock = V.start + n * V.stag;
+          unit(box, ch, n, Math.max(0, lock - V.dur), V.dur);
+          n++;
+        });
+      });
+      var base = V.start + n * V.stag + V.gap;
+      WORD.split('').forEach(function(ch, k){
+        var lock = base + k * V.wstag;
+        unit(wordEl, ch, 400 + k, Math.max(0, lock - V.wdur), V.wdur);
+      });
+    } else {
+      var ws = LINE.split(' ');
+      ws.forEach(function(w, i){
+        unit(line, w, i, V.start + i * V.stag, V.dur, 'wd');
+      });
+      var wStart = V.start + (ws.length - 1) * V.stag + V.dur + V.gap;
+      unit(wordEl, WORD, 400, wStart, V.wdur);
+    }
+  }
+
+  function paint(t){
+    for (var i = 0; i < units.length; i++){
+      var u = units[i];
+      var local = t - u.start;
+      var base = u.el.classList.contains('wd') ? 'u wd' : 'u';
+      if (local < 0){
+        u.el.textContent = u.text;
+        u.el.style.visibility = 'hidden';
+        u.el.className = base;
+        continue;
+      }
+      u.el.style.visibility = 'visible';
+      if (local < u.dur){
+        var tick = Math.floor(local / V.tick);
+        u.el.textContent = scramble(u.text, u.idx, tick);
+        u.el.className = base + ' s';
+      } else {
+        u.el.textContent = u.text;
+        u.el.className = base + ' d';
+      }
+    }
+    if (V.rain) drawRain(t);
+  }
+
+  /* ---------- the rain behind C ---------- */
+  var cvs = document.getElementById('rain'), ctx = null, cols = [], W = 0, H = 0;
+  function sizeRain(){
+    if (!cvs) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr);
+    cvs.style.width = W + 'px'; cvs.style.height = H + 'px';
+    ctx = cvs.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(9, Math.round(W / 34));
+    cols = [];
+    for (var i = 0; i < n; i++){
+      cols.push({
+        x: (i + 0.5) / n * W + ((hash(i + 3) % 100) / 100 - 0.5) * (W / n) * 0.6,
+        sp: 26 + (hash(i + 11) % 46),
+        off: hash(i + 29) % 2000,
+        len: 7 + (hash(i + 5) % 13)
+      });
+    }
+  }
+  function drawRain(t){
+    if (!ctx) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '500 11px "JetBrains Mono", ui-monospace, monospace';
+    ctx.textBaseline = 'top';
+    var step = 15;
+    for (var i = 0; i < cols.length; i++){
+      var c = cols[i];
+      var span = H + c.len * step;
+      var y0 = ((t / 1000) * c.sp + c.off) % span - c.len * step;
+      for (var k = 0; k < c.len; k++){
+        var y = y0 + k * step;
+        if (y < -step || y > H + step) continue;
+        var a = (0.03 + 0.14 * (k / c.len)) * (0.42 + 0.58 * (y / H));
+        ctx.fillStyle = 'rgba(236,233,227,' + a.toFixed(3) + ')';
+        ctx.fillText(glyph(hash(i * 131 + k * 17 + Math.floor(t / 80))), c.x, y);
+      }
+    }
+  }
+
+  /* ---------- play, replay, seek ---------- */
+  var t0 = null, raf = null;
+  function frame(now){
+    if (t0 === null) t0 = now;
+    paint(now - t0);
+    raf = requestAnimationFrame(frame);
+  }
+  function play(){
+    if (raf) cancelAnimationFrame(raf);
+    t0 = null;
+    paint(0);
+    raf = requestAnimationFrame(frame);
+  }
+  function stop(){
+    if (raf) cancelAnimationFrame(raf);
+    raf = null;
+  }
+  window.wmSeek = function(ms){ stop(); paint(ms); };
+
+  function start(){
+    build();
+    if (V.rain) sizeRain();
+    var q = new URLSearchParams(location.search);
+    if (q.has('t')){
+      stop();
+      paint(Number(q.get('t')) || 0);
+      return;
+    }
+    play();
+    document.getElementById('replay').addEventListener('click', play);
+    window.addEventListener('resize', function(){
+      build();
+      if (V.rain) sizeRain();
+      play();
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) stop(); else play();
+    });
+  }
+
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+  else window.addEventListener('load', start);
+})();
+</script>
+</body>
+</html>

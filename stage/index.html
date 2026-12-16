@@ -27,8 +27,7 @@ body[data-tone="light"]{
 html{background:var(--bg);scroll-snap-type:y proximity;scroll-behavior:smooth}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;transition:background-color .5s linear,color .5s linear;
-  overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 
@@ -308,12 +307,16 @@ function makeShape(name, n, seed){
       y = rr2 * Math.sin(ph) * 0.9;
       z = (tr + rr2 * Math.cos(ph)) * Math.sin(a);
     } else if (name === 'grid'){
-      var sheet = Math.floor(r() * 3);
-      a = r() * 2 - 1; b = r() * 2 - 1;
-      if (sheet === 0){ x = a * R; y = b * R; z = 0; }
-      else if (sheet === 1){ x = a * R; y = 0; z = b * R; }
-      else { x = 0; y = a * R; z = b * R; }
-      x += (r() - 0.5) * 12; y += (r() - 0.5) * 12; z += (r() - 0.5) * 12;
+      /* a stack of pages: five discs, tilted back so the faces read */
+      var layer = Math.floor(r() * 5);
+      var lr = R * (0.60 + 0.36 * (layer / 4));
+      a = r() * Math.PI * 2;
+      var rad = lr * Math.sqrt(r());
+      x = Math.cos(a) * rad; z = Math.sin(a) * rad;
+      y = (layer - 2) * R * 0.33;
+      var ct2 = Math.cos(0.62), st2 = Math.sin(0.62);
+      var yy3 = y * ct2 - z * st2, zz3 = y * st2 + z * ct2;
+      y = yy3; z = zz3;
     } else if (name === 'helix'){
       t = r();
       a = t * Math.PI * 5.2;
@@ -322,8 +325,9 @@ function makeShape(name, n, seed){
       y = (t - 0.5) * R * 2.1 + (r() - 0.5) * 14;
     } else if (name === 'spiral'){
       t = r(); a = t * Math.PI * 7.5;
-      var sr = R * (0.12 + 0.9 * t);
-      x = Math.cos(a) * sr; y = (r() - 0.5) * 26; z = Math.sin(a) * sr;
+      var sr = R * (0.10 + 0.88 * t);
+      x = Math.cos(a) * sr; z = Math.sin(a) * sr;
+      y = (t - 0.5) * R * 1.9 + (r() - 0.5) * 34;
     } else if (name === 'dial'){
       var ring = r();
       a = r() * Math.PI * 2;
@@ -335,10 +339,20 @@ function makeShape(name, n, seed){
         var tr2 = R * (0.55 + 0.35 * r());
         x = Math.cos(tick) * tr2; z = Math.sin(tick) * tr2; y = (r() - 0.5) * 14;
       }
+      var ct3 = Math.cos(0.70), st3 = Math.sin(0.70);
+      var yy4 = y * ct3 - z * st3, zz4 = y * st3 + z * ct3;
+      y = yy4; z = zz4;
     } else if (name === 'coin'){
-      a = r() * Math.PI * 2; var cr = R * Math.sqrt(r());
-      x = Math.cos(a) * cr; z = Math.sin(a) * cr;
-      y = (r() < 0.5 ? 1 : -1) * R * 0.16;
+      /* a coin standing on edge, both faces toward the camera, plus its rim */
+      a = r() * Math.PI * 2;
+      if (r() < 0.30){
+        x = Math.cos(a) * R * 0.97; y = Math.sin(a) * R * 0.97;
+        z = (r() * 2 - 1) * R * 0.20;
+      } else {
+        var cr = R * Math.sqrt(r()) * 0.97;
+        x = Math.cos(a) * cr; y = Math.sin(a) * cr;
+        z = (r() < 0.5 ? 1 : -1) * R * 0.20;
+      }
     } else if (name === 'column'){
       a = r() * Math.PI * 2;
       var rad = R * 0.42 * (0.75 + 0.25 * r());
@@ -544,7 +558,7 @@ function drawDots(t){
   var tilt = reduce ? 0 : Math.cos(t * 0.00027) * 0.03;
   var cs = Math.cos(sway), sn = Math.sin(sway);
   var ct = Math.cos(tilt), st = Math.sin(tilt);
-  var size = narrow ? 1.25 : 1.15;
+  var size = narrow ? 1.35 : 1.35;
   var i, x, y, z, p;
 
   for (i = 0; i < N; i++){
@@ -555,7 +569,7 @@ function drawDots(t){
     if (p.x < -40 || p.x > W + 40 || p.y < -40 || p.y > H + 40) continue;
     var depth = (z2 + 320) / 640;
     depth = depth < 0 ? 0 : depth > 1 ? 1 : depth;
-    var a = 0.07 + 0.60 * depth;
+    var a = 0.09 + 0.68 * depth;
     if (acc[i]){
       ctx.fillStyle = accC;
       ctx.globalAlpha = 0.30 + 0.50 * depth;
@@ -569,32 +583,49 @@ function drawDots(t){
   ctx.globalAlpha = 1;
 }
 
-/* title letters standing on the platform rim */
+/* title letters standing on the platform rim, laid out along the arc */
 function drawTitle(word, t){
   var text = word.toUpperCase();
-  var n = text.length;
   var inkC = getComputedStyle(document.body).color;
   var base = narrow ? 58 : 84;
-  /* keep the arc inside about 130 degrees */
-  var arc = Math.PI * 0.62;
-  var radius = PLAT.r * (narrow ? 0.94 : 0.96);
-  var spacing = arc / Math.max(1, n - 1);
-  var size = base;
+  var radius = PLAT.r * (narrow ? 0.92 : 0.96);
+  var maxAngle = Math.PI * 0.72;
+  var maxLen = radius * maxAngle;
 
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
+  ctx.font = '800 ' + base + 'px Archivo, system-ui, sans-serif';
 
-  for (var i = 0; i < n; i++){
-    var ch2 = text.charAt(i);
+  var widths = [], total = 0, i, ch2;
+  for (i = 0; i < text.length; i++){
+    ch2 = text.charAt(i);
+    var w = ch2 === ' ' ? base * 0.30 : ctx.measureText(ch2).width;
+    widths.push(w); total += w;
+  }
+  var size = base;
+  if (total > maxLen){                 /* shrink a title that would wrap too far */
+    size = base * (maxLen / total) * 0.98;
+    ctx.font = '800 ' + size.toFixed(1) + 'px Archivo, system-ui, sans-serif';
+    widths = []; total = 0;
+    for (i = 0; i < text.length; i++){
+      ch2 = text.charAt(i);
+      var w2 = ch2 === ' ' ? size * 0.30 : ctx.measureText(ch2).width;
+      widths.push(w2); total += w2;
+    }
+  }
+  var arcAngle = total / radius;
+  var centre = proj(0, 0, 0);
+  var run = 0;
+
+  for (i = 0; i < text.length; i++){
+    ch2 = text.charAt(i);
+    var mid = run + widths[i] / 2;
+    run += widths[i];
     if (ch2 === ' ') continue;
-    var a = -arc / 2 + i * spacing;
-    if (Math.abs(a) > Math.PI / 2) continue;         /* facing away */
-    var x = Math.sin(a) * radius;
-    var z = Math.cos(a) * radius;
-    var p = proj(x, 0, z);
+    var a = (mid / total - 0.5) * arcAngle;
+    if (Math.abs(a) > Math.PI / 2) continue;      /* facing away */
+    var p = proj(Math.sin(a) * radius, 0, Math.cos(a) * radius);
     var s = size * p.s;
-    /* thickness: repeat the letter a little further in, and darker */
-    var centre = proj(0, 0, 0);
     var dx = centre.x - p.x, dy = centre.y - p.y;
     var len = Math.hypot(dx, dy) || 1;
     dx /= len; dy /= len;
@@ -602,9 +633,8 @@ function drawTitle(word, t){
     ctx.translate(p.x, p.y);
     ctx.rotate(-a * 0.10);
     ctx.font = '800 ' + s.toFixed(1) + 'px Archivo, system-ui, sans-serif';
-    var steps = 10;
-    for (var k = steps; k >= 1; k--){
-      var d = k / steps;
+    for (var k = 10; k >= 1; k--){
+      var d = k / 10;
       ctx.fillStyle = shadeColour(inkC, 0.30 + 0.35 * (1 - d));
       ctx.fillText(ch2, dx * d * s * 0.10, dy * d * s * 0.10);
     }
@@ -680,6 +710,28 @@ function placeTags(t){
     tg.el.classList.add('on');
   });
 }
+
+/* deterministic seek, used for capture: chapter index k, may be fractional */
+window.stageSeek = function (k){
+  k = Math.max(0, Math.min(SITE.length - 1, k));
+  var de = document.documentElement, sb = de.style.scrollBehavior;
+  de.style.scrollBehavior = 'auto';
+  window.scrollTo(0, Math.round(k * window.innerHeight));
+  de.style.scrollBehavior = sb;
+  ch = k; target = k;
+  var n = Math.round(k);
+  setShape(n, true);
+  morph = 1;
+  for (var i = 0; i < N * 3; i++) cur[i] = to[i];
+  tone = SITE[n].tone;
+  document.body.dataset.tone = tone;
+  setChapter(n);
+  var l = document.getElementById('left'), r = document.getElementById('right');
+  var d = Math.abs(k - n), fade = 1 - Math.min(1, d * 1.7);
+  l.style.opacity = fade; r.style.opacity = fade;
+  return n;
+};
+window.wmSeek = function (ms){ return window.stageSeek(ms / 1000); };
 
 /* --------------------------------------------------------------- wiring */
 window.addEventListener('resize', size);

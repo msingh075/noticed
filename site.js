@@ -958,9 +958,11 @@
       pL.classList.add('go'); pR.classList.add('go');
 
       var narrow = window.innerWidth < 760;
-      pillsBox.innerHTML = ch.pills.filter(function (p, k) { return !narrow || k < 2; }).map(function (p, k) {
-        var px = 50 + (p.x - 50) * (window.innerWidth < 760 ? 1 : 0.6);
-        return '<span class="pill' + (p.hot ? ' hot' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + p.y + '%;animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
+      pillsBox.innerHTML = ch.pills.map(function (p, k) {
+        var px = 50 + (p.x - 50) * (narrow ? 1 : 0.6);
+        var top = p.y + '%';
+        if (narrow) top = (8 + Math.max(0, Math.min(1, (p.y - 29) / 20)) * 16).toFixed(1) + '%';
+        return '<span class="pill' + (p.hot ? ' hot' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + top + ';animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
       }).join('');
       requestAnimationFrame(function () {
         Array.prototype.forEach.call(pillsBox.children, function (n) { n.setAttribute('data-on', ''); });
@@ -999,7 +1001,7 @@
     });
 
     /* scroll drives the chapter */
-    var ticking = false;
+    var ticking = false, snapTimer = null;
     function onScroll() {
       if (ticking) return;
       ticking = true;
@@ -1010,6 +1012,15 @@
         var i = Math.round(window.scrollY / vh);
         if (i !== idx) set(i);
       });
+      if (snapTimer) clearTimeout(snapTimer);
+      snapTimer = setTimeout(function () {
+        snapTimer = null;
+        if (!document.body.classList.contains('home')) return;
+        var vh = window.innerHeight || 1;
+        var y = Math.round(window.scrollY / vh) * vh;
+        if (Math.abs(window.scrollY - y) < 2) return;
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      }, 120);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
 

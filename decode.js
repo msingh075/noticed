@@ -212,11 +212,10 @@
     return from + spans.length;
   }
 
-  /* The hero holds the chapter panels at opacity 0 until the page is
-     scrolled past it, so a decode started then would run where nobody can
-     see it. Wait for the panels to be on screen, then decode. */
+  /* The left panel is on the first screen at every width, so the chapter it
+     shows decodes there. The right column and the tags still wait behind the
+     hero, so wait until the panel that carries the words is really on screen. */
   function panelsOnScreen() {
-    if (document.body.classList.contains('wordscreen')) return false;
     var pL = document.getElementById('pLeft');
     if (!pL) return true;
     return parseFloat(getComputedStyle(pL).opacity) >= 0.999;

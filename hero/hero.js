@@ -2,8 +2,10 @@
  *
  * The word arrives out of the depth of the room: the dots come forward from
  * the back wall and lock into NOTICED, letters forming left to right, then it
- * holds. The hero ends there: the word sits still on black. Scrolling carries
- * on as the live page does: nav back, panel, decode, snap, rail.
+ * holds. The first scroll is a camera push: the room (its grid and its dots)
+ * rushes toward the viewer and past, while the word stays pinned, crisp and
+ * exactly the size it was. When the push lands, chapter 1 opens and the page
+ * carries on as the live page does: nav back, panel, decode, snap, rail.
  *
  * Same room, same ink, same particle grain as the live page: the type is the
  * page's own wordmark type, sampled on the same 4.2 device px grid, drawn at
@@ -33,7 +35,10 @@
 
   var mark, canvas, ctx, W = 0, H = 0, raf = null, t0 = 0, tNow = 0;
   var parts = [], buckets = [], sweepBox = [0, 0, 0, 0];
-  var state = 'arriving', hidden = false;
+  var state = 'arriving';
+  var warp = null, wctx = null, wW = 0, wH = 0, stars = [];
+  var pushing = false, pushed = false, pushT0 = 0, releasing = false, relT0 = 0;
+  var PUSH_MS = 1250, REL_MS = 560, WARP_K = 2.25;
   var pointer = { x: -9999, y: -9999, on: false };
   var ink = '#ece9e3';
   var fps = [], fpsDone = false, stride = 1, dead = false;
@@ -182,7 +187,9 @@
     var t = ts - t0;
 
     if (state === 'arriving' && t > ARRIVE_SPREAD + ARRIVE_K + ARRIVE_TAIL) state = 'holding';
-    if (!hidden && !dead) draw(t);
+    if (pushing) stepPush(ts);
+    else if (releasing) stepRelease(ts);
+    if (!dead) draw(t);
     if (!fpsDone && state === 'holding') checkFps(ts);
     raf = requestAnimationFrame(frame);
   }
@@ -259,16 +266,133 @@
     canvas.style.height = '100%';
   }
 
+  /* ---- the camera push -------------------------------------------------
+     A ring at the centre of the room and a field of streaks and dots that
+     rush outward and past the viewer as the push runs. The word is drawn on
+     its own canvas above this one and never moves: only the space moves. */
+  function buildWarp() {
+    var stage = document.querySelector('.stage');
+    if (!stage) return;
+    warp = document.createElement('canvas');
+    warp.id = 'warp';
+    warp.setAttribute('aria-hidden', 'true');
+    warp.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;' +
+      'pointer-events:none;opacity:0;transition:opacity .25s';
+    stage.insertBefore(warp, stage.querySelector('#wordmark') || null);
+    wctx = warp.getContext('2d');
+    var n = window.innerWidth < 700 ? 260 : 460;
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      stars.push({
+        a: Math.random() * Math.PI * 2,
+        u: 0.06 + Math.pow(Math.random(), 0.7) * 1.85,   /* how far out it sits, in ring radii */
+        w: 0.5 + Math.random() * 1.4,
+        al: 0.16 + Math.random() * 0.62
+      });
+    }
+    sizeWarp();
+  }
+
+  function sizeWarp() {
+    if (!warp) return;
+    wW = Math.round(window.innerWidth * DPR);
+    wH = Math.round(window.innerHeight * DPR);
+    warp.width = wW; warp.height = wH;
+  }
+
+  function ring(cx, cy, r, lw, a) {
+    if (r < 1 || r > Math.max(wW, wH) * 3.2) return;
+    wctx.globalAlpha = a;
+    wctx.lineWidth = lw;
+    wctx.beginPath();
+    wctx.arc(cx, cy, r, 0, Math.PI * 2);
+    wctx.stroke();
+  }
+
+  function drawWarp(p, alpha) {
+    if (!wctx) return;
+    wctx.setTransform(1, 0, 0, 1, 0, 0);
+    wctx.clearRect(0, 0, wW, wH);
+    if (alpha <= 0.002) return;
+    var cx = wW / 2, cy = wH * (window.innerWidth < 700 ? 0.5 : 0.56);
+    var base = Math.min(wW, wH) * 0.13;
+    var R = base * Math.exp(p * WARP_K);                 /* the ring, small then past the corners */
+    var Rp = base * Math.exp((p - 0.11) * WARP_K);       /* where each dot was a moment ago */
+    var grow = Math.min(1, 0.25 + p * 1.1);
+    wctx.strokeStyle = ink;
+    wctx.fillStyle = ink;
+    var i, st, dx, dy, r, r0;
+    for (i = 0; i < stars.length; i++) {
+      st = stars[i];
+      dx = Math.cos(st.a); dy = Math.sin(st.a);
+      r = st.u * R; r0 = st.u * Rp;
+      wctx.globalAlpha = Math.min(1, alpha * st.al * grow);
+      wctx.lineWidth = st.w * DPR * 0.9;
+      wctx.beginPath();
+      wctx.moveTo(cx + dx * r0, cy + dy * r0);
+      wctx.lineTo(cx + dx * r, cy + dy * r);
+      wctx.stroke();
+      wctx.beginPath();
+      wctx.arc(cx + dx * r, cy + dy * r, st.w * DPR * 0.85, 0, Math.PI * 2);
+      wctx.fill();
+    }
+    /* the ring itself: a soft halo under a thin bright line */
+    var ra = alpha * (0.30 + 0.45 * Math.min(1, p * 1.8));
+    ring(cx, cy, R, 9 * DPR, ra * 0.16);
+    ring(cx, cy, R, 4 * DPR, ra * 0.30);
+    ring(cx, cy, R, 1.5 * DPR, ra * 0.85);
+    wctx.globalAlpha = 1;
+  }
+
+  function beginPush(e) {
+    if (pushed || pushing || dead) return;
+    if (e && e.cancelable) e.preventDefault();
+    pushing = true;
+    pushed = true;
+    pushT0 = 0;
+    if (warp) warp.style.opacity = '1';
+    if (window.scrollY) window.scrollTo(0, 0);
+  }
+
+  function stepPush(ts) {
+    if (!pushT0) pushT0 = ts;
+    var q = Math.min(1, (ts - pushT0) / PUSH_MS);
+    var e = q * q * (3 - 2 * q);                 /* smoothstep: gather, then run */
+    drawWarp(e, Math.min(1, q / 0.10));
+    if (q >= 1) { pushing = false; release(); }
+  }
+
+  /* the push has landed: chapter 1 opens, the word lets go, the space keeps
+     moving for the length of the hand-over */
+  function release() {
+    releasing = true;
+    relT0 = 0;
+    canvas.style.opacity = '0';
+    var vh = window.innerHeight || 1;
+    try { window.scrollTo({ top: vh, behavior: 'smooth' }); }
+    catch (err) { window.scrollTo(0, vh); }
+  }
+
+  function stepRelease(ts) {
+    if (!relT0) relT0 = ts;
+    var q = Math.min(1, (ts - relT0) / REL_MS);
+    drawWarp(1 + 0.6 * q, 1 - q);
+    if (q >= 1) {
+      releasing = false;
+      if (warp) warp.style.opacity = '0';
+      wctx.clearRect(0, 0, wW, wH);
+    }
+  }
+
   function onScroll() {
     var y = window.scrollY;
     /* the first screen is the word alone; from chapter 1 the live page returns */
     document.body.classList.toggle('wordscreen', !(y > window.innerHeight * 0.35) && !dead);
-    /* the word belongs to the hero screen: past it the page is the live page */
-    var far = y > window.innerHeight * 0.5;
-    if (far === hidden) return;
-    hidden = far;
-    canvas.style.opacity = hidden || dead ? '0' : '1';
-    if (!hidden && !dead) mark.style.opacity = '0';
+    if (pushing) return;
+    /* the word belongs to the hero screen; it is gone once the page has left */
+    var away = y > window.innerHeight * 0.5;
+    canvas.style.opacity = away || dead ? '0' : '1';
+    if (!away && !dead) mark.style.opacity = '0';
   }
 
   function start() {
@@ -286,7 +410,7 @@
       if ((mark.textContent || '').trim() || tries > 40) { build(); return; }
       tries++; setTimeout(wait, 100);
     })();
-    window.addEventListener('resize', function () { size(); build(); }, { passive: true });
+    window.addEventListener('resize', function () { size(); sizeWarp(); build(); }, { passive: true });
     window.addEventListener('pointermove', function (e) {
       pointer.x = e.clientX * DPR; pointer.y = e.clientY * DPR; pointer.on = true;
     }, { passive: true });
@@ -294,13 +418,26 @@
     window.addEventListener('pointerdown', function (e) {
       pointer.x = e.clientX * DPR; pointer.y = e.clientY * DPR; pointer.on = true;
     }, { passive: true });
+    buildWarp();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', beginPush, { passive: false });
+    window.addEventListener('touchmove', beginPush, { passive: false });
+    window.addEventListener('keydown', function (e) {
+      if (pushed || dead) return;
+      var k = e.key;
+      if (k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar' || k === 'End') {
+        e.preventDefault();
+        e.stopPropagation();
+        beginPush(e);
+      }
+    }, { capture: true, passive: false });
     onScroll();
   }
 
   /* test seam for the captures */
   window.__hero = {
     seek: function (ms) { t0 = performance.now() - ms; if (raf) cancelAnimationFrame(raf); raf = null; frame(performance.now()); },
+    warp: function (p, a) { if (warp) warp.style.opacity = '1'; drawWarp(p, a == null ? 1 : a); },
     get state() { return { state: state, parts: parts.length, stride: stride, fpsDone: fpsDone, w: W, h: H }; }
   };
 

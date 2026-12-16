@@ -1,9 +1,12 @@
-/* Noticed — motion layer for the live page. Additive only: nothing in the page is
-   rewritten, no copy, layout, type or colour changes. Three things are added:
-   1. letters pushed away from the finger and sprung back
-   2. text blocks arriving as scrambled glyphs that resolve
-   3. a soft cross-fade when a chapter flips the page between his two treatments
-   Loaded after site.js so the chapter markup it renders gets the same treatment. */
+/* Noticed — motion layer for the live page. Additive: the page's own markup, copy,
+   type and colours stay as they are. This adds:
+   1. draggable display letters: only the big chapter word moves, and a letter you
+      drop stays where you drop it (double tap the word puts them back)
+   2. every text block arriving as scrambled glyphs that resolve, and re-scrambling
+      briefly on hover; body copy is restored to plain text at rest, so it never
+      stays split and never moves
+   3. an about-us intro page for the first chapter, built around his six questions
+   Loaded after site.js. */
 (function () {
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,18 +15,82 @@
   var pick = function (s) { return s[(Math.random() * s.length) | 0]; };
   var glyph = function () { return Math.random() < 0.74 ? pick(LATIN) : pick(DEVA); };
 
-  var TARGETS = ['#wordmark', '#pLeft', '#pRight', '#pills', '#cue'];
-  var letters = [];
-  var busy = false;
+  /* ------------------------------------------------------------------ *
+   * 1. display letters: draggable, and they stay where they are dropped
+   * ------------------------------------------------------------------ */
+  var wm = document.getElementById('wordmark');
+  var drag = null, lastTap = 0;
+  var playable = [];
 
-  /* Anything that draws a line of its own (an underline, a border, a rule painted as a
-     background) or that is a control is left as plain text. Splitting it into inline
-     blocks breaks the line into segments, which is what put a gap in the "Next: Switcher"
-     underline. This is decided per element, not per line of copy. */
-  var SKIP_TAGS = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY|LABEL)$/;
+  function resetWord() {
+    for (var p = 0; p < playable.length; p++) {
+      var ls = playable[p].querySelectorAll('.fxd, i');
+      for (var i = 0; i < ls.length; i++) {
+        ls[i].style.transform = '';
+        ls[i].style.zIndex = '';
+        ls[i].classList.remove('fx-dropped');
+      }
+    }
+  }
+
+  function wireDrag(wm, sel) {
+    if (!wm || wm.__fxWired) return;
+    wm.__fxWired = true;
+    wm.classList.add('fx-playable');
+    playable.push(wm);
+    if (sel !== 'i') wm.classList.add('fx-zone');
+
+    wm.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest ? e.target.closest(sel) : null;
+      if (!el || !wm.contains(el)) return;
+      e.preventDefault();
+      var m = /translate3d\(([-\d.]+)px,\s*([-\d.]+)px/.exec(el.style.transform || '');
+      drag = { el: el, x: e.clientX, y: e.clientY, ox: m ? parseFloat(m[1]) : 0, oy: m ? parseFloat(m[2]) : 0, moved: false };
+      el.classList.add('fx-lift');
+      el.style.zIndex = 12;
+      try { wm.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+
+    wm.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      e.preventDefault();
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      var x = drag.ox + dx, y = drag.oy + dy;
+      drag.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (x * 0.12).toFixed(1) + 'deg)';
+    });
+
+    var drop = function () {
+      if (!drag) return;
+      drag.el.classList.remove('fx-lift');
+      if (drag.moved) {
+        drag.el.classList.add('fx-dropped');
+        lastTap = 0;
+      } else {
+        /* a tap, not a drag: two quick taps on the word put every letter back */
+        var now = Date.now();
+        if (now - lastTap < 400) resetWord();
+        lastTap = now;
+      }
+      drag = null;
+    };
+    wm.addEventListener('pointerup', drop);
+    wm.addEventListener('pointercancel', drop);
+  }
+
+  function wireWord() {
+    wireDrag(wm, 'i');
+    wireDrag(document.getElementById('fxIntro'), '.fxd');
+  }
+
+  /* ------------------------------------------------------------------ *
+   * 2. scramble: text arrives as glyphs, resolves, and is put back plain
+   * ------------------------------------------------------------------ */
+  var SKIP = /^(A|BUTTON|INPUT|TEXTAREA|SELECT|SUMMARY|LABEL)$/;
+
   function drawsALine(el) {
     if (!el || el.nodeType !== 1) return false;
-    if (SKIP_TAGS.test(el.tagName)) return true;
+    if (SKIP.test(el.tagName)) return true;
     var cs = window.getComputedStyle(el);
     if (cs.textDecorationLine && cs.textDecorationLine !== 'none') return true;
     if (cs.backgroundImage && cs.backgroundImage !== 'none') return true;
@@ -32,8 +99,7 @@
     return false;
   }
 
-  /* ---------- split text nodes into word and letter spans, keeping markup ---------- */
-  function splitNode(root, chars) {
+  function splitText(root, chars) {
     var walk = function (node) {
       var kids = [].slice.call(node.childNodes);
       for (var i = 0; i < kids.length; i++) {
@@ -43,7 +109,8 @@
           if (!text || !text.replace(/\s/g, '')) continue;
           var blocked = false;
           for (var up = n.parentNode; up; up = up.parentNode) {
-            if (drawsALine(up)) { blocked = true; break; }
+            if (up === root || root.contains(up)) { if (drawsALine(up)) { blocked = true; break; } }
+            if (up === document.body) break;
           }
           if (blocked) continue;
           var frag = document.createDocumentFragment();
@@ -52,8 +119,6 @@
             var part = parts[p];
             if (!part) continue;
             if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
-            /* leave decorative runs (rules, dashes, dots) as plain text: splitting them
-               breaks the line they draw */
             if (!/[0-9A-Za-z\u0900-\u097F]/.test(part)) { frag.appendChild(document.createTextNode(part)); continue; }
             var w = document.createElement('span');
             w.className = 'fxn-w';
@@ -68,7 +133,7 @@
             frag.appendChild(w);
           }
           node.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.className.match(/fxn-/)) {
+        } else if (n.nodeType === 1 && !/fxn-/.test(n.className)) {
           walk(n);
         }
       }
@@ -87,122 +152,239 @@
     }
   }
 
-  /* ---------- effect 2: scrambled arrival ---------- */
-  function resolve(chars) {
-    if (reduce || !chars.length) {
-      for (var k = 0; k < chars.length; k++) chars[k].textContent = chars[k].getAttribute('data-ch');
-      return;
-    }
+  /* scramble a block, then hand the block back exactly as it was */
+  function scrambleBlock(el, onDone) {
+    if (reduce || el.__fxBusy) { if (onDone) onDone(); return; }
+    el.__fxBusy = true;
+    el.__fxSelf = (el.__fxSelf || 0) + 1;
+    var pristine = el.__fxPristine;
+    if (pristine == null) { pristine = el.innerHTML; el.__fxPristine = pristine; }
+    el.innerHTML = pristine;
+    var chars = [];
+    splitText(el, chars);
+    if (!chars.length) { el.__fxBusy = false; if (onDone) onDone(); return; }
+    for (var i = 0; i < chars.length; i++) chars[i].textContent = glyph();
+    fixWidths(chars);
     var n = chars.length;
-    var stagger = Math.min(13, 640 / n);
-    var span = 200;
+    var stagger = Math.min(13, 620 / n), span = 190;
     var seeds = [];
-    for (var i = 0; i < n; i++) seeds.push(Math.random());
-    var t0 = performance.now();
-    var end = stagger * n + span + 120;
+    for (var j = 0; j < n; j++) seeds.push(Math.random());
+    var t0 = performance.now(), end = stagger * n + span + 90;
     var step = function (now) {
       var t = now - t0;
-      for (var i = 0; i < n; i++) {
-        var c = chars[i], at = i * stagger + seeds[i] * 110, real = c.getAttribute('data-ch');
+      for (var k = 0; k < n; k++) {
+        var c = chars[k], at = k * stagger + seeds[k] * 100, real = c.getAttribute('data-ch');
         if (t >= at + span) { if (c.textContent !== real) c.textContent = real; }
         else if (t >= at) { c.textContent = glyph(); }
       }
       if (t < end) requestAnimationFrame(step);
-      else for (var j = 0; j < n; j++) if (chars[j].textContent !== chars[j].getAttribute('data-ch')) chars[j].textContent = chars[j].getAttribute('data-ch');
+      else {
+        if (el.querySelector && el.querySelector('.fx-dropped')) { el.__fxBusy = false; if (onDone) onDone(); return; }
+        el.__fxSelf = (el.__fxSelf || 0) + 1;
+        el.innerHTML = pristine;
+        el.__fxBusy = false;
+        if (onDone) onDone();
+      }
     };
     requestAnimationFrame(step);
   }
 
-  /* ---------- effect 1: letters under the finger ---------- */
-  var px = -9999, py = -9999, pt = 0, raf = null, R = 92, R2 = R * R, STRENGTH = 15;
+  var BODY_TARGETS = ['#pLeft', '#pRight', '#pills', '#fxIntro'];
+  var watched = [];
 
-  function measure() {
-    letters.length = 0;
-    for (var t = 0; t < TARGETS.length; t++) {
-      var root = document.querySelector(TARGETS[t]);
-      if (!root) continue;
-      var cs = root.querySelectorAll('.fxn-c');
-      for (var i = 0; i < cs.length; i++) {
-        var r = cs[i].getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-        letters.push({ c: cs[i], x: r.left + r.width / 2, y: r.top + r.height / 2, ox: 0, oy: 0, vx: 0, vy: 0, dirty: false });
-      }
+  function dressBody(el, hover) {
+    if (!el || drawsALine(el)) return;
+    el.__fxPristine = el.innerHTML;
+    scrambleBlock(el);
+    if (hover === false) return;
+    if (!el.__fxHover) {
+      el.__fxHover = true;
+      el.addEventListener('pointerenter', function () {
+        if (el.__fxBusy) return;
+        scrambleBlock(el);
+      });
     }
-  }
-
-  function tick(now) {
-    var alive = false, warm = now - pt < 1500;
-    for (var i = 0; i < letters.length; i++) {
-      var L = letters[i];
-      var dx = L.x - px, dy = L.y - py, d2 = dx * dx + dy * dy, tx = 0, ty = 0;
-      if (warm && d2 < R2) {
-        var d = Math.sqrt(d2) || 0.001, f = 1 - d / R, force = f * f * STRENGTH;
-        tx = (dx / d) * force; ty = (dy / d) * force;
-      }
-      L.vx = (L.vx + (tx - L.ox) * 0.17) * 0.8;
-      L.vy = (L.vy + (ty - L.oy) * 0.17) * 0.8;
-      L.ox += L.vx; L.oy += L.vy;
-      if (Math.abs(L.ox) > 0.08 || Math.abs(L.oy) > 0.08) {
-        L.c.style.transform = 'translate3d(' + L.ox.toFixed(1) + 'px,' + L.oy.toFixed(1) + 'px,0) rotate(' + (L.ox * 0.16).toFixed(2) + 'deg)';
-        L.dirty = true; alive = true;
-      } else if (L.dirty) { L.c.style.transform = ''; L.dirty = false; }
-    }
-    raf = (alive || warm) ? requestAnimationFrame(tick) : null;
-  }
-
-  function pointAt(e) {
-    var t = e.touches && e.touches[0] ? e.touches[0] : e;
-    if (typeof t.clientX !== 'number') return;
-    px = t.clientX; py = t.clientY; pt = performance.now();
-    if (!raf && !reduce) raf = requestAnimationFrame(tick);
-  }
-
-  /* ---------- run the two effects over whatever the chapter renderer wrote ---------- */
-  function dress(root) {
-    if (drawsALine(root)) return;
-    var fresh = [];
-    splitNode(root, fresh);
-    if (!fresh.length) return;
-    if (!reduce) for (var i = 0; i < fresh.length; i++) fresh[i].textContent = glyph();
-    fixWidths(fresh);
-    resolve(fresh);
-    measure();
   }
 
   function watch(el) {
-    if (!el) return;
+    if (!el || el.__fxWatch) return;
+    el.__fxWatch = true;
     var timer = null;
     var obs = new MutationObserver(function () {
-      if (busy) return;
       clearTimeout(timer);
       timer = setTimeout(function () {
-        busy = true;
-        try { dress(el); } finally { setTimeout(function () { busy = false; }, 60); }
-      }, 90);
+        if (el.__fxSelf) { el.__fxSelf = 0; return; }
+        if (el.__fxBusy) return;
+        el.__fxPristine = el.innerHTML;
+        scrambleBlock(el);
+      }, 120);
     });
-    obs.observe(el, { childList: true, characterData: true, subtree: true });
+    obs.observe(el, { childList: true, subtree: true, characterData: true });
+    watched.push(obs);
   }
 
+  /* ------------------------------------------------------------------ *
+   * 3. the intro page: his six questions, with real numbers behind them
+   * ------------------------------------------------------------------ */
+  var INTRO = [
+    ['Who are we',
+      'A small team building the record of work that nobody taught us to keep. Not a job board, and not another resume template.'],
+    ['What are we',
+      'A private record of your work, turned into a score a hiring manager can open.'],
+    ['What we do',
+      'You write the line in your own words. We keep it, and hand it back when it counts, with the entry it came from under every line we write for you.'],
+    ['How we do',
+      'One line a day, in a minute, or a 30 second voice note. No forms, no templates, and nothing to rebuild at the end of the year.'],
+    ['Why do we exist',
+      'The degrees are not the problem. Nobody keeps the proof of what they did with them.'],
+    ['How we are solving it',
+      'By making the proof exist before it is needed, and keeping it with you. The employer sets the task, you keep the record of it, and the score stays yours to hand over.']
+  ];
+
+  var NUMBERS = [
+    ['1.09 crore', 'students finish Indian higher education in a year', 'AISHE 2023-24'],
+    ['11.2%', 'graduate unemployment, against 3.1% nationally', 'PLFS Annual Report 2025'],
+    ['2 in 3', 'unemployed 20 to 29 year olds hold a degree', 'State of Working India 2026']
+  ];
+
+  var NOTTHIS = ['Not a job board', 'Not a resume template', 'No placement fee, ever', 'Your employer never gets access'];
+
+  var DOORS = [
+    ['Fresher', 'Nothing to show yet. The record starts on day one.'],
+    ['Switcher', 'Three years in, and the resume still stops in the same place.']
+  ];
+
+  var STEPS = [
+    'One line a day, in your own words.',
+    'It comes back as a resume point and an answer you can give in an interview.',
+    'The work test gives you a score you can hand over.'
+  ];
+
+  function buildIntro() {
+    if (document.getElementById('fxIntro')) return document.getElementById('fxIntro');
+    var wrap = document.createElement('section');
+    wrap.id = 'fxIntro';
+    var letters = 'NOTICED'.split('').map(function (ch) { return '<span class="fxd">' + ch + '</span>'; }).join('');
+    var h = '<p class="fx-eyebrow">About us</p>';
+    h += '<h1 class="fx-display" aria-label="Noticed">' + letters + '</h1>';
+    h += '<p class="fx-tagline">A private record of your work, turned into a score a hiring manager can open.</p>';
+    for (var i = 0; i < INTRO.length; i++) {
+      h += '<div class="fx-qa"><p class="fx-q">' + INTRO[i][0] + '</p><p class="fx-a">' + INTRO[i][1] + '</p>';
+      if (INTRO[i][0] === 'Why do we exist') {
+        h += '<ul class="fx-num">';
+        for (var n = 0; n < NUMBERS.length; n++) {
+          h += '<li><b>' + NUMBERS[n][0] + '</b><span>' + NUMBERS[n][1] + '</span><i>' + NUMBERS[n][2] + '</i></li>';
+        }
+        h += '</ul>';
+      }
+      h += '</div>';
+    }
+    h += '<p class="fx-src">Sources: AISHE 2023-24, Ministry of Education. PLFS Annual Report 2025, MoSPI. State of Working India 2026, Azim Premji University.</p>';
+
+    h += '<p class="fx-eyebrow fx-gap">What this is not</p><ul class="fx-not">';
+    for (var k = 0; k < NOTTHIS.length; k++) h += '<li>' + NOTTHIS[k] + '</li>';
+    h += '</ul>';
+
+    h += '<p class="fx-eyebrow fx-gap">Two doors</p><ul class="fx-four">';
+    for (var d = 0; d < DOORS.length; d++) h += '<li><b>' + DOORS[d][0] + '</b><span>' + DOORS[d][1] + '</span></li>';
+    h += '</ul>';
+
+    h += '<p class="fx-eyebrow fx-gap">How it works</p><ol class="fx-steps">';
+    for (var t = 0; t < STEPS.length; t++) h += '<li><span>' + STEPS[t] + '</span></li>';
+    h += '</ol>';
+
+    h += '<button type="button" class="fx-go" id="fxGo">Start with Fresher</button>';
+    wrap.innerHTML = h;
+    document.body.appendChild(wrap);
+    var go = wrap.querySelector('#fxGo');
+    if (go) go.addEventListener('click', function () {
+      introVisible(false);
+      window.scrollTo({ top: Math.round(window.innerHeight * 1.15), behavior: 'smooth' });
+    });
+    return wrap;
+  }
+
+  function introVisible(on) {
+    var el = document.getElementById('fxIntro');
+    if (!el) return;
+    document.body.classList.toggle('fx-intro-on', on);
+    el.classList.toggle('on', on);
+  }
+
+  function watchChapter() {
+    if (!wm) return;
+    var check = function () {
+      var word = (wm.textContent || '').replace(/\s+/g, '').toUpperCase();
+      introVisible(word === 'NOTICED');
+    };
+    new MutationObserver(check).observe(wm, { childList: true, subtree: true, characterData: true });
+    check();
+  }
+
+  /* ------------------------------------------------------------------ */
   function start() {
     var style = document.createElement('style');
     style.textContent = [
       '.fxn-w{display:inline-block;white-space:nowrap}',
-      '.fxn-c{display:inline-block;transform-origin:50% 62%;backface-visibility:hidden;will-change:transform}',
-      'body{transition:background-color .55s cubic-bezier(.2,.7,.1,1),color .55s cubic-bezier(.2,.7,.1,1)}',
-      'body *{transition:background-color .55s cubic-bezier(.2,.7,.1,1),border-color .55s cubic-bezier(.2,.7,.1,1),color .55s cubic-bezier(.2,.7,.1,1)}'
+      '.fxn-c{display:inline-block}',
+      /* the display word is the play area: letters lift, and stay where dropped */
+      '#wordmark.fx-playable{touch-action:none;user-select:none;-webkit-user-select:none}',
+      '.fx-playable i{display:inline-block;will-change:transform;cursor:grab}',
+      '.fx-playable i.fx-lift{transition:none;cursor:grabbing}',
+      '.fx-playable i.fx-dropped{z-index:12}',
+      '.fx-playable i.fx-dropped{filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}',
+      /* the intro page */
+      '#fxIntro{position:fixed;inset:0;z-index:35;overflow-y:auto;-webkit-overflow-scrolling:touch;',
+      '  padding:clamp(56px,10vh,96px) clamp(20px,6vw,40px) 72px;background:var(--bg,#0b0b0c);color:var(--ink,#ece9e3);',
+      '  font-family:var(--sans,"Archivo"),system-ui,sans-serif;display:none}',
+      '#fxIntro.on{display:block}',
+      'body.fx-intro-on .panel,body.fx-intro-on .cue,body.fx-intro-on #pills,body.fx-intro-on #wordmark{opacity:0!important;pointer-events:none}',
+      '.fx-display{touch-action:none;user-select:none;-webkit-user-select:none}',
+      '.fx-display .fxd{display:inline-block;will-change:transform;cursor:grab}',
+      '.fx-display .fxd.fx-lift{transition:none;cursor:grabbing}',
+      '.fx-display .fxd.fx-dropped{filter:drop-shadow(0 8px 22px rgba(0,0,0,.45))}',
+      '.fx-eyebrow{font-family:var(--mono,"JetBrains Mono"),monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--line,#ff4a1c);margin:0 0 14px}',
+      '.fx-display{font-size:clamp(44px,15vw,72px);line-height:.9;letter-spacing:-.045em;font-weight:800;margin:0 0 10px;touch-action:none}',
+      '.fx-tagline{font-size:17px;line-height:1.3;margin:0 0 34px;color:var(--dim,#ece9e380)}',
+      '.fx-qa{margin:0 0 24px;padding-top:16px;border-top:1px solid rgba(236,233,227,.14)}',
+      '.fx-q{font-family:var(--mono,"JetBrains Mono"),monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 8px;color:var(--dim,#ece9e380)}',
+      '.fx-a{font-size:17px;line-height:1.35;margin:0}',
+      '.fx-src{font-family:var(--mono,"JetBrains Mono"),monospace;font-size:11px;line-height:1.6;color:var(--dim,#ece9e380);margin:6px 0 34px}',
+      '.fx-gap{margin-top:8px}',
+      '.fx-four{list-style:none;margin:0;padding:0}',
+      '.fx-four li{padding:14px 0;border-top:1px solid rgba(236,233,227,.14)}',
+      '.fx-four b{display:block;font-size:19px;letter-spacing:-.02em}',
+      '.fx-four span{display:block;font-size:14px;line-height:1.4;color:var(--dim,#ece9e380);margin-top:4px}',
+      '.fx-num{list-style:none;margin:16px 0 0;padding:0}',
+      '.fx-num li{padding:12px 0;border-top:1px solid rgba(236,233,227,.14)}',
+      '.fx-num b{display:block;font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:800;color:var(--line,#ff4a1c)}',
+      '.fx-num span{display:block;font-size:15px;line-height:1.35;margin-top:6px}',
+      '.fx-num i{display:block;font-family:var(--mono,"JetBrains Mono"),monospace;font-style:normal;font-size:11px;color:var(--dim,#ece9e380);margin-top:6px}',
+      '.fx-not{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}',
+      '.fx-not li{font-family:var(--mono,"JetBrains Mono"),monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;',
+      '  padding:8px 12px;border:1px solid rgba(236,233,227,.2);border-radius:999px;color:var(--dim,#ece9e380)}',
+      '.fx-steps{list-style:none;margin:0;padding:0;counter-reset:fx}',
+      '.fx-steps li{counter-increment:fx;padding:12px 0 12px 34px;position:relative;border-top:1px solid rgba(236,233,227,.14);font-size:16px;line-height:1.35}',
+      '.fx-steps li:before{content:counter(fx);position:absolute;left:0;top:13px;font-family:var(--mono,"JetBrains Mono"),monospace;font-size:11px;color:var(--line,#ff4a1c)}',
+      '.fx-go{margin:28px 0 0;padding:15px 22px;border-radius:999px;border:1px solid var(--line,#ff4a1c);',
+      '  background:transparent;color:var(--ink,#ece9e3);font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em}',
+      '.fx-go:active{background:var(--line,#ff4a1c);color:#0b0b0c}'
     ].join('');
     document.head.appendChild(style);
 
-    for (var i = 0; i < TARGETS.length; i++) {
-      var el = document.querySelector(TARGETS[i]);
-      if (!el) continue;
-      watch(el);
-      dress(el);
+    var intro = buildIntro();
+    dressBody(intro, false);
+    watch(intro);
+    introVisible(false);
+    watchChapter();
+
+    for (var i = 0; i < BODY_TARGETS.length - 1; i++) {
+      var el = document.querySelector(BODY_TARGETS[i]);
+      if (el) { dressBody(el); watch(el); }
     }
-    window.addEventListener('pointermove', pointAt, { passive: true });
-    window.addEventListener('touchmove', pointAt, { passive: true });
-    var rt = null;
-    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(measure, 200); });
+    wireWord();
+    var wmo = new MutationObserver(function () { wireWord(); resetWord(); });
+    if (wm) wmo.observe(wm, { childList: true });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

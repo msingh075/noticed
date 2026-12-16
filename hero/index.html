@@ -27,9 +27,18 @@
    text moves while its glyphs change. The numeral keeps the site's own motion. */
 .panel>*:not(.numeral){opacity:1}
 .panel.go>*:not(.numeral){animation:none!important}
+/* The first screen is the word and nothing else, from the very first paint.
+   The body ships with the class on it and these rules are in the head, so no
+   panel, tag, cue, rail or nav can paint while the dots are arriving. */
+body.wordscreen #pLeft,body.wordscreen #pRight,body.wordscreen #pills,
+body.wordscreen #cue,body.wordscreen #rail{opacity:0;pointer-events:none}
+body.wordscreen .top{opacity:0}
+body.wordscreen .top,body.wordscreen .top a{pointer-events:none}
+body.wordscreen #wordmark{opacity:0}
+#pLeft,#pRight,#pills,#cue,#rail,.hud .top{transition:opacity .35s}
 </style>
 </head>
-<body data-tone="dark">
+<body class="wordscreen" data-tone="dark">
 <div id="prog"></div>
 
 <div class="stage" id="stage" aria-hidden="true">

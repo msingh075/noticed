@@ -66,6 +66,8 @@ body.home.wordscreen.first-ready:not(.hero-pushed) .first{opacity:1;visibility:v
 .first .door.hot:hover{background:rgba(255,74,28,.18)}
 .first-proof{margin:18px auto 0;font:400 14px/1.45 var(--sans);color:rgba(236,233,227,.72)}
 .first-proof i,.first-proof em{font-style:normal}
+.first-proof a{pointer-events:auto;color:#ece9e3;text-underline-offset:3px}
+.first-proof a:hover{color:var(--line,#ff4a1c)}
 .first-proof b{font-weight:600;color:#ece9e3;font-size:1.12em}
 .first-scroll{pointer-events:auto;display:inline-flex;flex-direction:column;align-items:center;gap:3px;margin-top:16px;padding:6px 10px;
   text-decoration:none;color:#ece9e3;font:400 12px/1.3 var(--mono)}
@@ -134,7 +136,7 @@ body.wordscreen #wordmark{opacity:0}
       <a class="door" href="#" data-go="5"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
       <a class="door hot" href="#" data-go="1"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
     </div>
-    <p class="first-proof"><em>Built by Mahendra Singh</em><i> &middot; </i><span><b>14k+</b> connections &middot; <b>2M+</b> impressions on LinkedIn</span></p>
+    <p class="first-proof"><em>Built by <a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh</a></em><i> &middot; </i><span><b>14k+</b> connections &middot; <b>2M+</b> impressions on LinkedIn</span></p>
     <a class="first-scroll" href="#" data-go="1"><span>See how it works</span><i aria-hidden="true">&darr;</i></a>
   </div>
 </div>
@@ -1120,10 +1122,10 @@ document.getElementById('first').addEventListener('click',function(e){
       meta: 'Built on what worked for Mahendra Singh: 14k+ connections, 2M+ impressions.',
       tone: 'light', shape: 'bubble',
       right: [
-        { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'What to post this week', 'No extension. No LinkedIn login.'] },
-        { label: 'Status', items: ['The comment coach opens soon'] }
+        { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'A check before you post it', 'No extension. No LinkedIn login.'] },
+        { label: 'Try it', links: [{ t: 'Open the comment coach', tag: 'free', act: 'coach' }, { t: 'A post that reached 45,044', tag: '1 day', act: 'post1' }] }
       ],
-      pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it in. The comment coach is not open yet.' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'We ask one question to find what you can add from your own work.' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'See the rules' }]
+      pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it into the coach.', act: 'coach', go: 'Open the comment coach' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'The coach asks one question to find what you can add from your own work.', act: 'coach', go: 'Open the comment coach' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'See the rules' }]
     },
     {
       id: 'graduate', word: 'GRADUATE', numeral: '0 REPLIES', role: 'after all those applications',
@@ -1199,13 +1201,14 @@ document.getElementById('first').addEventListener('click',function(e){
     {
       id: 'start', word: 'START', numeral: 'TODAY', role: 'pick one door',
       lead: 'Start with one thing today.',
-      work: 'Just graduated? Open the job kit with one job you want. In sales? Take the work test. Appraisal coming? Write one line about today. The LinkedIn comment coach opens soon.',
+      work: 'Just graduated? Open the job kit with one job you want. In sales? Take the work test. Appraisal coming? Write one line about today. Or paste one LinkedIn post into the comment coach.',
       meta: 'No account needed to look around.',
       tone: 'dark', shape: 'door',
       right: [
-        { label: 'Start here', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
+        { label: 'Start here', links: [{ t: 'Open the comment coach', tag: 'LinkedIn', act: 'coach' }, { t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }] },
+        { label: 'Contact', links: [{ t: 'LinkedIn', tag: 'Mahendra Singh', act: 'linkedin' }, { t: 'Email', tag: 'write to me', act: 'email' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
       ],
-      pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'kit', go: 'Open the job kit' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
+      pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'coach', go: 'Open the comment coach' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
     }
   ];
   var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Rules', 'Money', 'Start'];
@@ -1330,6 +1333,10 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'start') go(8);
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
+      else if (a === 'coach') location.href = 'coach.html';
+      else if (a === 'linkedin') window.open('https://www.linkedin.com/in/mahendrasingh75/', '_blank', 'noopener');
+      else if (a === 'post1') window.open('https://www.linkedin.com/feed/update/urn:li:activity:7538445266216091648/', '_blank', 'noopener');
+      else if (a === 'email') location.href = 'mailto:hellomahendrasingh07@gmail.com';
     }
     pR.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act]');

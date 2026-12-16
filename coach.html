@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>noticed. the comment coach</title>
+<meta name="description" content="Paste a LinkedIn post. See if it is worth your comment, find your own angle, write it, and check it before you post. Nothing leaves this browser.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--c-line:#ff4a1c;--c-card:#121213;--c-hair:rgba(236,233,227,.14);--c-hair2:rgba(236,233,227,.07);--c-dim:rgba(236,233,227,.6);--c-dim2:rgba(236,233,227,.4);--c-good:#7cc27f;--c-warn:#e0b056}
+html{background:#0b0b0c}
+body{margin:0;background:#0b0b0c;color:#ece9e3;font-family:'Archivo',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:auto;height:auto}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--c-hair2);position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.home{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.home b{color:var(--c-line)}
+.count{font-size:12px;color:var(--c-dim)}
+.count b{color:#ece9e3;font-weight:500}
+.mast{padding:34px 0 6px}
+.mast h1{margin:0;font-size:clamp(26px,5.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:18ch}
+.mast h1 em{font-style:normal;color:var(--c-line)}
+.mast p{margin:14px 0 0;max-width:54ch;color:var(--c-dim);font-size:15px}
+.step{margin:22px 0;padding:20px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card)}
+.step[hidden]{display:none}
+.step h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.step h2 span{color:var(--c-line);font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;margin-right:8px}
+.hint{margin:0 0 14px;color:var(--c-dim);font:400 14px/1.5 'Archivo',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+label{display:block;font-size:13px;color:var(--c-dim);margin:14px 0 6px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:1px solid var(--c-hair);border-radius:8px;padding:12px;font:400 15px/1.5 'Archivo',system-ui,sans-serif}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--c-line);outline-offset:1px;border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:500 14px 'Archivo',system-ui,sans-serif;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--c-hair);background:transparent;color:#ece9e3}
+button.go{background:var(--c-line);border-color:var(--c-line);color:#0b0b0c}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid}
+.badge.yes{color:var(--c-good);border-color:var(--c-good)}
+.badge.maybe{color:var(--c-warn);border-color:var(--c-warn)}
+.badge.no{color:var(--c-line);border-color:var(--c-line)}
+.kind{font-size:13px;color:var(--c-dim)}
+ul.why{margin:0;padding:0;list-style:none}
+ul.why li{padding:7px 0 7px 22px;position:relative;font-size:14.5px;border-top:1px solid var(--c-hair2)}
+ul.why li:first-child{border-top:0}
+ul.why li::before{content:'';position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c-dim2)}
+ul.why li.ok::before{background:var(--c-good)}
+ul.why li.fix::before{background:var(--c-line)}
+ul.why li.tip::before{background:var(--c-warn)}
+.angles{display:grid;gap:8px;margin-top:6px}
+.angle{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--c-hair);border-radius:8px;cursor:pointer;font-size:15px}
+.angle input{margin-top:4px;accent-color:var(--c-line)}
+.angle:has(input:checked){border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.quote{margin:10px 0 0;padding:10px 12px;border-left:2px solid var(--c-line);color:var(--c-dim);font-size:14px}
+.meter{display:flex;justify-content:space-between;font-size:12px;color:var(--c-dim);margin-top:6px}
+.state{font-weight:600}
+.state.ready{color:var(--c-good)}.state.almost{color:var(--c-warn)}.state.notyet{color:var(--c-line)}
+.done{margin-top:12px;font-size:14px;color:var(--c-good)}
+.proof{margin:34px 0 10px}
+.proof h2{font-size:19px;margin:0 0 4px;font-weight:700}
+.posts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.post{display:block;padding:16px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card);text-decoration:none}
+.post:hover{border-color:var(--c-line)}
+.post p{margin:0 0 12px;font-size:15px}
+.post .n{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--c-dim)}
+.post .n b{color:#ece9e3;font-weight:500}
+.post .n b.big{color:var(--c-line)}
+.foot{margin:30px 0 50px;padding-top:18px;border-top:1px solid var(--c-hair2);font-size:13px;color:var(--c-dim)}
+.foot a{color:#ece9e3}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="home" href="./">noticed<b>.</b></a>
+  <span class="count mono" id="count">today <b>0</b> / 5</span>
+</div></header>
+
+<main class="wrap">
+  <section class="mast">
+    <h1>Start with <em>one comment.</em></h1>
+    <p>Paste a LinkedIn post. See if it is worth your time, find what you can add from your own work, write it, and check it before you post. You write every word. Nothing leaves this browser.</p>
+  </section>
+
+  <section class="step" id="s1">
+    <h2><span class="mono">01</span>Paste the post</h2>
+    <p class="hint">Copy the full text of a post from your feed.</p>
+    <textarea id="post" placeholder="Paste the post here"></textarea>
+    <label for="field">What do you work on, or study? A few words.</label>
+    <input type="text" id="field" placeholder="For example: inside sales, B2B, lead generation">
+    <div class="row">
+      <button class="go" id="read">Read the post</button>
+      <button id="sample">Try with an example</button>
+    </div>
+  </section>
+
+  <section class="step" id="s2" hidden>
+    <h2><span class="mono">02</span>Is it worth your comment?</h2>
+    <div class="verdict"><span class="badge" id="badge"></span><span class="kind" id="kind"></span></div>
+    <ul class="why" id="why"></ul>
+  </section>
+
+  <section class="step" id="s3" hidden>
+    <h2><span class="mono">03</span>Find your angle</h2>
+    <p class="hint">Pick the one you can answer from your own work. That answer is your comment.</p>
+    <div class="angles" id="angles"></div>
+    <div class="quote" id="quote" hidden></div>
+  </section>
+
+  <section class="step" id="s4" hidden>
+    <h2><span class="mono">04</span>Write it, then check it</h2>
+    <p class="hint">Write the way you would say it to a colleague. Two to four sentences is enough.</p>
+    <textarea id="comment" placeholder="Write your comment here"></textarea>
+    <div class="meter"><span id="words">0 words</span><span class="state" id="state"></span></div>
+    <ul class="why" id="checks" style="margin-top:10px"></ul>
+    <div class="row">
+      <button class="go" id="copy" disabled>Copy my comment</button>
+      <button id="again">Next post</button>
+    </div>
+    <p class="done" id="done" hidden></p>
+  </section>
+
+  <section class="proof">
+    <h2>What this is built on</h2>
+    <p class="hint">Two posts by Mahendra Singh. Same habits: say one clear thing, use your own numbers, end with a real question.</p>
+    <div class="posts">
+      <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7538445266216091648/" target="_blank" rel="noopener">
+        <p>&ldquo;Most SDRs don&rsquo;t quit in month 1. They quit around month 4.&rdquo;</p>
+        <div class="n mono"><span><b class="big">45,044</b> impressions</span><span><b>85</b> reactions</span><span><b>38</b> comments</span><span>in 1 day</span></div>
+      </a>
+      <a class="post" href="https://www.linkedin.com/feed/update/urn:li:activity:7529023203214749696/" target="_blank" rel="noopener">
+        <p>&ldquo;Most SDR playbooks are written for the US. Selling in India looks very different.&rdquo;</p>
+        <div class="n mono"><span><b class="big">18,872</b> impressions</span><span><b>88</b> reactions</span><span><b>23</b> comments</span><span>in 3 weeks</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>This coach reads for patterns. No AI writes your comment, and we never log in to your LinkedIn. You post it yourself.</p>
+    <p><a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh on LinkedIn</a> &nbsp;&middot;&nbsp; <a href="mailto:hellomahendrasingh07@gmail.com">hellomahendrasingh07@gmail.com</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'noticed.coach.v1';
+  var store = {};
+  try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function doneToday() { return store.day === today() ? (store.n || 0) : 0; }
+  function showCount() { $('count').innerHTML = 'today <b>' + doneToday() + '</b> / 5'; }
+  if (store.field) $('field').value = store.field;
+  showCount();
+
+  var STOP = 'the a an and or but if then so to of in on at for from by with as is are was were be been being it its this that these those i you he she we they my your our their me us them not no do does did have has had will would can could should may might just very more most much many some any all also than too about into out up down over what when where which who how why there here'.split(' ');
+  function words(t) { return (t.toLowerCase().match(/[a-z0-9']+/g) || []); }
+  function content(t) { return words(t).filter(function (w) { return w.length > 3 && STOP.indexOf(w) < 0; }); }
+  function has(t, list) { t = t.toLowerCase(); for (var i = 0; i < list.length; i++) if (t.indexOf(list[i]) >= 0) return list[i]; return ''; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  var SAMPLE = "Most SDRs don't quit in month 1. They quit around month 4.\n\nBy month 4, the onboarding buzz is gone. Full targets have kicked in. And if a rep still hasn't had a real win, they start to wonder if they're cut out for this.\n\nAfter hiring 50+ SDRs, here's what I've learnt about keeping good reps past month 4:\n\n1. Get them a first win early. One booked meeting in the first few weeks does more for confidence than any training session.\n\n2. Be honest in the interview. If the job is 80 calls a day and a lot of rejection, say so.\n\n3. Ramp the targets, don't drop them all at once.\n\n4. Show them where this leads.\n\n5. Coach weekly, not quarterly.\n\nSales leaders, when do you see most SDRs leave on your team?";
+
+  var post = '', kind = '', points = 0, question = '';
+
+  function readPost() {
+    post = $('post').value.trim();
+    if (words(post).length < 8) { $('post').focus(); $('post').placeholder = 'Paste the full post first. A few lines at least.'; return; }
+    store.field = $('field').value.trim(); save();
+    var low = post.toLowerCase(), n = words(post).length;
+    var lines = post.split(/\n+/);
+    points = lines.filter(function (l) { return /^\s*(\d+[.)]|[-•*])\s+\S/.test(l); }).length;
+    var qs = post.match(/[^.!?\n]*\?/g) || [];
+    question = qs.length ? qs[qs.length - 1].trim() : '';
+    var promo = has(low, ['link in comment', 'link in the comment', 'register now', 'register here', 'sign up', 'webinar', 'download', 'dm me', 'comment "', 'limited seats', 'enroll', 'use code', 'book a demo', 'waitlist']);
+    var hiring = has(low, ["we're hiring", 'we are hiring', 'is hiring', 'hiring for', 'open role', 'open position', 'job opening', 'apply here', 'send your resume', 'send your cv', 'looking for a ']);
+    var mile = has(low, ['thrilled to', 'excited to announce', 'happy to share', 'happy to announce', 'pleased to announce', 'delighted to', 'i got promoted', 'promoted to', 'starting a new position', 'new role as', 'work anniversary', 'certificate', 'certified', 'humbled', 'honoured', 'honored']);
+    kind = promo ? 'promo' : hiring ? 'hiring' : mile ? 'milestone' : points >= 3 ? 'list' : question ? 'question' : 'opinion';
+    var names = { promo: 'A promotion', hiring: 'A hiring post', milestone: 'A personal milestone', list: 'A list of lessons', question: 'A post that asks a question', opinion: 'An opinion or a story' };
+
+    var why = [], score = 0;
+    var mine = content(store.field), shared = [];
+    var pc = content(post);
+    mine.forEach(function (w) { if (pc.indexOf(w) >= 0 && shared.indexOf(w) < 0) shared.push(w); });
+    if (mine.length && shared.length) { score += 2; why.push(['ok', 'It is about your field (' + shared.slice(0, 3).join(', ') + '). You have something real to add.']); }
+    else if (mine.length) { why.push(['tip', 'It does not mention your field. Comment only if you have first-hand experience of the topic.']); }
+    else { why.push(['tip', 'Tell us what you work on above, and we can check if this post is in your field.']); }
+    if (question) { score += 2; why.push(['ok', 'It asks a question. Answering it is the easiest good comment.']); }
+    if (kind === 'list') { score += 1; why.push(['ok', 'It makes ' + points + ' separate points. You can pick one and add your own experience.']); }
+    if (kind === 'opinion') { score += 1; why.push(['ok', 'It takes a position. You can agree with an example, or disagree with a reason.']); }
+    if (n < 40) { score -= 1; why.push(['tip', 'It is very short. There may not be much to respond to.']); }
+    if (kind === 'promo') { score -= 3; why.push(['fix', 'It is selling something ("' + promo + '"). A comment here mostly helps their reach, not yours.']); }
+    if (kind === 'hiring') { score -= 1; why.push(['tip', 'It is a hiring post. If you fit the role, a direct message to the person works better than a comment.']); }
+    if (kind === 'milestone') { score -= 1; why.push(['tip', 'It is a personal milestone. A short congratulation is kind, but it will not get you noticed. Comment if you know the person.']); }
+    if (doneToday() >= 5) why.push(['tip', 'You have already posted five comments today. That is enough for one day.']);
+
+    var v = score >= 3 ? 'yes' : score >= 1 ? 'maybe' : 'no';
+    $('badge').className = 'badge ' + v;
+    $('badge').textContent = v === 'yes' ? 'Worth a comment' : v === 'maybe' ? 'Maybe' : 'Skip this one';
+    $('kind').textContent = names[kind] + ' · ' + n + ' words';
+    $('why').innerHTML = why.map(function (w) { return '<li class="' + w[0] + '">' + esc(w[1]) + '</li>'; }).join('');
+    $('s2').hidden = false;
+    buildAngles();
+    $('s3').hidden = false; $('s4').hidden = false;
+    $('done').hidden = true;
+    check();
+    $('s2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function buildAngles() {
+    var a = [];
+    if (question) a.push('Answer the question the post asks, from your own experience.');
+    if (kind === 'list') {
+      a.push('Which one of the ' + points + ' points have you seen yourself? What happened?');
+      a.push('Which point do you disagree with, or would do differently? Why?');
+      a.push('What would you add as point ' + (points + 1) + ', from your own work?');
+    } else if (kind === 'hiring') {
+      a.push('What in your own work matches what they are looking for? Say it in one line.');
+      a.push('What would you ask about the role before applying?');
+    } else if (kind === 'milestone') {
+      a.push('What do you know about this person’s work that made this deserved?');
+      a.push('Did you do something similar? What is one thing you learnt from it?');
+    } else if (kind === 'promo') {
+      a.push('Have you used something like this? What actually happened?');
+    } else {
+      a.push('When did you see this happen in your own work? Give the example.');
+      a.push('Where does this not hold true, in your experience?');
+      a.push('What is one number or result from your work that supports or challenges this?');
+    }
+    $('angles').innerHTML = a.map(function (t, i) {
+      return '<label class="angle"><input type="radio" name="angle" value="' + i + '"' + (i === 0 ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+    }).join('');
+    if (question) { $('quote').hidden = false; $('quote').textContent = 'The question: ' + question; } else $('quote').hidden = true;
+  }
+
+  var GENERIC = ['great post', 'nice post', 'well said', 'thanks for sharing', 'thank you for sharing', 'very insightful', 'so insightful', 'great insights', 'great insight', 'love this', 'so true', 'totally agree', 'completely agree', "couldn't agree more", 'could not agree more', 'spot on', 'well written', 'amazing post', 'good one', 'very informative', 'congratulations', 'congrats', 'great share', 'absolutely agree', 'nailed it'];
+  var STIFF = ['resonates', 'resonate with', 'game changer', 'game-changer', 'delve', 'testament to', 'in today’s', "in today's", 'landscape', 'invaluable', 'thought-provoking', 'thought provoking', 'pivotal', 'crucial reminder', 'kudos', 'leverage', 'key takeaway', '—'];
+
+  function check() {
+    var c = $('comment').value.trim(), w = words(c), n = w.length, out = [], bad = 0, warn = 0;
+    $('words').textContent = n + (n === 1 ? ' word' : ' words');
+    if (!n) { $('checks').innerHTML = ''; $('state').textContent = ''; $('copy').disabled = true; return; }
+    var low = ' ' + c.toLowerCase() + ' ';
+    if (n < 12) { bad++; out.push(['fix', 'Too short to say anything. Aim for two to four sentences.']); }
+    else if (n > 120) { warn++; out.push(['tip', 'Long for a comment. Cut it to the one point that matters most.']); }
+    else out.push(['ok', 'Good length.']);
+    var g = has(low, GENERIC);
+    if (g && n < 30) { bad++; out.push(['fix', '"' + g + '" is what everyone writes. Start with your point instead.']); }
+    else if (g) { warn++; out.push(['tip', 'You can drop "' + g + '". Your point is stronger without it.']); }
+    var s = has(low, STIFF);
+    if (s) { warn++; out.push(['tip', (s === '—' ? 'The long dash' : '"' + s + '"') + ' reads like it was written by a tool. Use plain words.']); }
+    var first = /\b(i|i'm|i've|i'd|we|we've|we're|my|our|me|us)\b/i.test(c);
+    if (first) out.push(['ok', 'It speaks from your own experience.']);
+    else { bad++; out.push(['fix', 'Nothing here is yours yet. Add what you did, saw or learnt.']); }
+    var cc = content(c), pc = content(post), hit = 0;
+    cc.forEach(function (x) { if (pc.indexOf(x) >= 0) hit++; });
+    var over = cc.length ? hit / cc.length : 0;
+    if (cc.length >= 5 && over > 0.72) { bad++; out.push(['fix', 'This mostly repeats the post. LinkedIn shows such comments to fewer people. Say what the post does not.']); }
+    else if (cc.length >= 5) out.push(['ok', 'It adds something the post does not say.']);
+    if (/\d/.test(c) || /for example|for instance|last (week|month|year|quarter)|when i|when we|in my (team|role|first|last)|at my/i.test(c)) out.push(['ok', 'It has a specific detail.']);
+    else { warn++; out.push(['tip', 'Add one specific detail: a number, a time, or what exactly happened.']); }
+    if (/#\w/.test(c)) { warn++; out.push(['tip', 'Hashtags in a comment look like promotion. Remove them.']); }
+    if (/https?:\/\/|www\./i.test(c)) { warn++; out.push(['tip', 'A link in a comment looks like promotion. Leave it out.']); }
+    if (/\?\s*$/.test(c)) out.push(['ok', 'It ends with a question, which invites a reply.']);
+    var st = bad ? 'notyet' : warn > 1 ? 'almost' : 'ready';
+    $('state').className = 'state ' + st;
+    $('state').textContent = st === 'ready' ? 'Ready to post' : st === 'almost' ? 'Almost there' : 'Not yet';
+    $('checks').innerHTML = out.map(function (o) { return '<li class="' + o[0] + '">' + esc(o[1]) + '</li>'; }).join('');
+    $('copy').disabled = bad > 0;
+  }
+
+  function copied() {
+    if (store.day !== today()) { store.day = today(); store.n = 0; }
+    store.n = (store.n || 0) + 1; save(); showCount();
+    var n = store.n;
+    $('done').hidden = false;
+    $('done').textContent = 'Copied. Go back to the post on LinkedIn and paste it. ' + (n >= 5 ? 'That is five today. Enough for one day.' : 'That is ' + n + ' of 5 for today.');
+  }
+
+  $('read').addEventListener('click', readPost);
+  $('sample').addEventListener('click', function () {
+    $('post').value = SAMPLE;
+    if (!$('field').value.trim()) $('field').value = 'inside sales, SDR, lead generation';
+    readPost();
+  });
+  $('comment').addEventListener('input', check);
+  $('copy').addEventListener('click', function () {
+    var t = $('comment').value.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(copied, function () { fallback(t); });
+    else fallback(t);
+  });
+  function fallback() { $('comment').focus(); $('comment').select(); try { document.execCommand('copy'); } catch (e) {} copied(); }
+  $('again').addEventListener('click', function () {
+    $('post').value = ''; $('comment').value = '';
+    $('s2').hidden = $('s3').hidden = $('s4').hidden = true;
+    $('done').hidden = true; check();
+    $('s1').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('post').focus();
+  });
+})();
+</script>
+</body>
+</html>

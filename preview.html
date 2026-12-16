@@ -82,7 +82,7 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
   opacity:.5
 }
 
-#cloud{position:absolute;inset:0;width:100%;height:100%}
+#cloud{position:absolute;inset:0;width:100%;height:100%;display:none!important}
 
 .plinth{
   position:absolute;left:50%;bottom:15vh;
@@ -1694,6 +1694,10 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
 
     /* ---------- the dot cloud ---------- */
     var cloud = (function () {
+      /* The roaming dot cloud is removed on his instruction. The module is a
+         no-op, so nothing draws it at any width, and #cloud is hidden in CSS
+         above as a second guard. The faint grid and the small stars stay. */
+      return { shape: function () {} };
       var ctx = canvas.getContext('2d');
       var N = 0, cur = [], tgt = [], W = 0, H = 0, dpr = 1, raf = null;
       var rot = 0, tilt = 0, tx = 0, ty = 0, col = [236, 233, 227], want = 0;

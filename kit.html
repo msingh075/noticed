@@ -52,6 +52,7 @@ a{color:inherit}
 .k-railwrap{background:transparent}
 @media (min-width:900px){
   .k-railwrap{position:sticky;top:56px;z-index:20;background:rgba(11,11,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--k-hair2);padding:12px 0 10px!important;margin-bottom:8px}
+  .k-railwrap>.k-wrap{padding-top:0!important;padding-bottom:0!important}
 }
 .k-rail{display:flex;gap:8px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
 .k-rail::-webkit-scrollbar{display:none}
@@ -238,7 +239,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
       <h1>100 applications. Silence. <em>Here is where it breaks.</em></h1>
       <p>One job at a time. Cut a resume for that job's description, find four people to write to, send three lines with proof, then follow up once on day four. Nothing leaves this browser.</p>
     </div>
-    <div class="k-railwrap" style="padding:22px 0 0">
+  </div>
+
+  <div class="k-railwrap">
+    <div class="k-wrap" style="padding-top:22px">
       <button class="k-step-link" id="goto-me" type="button" aria-current="false">Your details, kept for every job</button>
       <ol class="k-rail" role="list">
         <li><button class="k-step" type="button" data-step="job"><span class="n">01</span> The job</button></li>

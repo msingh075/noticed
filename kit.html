@@ -207,13 +207,15 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#ece9e3;backgr
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
-/* ---- print: only the sheet ---- */
+/* ---- print: only the sheet, one page ---- */
 @media print{
-  body{background:#fff;color:#000}
-  body *{visibility:hidden!important}
-  .k-sheet-wrap,.k-sheet,.k-sheet *{visibility:visible!important}
-  .k-sheet-wrap{position:absolute;left:0;top:0;width:100%;background:#fff;padding:0;border-radius:0;overflow:visible}
-  .k-sheet{box-shadow:none;max-width:none;width:auto;padding:0;margin:0}
+  html,body{background:#fff;color:#000;height:auto!important;margin:0!important;padding:0!important}
+  body > *:not(main),main > *:not(#v-resume),#v-resume > *:not(.k-sheet-wrap){display:none!important}
+  #v-resume{display:block!important;max-width:none!important;margin:0!important;padding:0!important}
+  .k-sheet-wrap{position:static!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+  .k-sheet{width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:#fff!important}
+  .k-sheet a{color:#000!important;text-decoration:none!important}
+  .k-sheet li,.k-sheet p{break-inside:avoid}
   @page{size:A4;margin:16mm}
 }
 </style>

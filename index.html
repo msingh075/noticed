@@ -12,9 +12,10 @@
      the hero particles from fx.js, and the decode from decode.js. -->
 <link rel="stylesheet" href="site.css">
 <style>
-/* The roaming dot cloud is off on this page; site.css still draws it, so it
-   is hidden here as well. */
-#cloud{display:none!important}
+/* One dot object per chapter sits in the middle of the room. It is hidden on
+   the word screen, where the hero word is the only thing drawn. */
+#cloud{transition:opacity .5s}
+body.wordscreen #cloud{opacity:0}
 
 /* the decode: one word box, frozen at the width of the real word.
    The hud is white type under mix-blend-mode:difference, so a glyph is dimmed
@@ -1087,7 +1088,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Good work is half of it. Being seen is the other half.',
       work: 'Most people do the work and wait. Nobody is looking. Noticed helps you show it to the right people, at each step of a career.',
       meta: 'Pick where you are. Not sure? Start with LinkedIn.',
-      tone: 'dark', shape: 'knot',
+      tone: 'dark', shape: 'eye',
       right: [
         { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:4' }, { t: 'Appraisal is coming', tag: '06', act: 'go:5' }] }
       ],
@@ -1098,10 +1099,10 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Not sure what to say on LinkedIn? Start with one comment.',
       work: 'Paste a post. We tell you if it is worth your comment, and what you can add from your own work. You write it. We help you make it clear. You post it yourself. Five good comments a day is enough.',
       meta: 'Built on what worked for Mahendra Singh: 14k+ connections, 2M+ impressions.',
-      tone: 'light', shape: 'grid',
+      tone: 'light', shape: 'bubble',
       right: [
         { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'What to post this week', 'No extension. No LinkedIn login.'] },
-        { label: 'Status', links: [{ t: 'The comment coach opens soon', tag: 'soon', act: 'go:8' }] }
+        { label: 'Status', items: ['The comment coach opens soon'] }
       ],
       pills: [{ t: 'paste a post', x: 21, y: 29 }, { t: 'your angle', x: 79, y: 31, hot: 1 }, { t: 'you post it', x: 74, y: 46 }]
     },
@@ -1110,7 +1111,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Applied everywhere and heard nothing? Message a person.',
       work: 'Paste the job. Get a CV that fits it, built from your projects and internships. See who to reach at the company, and why them. Get the first message and one follow up. Most messages get no reply. That is normal, and we say so.',
       meta: 'You send every message yourself.',
-      tone: 'dark', shape: 'sphere',
+      tone: 'dark', shape: 'plane',
       right: [
         { label: 'What you get', items: ['A CV matched to the job', 'Who to reach, and why them', 'The first message and one follow up', 'Soon: your answer when they reply'] },
         { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: 'free', act: 'go:3' }] }
@@ -1122,7 +1123,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Show how you sell before anyone reads your CV.',
       work: 'You open a cold call, write the follow up email, and answer objections. You get a score out of 100 and what to fix. You keep the result and choose who sees it.',
       meta: 'Six choices, four written answers.',
-      tone: 'light', shape: 'dial',
+      tone: 'light', shape: 'watch',
       right: [
         { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'The bar is 70', 'Free, and you keep the result'] },
         { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
@@ -1134,7 +1135,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Your best work is two years old. Bring it back.',
       work: 'Rebuild your year in 15 minutes. We ask, you answer. Get the points that match the role you want. See who to reach, and get the message written from your own work.',
       meta: 'You send every message yourself.',
-      tone: 'dark', shape: 'helix',
+      tone: 'dark', shape: 'stairs',
       right: [
         { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Points matched to the role', 'Who to reach, and why them', 'The message, from your own work'] },
         { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
@@ -1146,7 +1147,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'You did the work. Do not forget it in March.',
       work: 'Write one line a day. Or catch up once a month. Missed days are fine. At review time it becomes your self review, with the source under every line. You also get one page your manager can take into the room.',
       meta: 'March is not a memory test.',
-      tone: 'light', shape: 'box',
+      tone: 'light', shape: 'bars',
       right: [
         { label: 'What you get', items: ['One line a day, or a monthly catch up', 'A self review, with sources', 'One page for your manager', 'Your company never sees your record'] },
         { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
@@ -1158,7 +1159,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'You stay in control.',
       work: 'You send every message and post every comment yourself. We never log in to your LinkedIn. Your record is private until you choose to show it.',
       meta: 'Never pay anyone to apply for a job.',
-      tone: 'dark', shape: 'spiral',
+      tone: 'dark', shape: 'lock',
       right: [
         { label: 'What we do not do', items: ['We do not post or message for you', 'We do not ask for your LinkedIn login', 'We do not show your record to your company', 'We do not promise a job, a referral or a reply'] }
       ],
@@ -1181,7 +1182,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Start with one thing today.',
       work: 'Just graduated? Open the job kit with one job you want. In sales? Take the work test. Appraisal coming? Write one line about today. The LinkedIn comment coach opens soon.',
       meta: 'No account needed to look around.',
-      tone: 'dark', shape: 'column',
+      tone: 'dark', shape: 'door',
       right: [
         { label: 'Start here', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
       ],
@@ -1346,155 +1347,264 @@ document.getElementById('first').addEventListener('click',function(e){
 
     /* ---------- the dot cloud ---------- */
     var cloud = (function () {
-      /* The roaming dot cloud is removed on his instruction. The module is a
-         no-op, so nothing draws it at any width, and #cloud is hidden in CSS
-         above as a second guard. The faint grid and the small stars stay. */
-      return { shape: function () {} };
+      /* One dot object per chapter, in the open middle of the room. It turns
+         slowly, leans toward the pointer, and its dots step aside where the
+         pointer is. Each object is built from weighted parts; a part marked
+         hot is drawn in the accent colour. */
       var ctx = canvas.getContext('2d');
-      var N = 0, cur = [], tgt = [], W = 0, H = 0, dpr = 1, raf = null;
-      var rot = 0, tilt = 0, tx = 0, ty = 0, col = [236, 233, 227], want = 0;
+      if (!ctx) return { shape: function () {} };
+      var N = 0, cur = [], tgt = [], hot = [], W = 0, H = 0, dpr = 1, raf = null;
+      var t0 = 0, last = 0, tilt = 0, lean = 0, tx = 0, ty = 0, px = -9999, py = -9999;
+      var col = '236,233,227', acc = '255,74,28', want = 'eye';
       var narrow = window.innerWidth < 760;
 
       function rnd(i, s) { var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
+      function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
 
+      /* parts: each returns a point for u, v in 0..1 */
+      function line(a, b, w, h) { return { w: w, h: h, f: function (u) { return mix(a, b, u); } }; }
+      function quad(a, b, c, d, w, h) { return { w: w, h: h, f: function (u, v) { return mix(mix(a, b, u), mix(d, c, u), v); } }; }
+      function tri(a, b, c, w, h) { return { w: w, h: h, f: function (u, v) { if (u + v > 1) { u = 1 - u; v = 1 - v; } return [a[0] + (b[0] - a[0]) * u + (c[0] - a[0]) * v, a[1] + (b[1] - a[1]) * u + (c[1] - a[1]) * v, a[2] + (b[2] - a[2]) * u + (c[2] - a[2]) * v]; } }; }
+      function arc(cx, cy, cz, r, a0, a1, w, h) { return { w: w, h: h, f: function (u) { var a = a0 + (a1 - a0) * u; return [cx + r * Math.cos(a), cy + r * Math.sin(a), cz]; } }; }
+      function disc(cx, cy, cz, r, w, h) { return { w: w, h: h, f: function (u, v) { var a = u * 6.2832, q = Math.sqrt(v) * r; return [cx + q * Math.cos(a), cy + q * Math.sin(a), cz]; } }; }
+      function frame(x0, y0, x1, y1, z, w, h) {
+        return { w: w, h: h, f: function (u) {
+          var P = 2 * (x1 - x0) + 2 * (y1 - y0), d = u * P;
+          if (d < x1 - x0) return [x0 + d, y0, z]; d -= x1 - x0;
+          if (d < y1 - y0) return [x1, y0 + d, z]; d -= y1 - y0;
+          if (d < x1 - x0) return [x1 - d, y1, z]; d -= x1 - x0;
+          return [x0, y1 - d, z];
+        } };
+      }
+      function box(x0, y0, z0, x1, y1, z1, w, h) {
+        return { w: w, h: h, f: function (u, v) {
+          var k = Math.floor(u * 5), a = (u * 5) % 1;
+          if (k === 0) return [x0 + a * (x1 - x0), y0 + v * (y1 - y0), z1];
+          if (k === 1) return [x0 + a * (x1 - x0), y0 + v * (y1 - y0), z0];
+          if (k === 2) return [x0, y0 + v * (y1 - y0), z0 + a * (z1 - z0)];
+          if (k === 3) return [x1, y0 + v * (y1 - y0), z0 + a * (z1 - z0)];
+          return [x0 + a * (x1 - x0), y0, z0 + v * (z1 - z0)];
+        } };
+      }
+
+      var PI = Math.PI;
       var S = {
-        knot: function (i, n) {
-          var t = i / n * Math.PI * 2, r = 0.55 + 0.3 * Math.cos(3 * t);
-          return [r * Math.cos(2 * t), r * Math.sin(2 * t), 0.34 * Math.sin(3 * t)];
+        /* being seen: an eye */
+        eye: function () {
+          var lid = function (s, z) { return { w: 3, f: function (u) { var x = -1 + 2 * u; return [x, s * 0.5 * Math.pow(1 - x * x, 0.75), z]; } }; };
+          return [lid(-1, 0), lid(1, 0), lid(-1, 0.07), lid(1, 0.07),
+            arc(0, 0, 0.1, 0.36, 0, 2 * PI, 2.2), arc(0, 0, 0.1, 0.3, 0, 2 * PI, 1),
+            { w: 2.2, f: function (u, v) { var a = u * 6.2832, q = 0.14 + Math.sqrt(v) * 0.2; return [q * Math.cos(a), q * Math.sin(a), 0.1 + 0.1 * (1 - q / 0.36)]; } },
+            disc(0, 0, 0.2, 0.13, 2, 1)];
         },
-        sphere: function (i, n) {
-          var y = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(Math.max(0, 1 - y * y)), th = i * 2.399963;
-          return [Math.cos(th) * r * 0.86, y * 0.86, Math.sin(th) * r * 0.86];
+        /* one comment: a speech bubble with three lines */
+        bubble: function () {
+          var p = [], z;
+          [-0.09, 0.09].forEach(function (zz) {
+            z = zz;
+            p.push(frame(-0.9, -0.62, 0.9, 0.36, z, 4));
+            p.push(line([-0.55, 0.36, z], [-0.62, 0.78, z], 0.7), line([-0.62, 0.78, z], [-0.18, 0.36, z], 0.9));
+          });
+          p.push(quad([-0.9, -0.62, 0], [0.9, -0.62, 0], [0.9, 0.36, 0], [-0.9, 0.36, 0], 1.6));
+          p.push(line([-0.62, -0.34, 0.1], [0.62, -0.34, 0.1], 1.5), line([-0.62, -0.12, 0.1], [0.62, -0.12, 0.1], 1.5));
+          p.push(line([-0.62, 0.1, 0.1], [0.12, 0.1, 0.1], 1.4, 1));
+          return p;
         },
-        helix: function (i, n) {
-          var t = i / n * Math.PI * 7;
-          return [0.42 * Math.cos(t), (i / n - 0.5) * 1.55, 0.42 * Math.sin(t)];
+        /* message a person: a paper plane and its path */
+        plane: function () {
+          var n = [0.95, -0.12, 0], l = [-0.75, -0.5, 0.6], r = [-0.75, -0.5, -0.6], c = [-0.7, -0.22, 0], k = [-0.6, 0.3, 0];
+          return [tri(n, l, c, 3), tri(n, r, c, 3), tri(n, c, k, 2),
+            line(n, l, 1.2), line(n, r, 1.2), line(l, c, 0.8), line(r, c, 0.8), line(n, k, 1), line(c, k, 0.5),
+            { w: 2, h: 1, f: function (u) { var x = -0.8 - u * 0.5; return [x, -0.1 + 0.55 * u * u + 0.05 * Math.sin(u * 14), 0]; } }];
         },
-        grid: function (i, n) {
-          var k = Math.ceil(Math.sqrt(n)), c = i % k, r = Math.floor(i / k);
-          return [(c / (k - 1) - 0.5) * 1.7, (r / (k - 1) - 0.5) * 1.7, (rnd(i, 3) - 0.5) * 0.07];
-        },
-        box: function (i, n) {
-          var f = i % 6, a = rnd(i, 1) - 0.5, b = rnd(i, 2) - 0.5, s = 0.62;
-          if (f === 0) return [a * 2 * s, b * 2 * s, -s];
-          if (f === 1) return [a * 2 * s, b * 2 * s, s];
-          if (f === 2) return [-s, a * 2 * s, b * 2 * s];
-          if (f === 3) return [s, a * 2 * s, b * 2 * s];
-          if (f === 4) return [a * 2 * s, -s, b * 2 * s];
-          return [a * 2 * s, s, b * 2 * s];
-        },
-        spiral: function (i, n) {
-          var t = i / n * Math.PI * 9, r = 0.12 + 0.86 * (i / n);
-          return [r * Math.cos(t), (rnd(i, 4) - 0.5) * 0.05, r * Math.sin(t)];
-        },
-        dial: function (i, n) {
-          var a = i / n * Math.PI * 2, r = 0.86 + (i % 9) * 0.004;
-          return [r * Math.cos(a), r * Math.sin(a), (rnd(i, 5) - 0.5) * 0.04];
-        },
-        coin: function (i, n) {
-          if (i % 3 === 0) {
-            var r = Math.sqrt(rnd(i, 6)) * 0.85, a = rnd(i, 7) * Math.PI * 2;
-            return [r * Math.cos(a), r * Math.sin(a), (i % 2 ? 1 : -1) * 0.09];
+        /* twenty minutes: a stopwatch */
+        watch: function () {
+          var p = [arc(0, 0.08, -0.06, 0.8, 0, 2 * PI, 3), arc(0, 0.08, 0.06, 0.8, 0, 2 * PI, 3), disc(0, 0.08, 0, 0.8, 1.2), disc(0, 0.08, 0.08, 0.06, 0.5, 1)];
+          for (var i = 0; i < 12; i++) {
+            var a = i / 12 * 2 * PI, r0 = i % 3 === 0 ? 0.6 : 0.68;
+            p.push(line([r0 * Math.cos(a), 0.08 + r0 * Math.sin(a), 0.07], [0.76 * Math.cos(a), 0.08 + 0.76 * Math.sin(a), 0.07], 0.28));
           }
-          var ang = i / n * Math.PI * 2;
-          return [0.85 * Math.cos(ang), 0.85 * Math.sin(ang), (rnd(i, 9) - 0.5) * 0.2];
+          var h = -PI / 2 + 2 * PI * (20 / 60);
+          p.push(line([0, 0.08, 0.09], [0.6 * Math.cos(h), 0.08 + 0.6 * Math.sin(h), 0.09], 1.3, 1));
+          p.push(arc(0, 0.08, 0.07, 0.5, -PI / 2, h, 1, 1));
+          p.push(box(-0.1, -0.95, -0.06, 0.1, -0.74, 0.06, 0.8));
+          return p;
         },
-        column: function (i, n) {
-          var a = i / n * Math.PI * 6;
-          return [0.42 * Math.cos(a), (i / n - 0.5) * 1.5, 0.42 * Math.sin(a)];
+        /* the next role: steps going up */
+        stairs: function () {
+          var p = [], i;
+          for (i = 0; i < 5; i++) {
+            var x0 = -0.9 + i * 0.36, y = 0.62 - i * 0.28, top = i === 4;
+            p.push(quad([x0, y, -0.4], [x0 + 0.36, y, -0.4], [x0 + 0.36, y, 0.4], [x0, y, 0.4], 1.5, top ? 1 : 0));
+            p.push(quad([x0, y, -0.4], [x0, y + 0.28, -0.4], [x0, y + 0.28, 0.4], [x0, y, 0.4], 1));
+            p.push(line([x0, y, 0.4], [x0 + 0.36, y, 0.4], 0.4), line([x0, y, -0.4], [x0 + 0.36, y, -0.4], 0.4));
+          }
+          p.push(line([0.9, -0.5, 0], [0.9, -0.95, 0], 0.6, 1), line([0.9, -0.95, 0], [0.76, -0.8, 0], 0.3, 1), line([0.9, -0.95, 0], [1.04, -0.8, 0], 0.3, 1));
+          return p;
+        },
+        /* the year, written down: months as bars */
+        bars: function () {
+          var hs = [0.3, 0.46, 0.4, 0.7, 0.62, 0.9, 1.28], p = [];
+          hs.forEach(function (h, i) {
+            var x0 = -0.92 + i * 0.27;
+            p.push(box(x0, 0.62 - h, -0.14, x0 + 0.17, 0.62, 0.14, 0.6 + h * 1.6, i === hs.length - 1 ? 1 : 0));
+          });
+          p.push(line([-1, 0.63, 0.14], [1, 0.63, 0.14], 1.2), line([-1, 0.63, -0.14], [1, 0.63, -0.14], 0.8));
+          return p;
+        },
+        /* you stay in control: a padlock */
+        lock: function () {
+          return [box(-0.55, 0, -0.22, 0.55, 0.8, 0.22, 6), frame(-0.55, 0, 0.55, 0.8, 0.22, 2), frame(-0.55, 0, 0.55, 0.8, -0.22, 1.2),
+            arc(0, -0.3, 0.05, 0.36, PI, 2 * PI, 1.6), arc(0, -0.3, -0.05, 0.36, PI, 2 * PI, 1.6),
+            line([-0.36, -0.3, 0], [-0.36, 0, 0], 0.7), line([0.36, -0.3, 0], [0.36, 0, 0], 0.7),
+            disc(0, 0.32, 0.24, 0.09, 0.9, 1), line([0, 0.36, 0.24], [0, 0.58, 0.24], 0.7, 1)];
+        },
+        /* free to start: a coin with the rupee sign */
+        coin: function () {
+          var p = [arc(0, 0, 0.08, 0.82, 0, 2 * PI, 3), arc(0, 0, -0.08, 0.82, 0, 2 * PI, 3), arc(0, 0, 0.08, 0.68, 0, 2 * PI, 1.4),
+            { w: 2, f: function (u, v) { var a = u * 6.2832; return [0.82 * Math.cos(a), 0.82 * Math.sin(a), -0.08 + v * 0.16]; } },
+            disc(0, 0, -0.08, 0.82, 1)];
+          var g = glyph('₹');
+          if (g.length) p.push({ w: 3.2, h: 1, f: function (u) { var q = g[Math.floor(u * g.length) % g.length]; return [q[0] * 0.5, q[1] * 0.5, 0.1]; } });
+          return p;
+        },
+        /* pick one door: a door standing open */
+        door: function () {
+          var c = Math.cos(1.0), s = Math.sin(1.0);
+          var a = [-0.5, -0.9, 0], b = [-0.5 + c, -0.9, s], d = [-0.5, 0.9, 0], e = [-0.5 + c, 0.9, s];
+          return [frame(-0.5, -0.9, 0.5, 0.9, 0, 4), frame(-0.56, -0.96, 0.56, 0.9, 0, 2),
+            quad(a, b, e, d, 3), line(a, b, 0.7), line(b, e, 1.2), line(d, e, 0.7),
+            disc(-0.5 + c * 0.82, 0.05, s * 0.82, 0.05, 0.5, 1),
+            quad([-0.5, 0.9, 0], [0.5, 0.9, 0], [0.95, 0.9, 0.95], [-0.1, 0.9, 0.95], 2.2, 1),
+            line([-1, 0.9, 0], [1, 0.9, 0], 0.8)];
         }
       };
-      var ORDER = ['knot', 'sphere', 'helix', 'grid', 'box', 'spiral', 'dial', 'coin', 'column'];
 
-      function tone() {
-        var v = getComputedStyle(document.body).getPropertyValue('--dot').trim();
-        if (v.charAt(0) === '#') {
-          var h = v.slice(1);
-          if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-          col = [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      /* a character turned into points, for the rupee sign */
+      function glyph(chr) {
+        var out = [];
+        try {
+          var c = document.createElement('canvas'), g = c.getContext('2d'), sz = 120;
+          c.width = c.height = sz;
+          g.font = '700 96px Archivo, Helvetica, Arial, sans-serif';
+          g.textAlign = 'center'; g.textBaseline = 'middle';
+          g.fillText(chr, sz / 2, sz / 2 + 4);
+          var d = g.getImageData(0, 0, sz, sz).data;
+          for (var y = 0; y < sz; y += 2) for (var x = 0; x < sz; x += 2) {
+            if (d[(y * sz + x) * 4 + 3] > 128) out.push([(x - sz / 2) / (sz / 2), (y - sz / 2) / (sz / 2)]);
+          }
+        } catch (err) {}
+        return out;
+      }
+
+      function points(name) {
+        var parts = (S[name] || S.eye)(), total = 0, pts = [], hs = [], i, k;
+        for (k = 0; k < parts.length; k++) total += parts[k].w;
+        var acc0 = 0; k = 0;
+        for (i = 0; i < N; i++) {
+          var q = (i + 0.5) / N * total;
+          while (k < parts.length - 1 && q > acc0 + parts[k].w) { acc0 += parts[k].w; k++; }
+          var p = parts[k].f(rnd(i, 1), rnd(i, 2));
+          var j = i % 23 === 0 ? 0.5 : 0.014;
+          pts.push([p[0] + (rnd(i, 11) - 0.5) * j, p[1] + (rnd(i, 12) - 0.5) * j, p[2] + (rnd(i, 13) - 0.5) * j]);
+          hs.push(parts[k].h && i % 23 !== 0 ? 1 : 0);
         }
+        return [pts, hs];
+      }
+
+      function hex(v, fb) {
+        v = (v || '').trim();
+        if (v.charAt(0) !== '#') return fb;
+        var h = v.slice(1);
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        return parseInt(h.slice(0, 2), 16) + ',' + parseInt(h.slice(2, 4), 16) + ',' + parseInt(h.slice(4, 6), 16);
+      }
+      function tone() {
+        var cs = getComputedStyle(document.body);
+        col = hex(cs.getPropertyValue('--dot'), col);
+        acc = hex(cs.getPropertyValue('--line'), acc);
       }
 
       function build() {
-        var r = canvas.getBoundingClientRect();
-        W = r.width || window.innerWidth; H = r.height || window.innerHeight;
+        W = window.innerWidth; H = window.innerHeight;
         dpr = Math.min(2, window.devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        narrow = window.innerWidth < 760;
-        N = narrow ? 2600 : 6000;
-        cur = []; tgt = [];
-        var name = ORDER[want] || 'knot';
-        for (var i = 0; i < N; i++) {
-          var p = S[name](i, N);
-          var j = i % 14 === 0 ? 0.85 : 0.075;
-          tgt.push([p[0] + (rnd(i, 11) - 0.5) * j, p[1] + (rnd(i, 12) - 0.5) * j, p[2] + (rnd(i, 13) - 0.5) * j]);
-          cur.push([tgt[i][0], tgt[i][1], tgt[i][2]]);
+        narrow = W < 760;
+        N = narrow ? 2200 : 4600;
+        var r = points(want);
+        tgt = r[0]; hot = r[1];
+        cur = tgt.map(function (p) { return [p[0], p[1], p[2]]; });
+      }
+
+      function shape(name) {
+        if (name === want && tgt.length) return;
+        want = name;
+        var r = points(name), i;
+        tgt = r[0]; hot = r[1];
+        /* the old object breaks up a little before the new one forms */
+        if (!reduce) for (i = 0; i < N; i++) {
+          cur[i][0] += (rnd(i, 21) - 0.5) * 0.5; cur[i][1] += (rnd(i, 22) - 0.5) * 0.5; cur[i][2] += (rnd(i, 23) - 0.5) * 0.5;
         }
       }
 
-      function shape(i) {
-        want = i;
-        var name = ORDER[i] || 'knot';
-        tgt = [];
-        for (var k = 0; k < N; k++) {
-          var p = S[name](k, N);
-          var j = k % 14 === 0 ? 0.85 : 0.075;
-          tgt.push([p[0] + (rnd(k, 11) - 0.5) * j, p[1] + (rnd(k, 12) - 0.5) * j, p[2] + (rnd(k, 13) - 0.5) * j]);
-        }
-      }
-
-      function draw() {
-        ctx.clearRect(0, 0, W, H);
-        var cx = W / 2, cy = narrow ? H * 0.185 : H * 0.385;
-        var R = narrow ? W * 0.26 : Math.min(W, H) * 0.225;
-        var rr = rot + ty * 0.6;
-        var tb = tilt + 0.42;
-        var f = 1.75, cosr = Math.cos(rr), sinr = Math.sin(rr), cost = Math.cos(tb), sint = Math.sin(tb);
-        var rgb = col[0] + ',' + col[1] + ',' + col[2];
-        for (var i = 0; i < N; i++) {
-          var c = cur[i], t = tgt[i];
-          if (!reduce) {
-            c[0] += (t[0] - c[0]) * 0.05;
-            c[1] += (t[1] - c[1]) * 0.05;
-            c[2] += (t[2] - c[2]) * 0.05;
-          } else { c[0] = t[0]; c[1] = t[1]; c[2] = t[2]; }
-          var x1 = c[0] * cosr + c[2] * sinr;
-          var z1 = -c[0] * sinr + c[2] * cosr;
-          var y1 = c[1] * cost - z1 * sint;
-          var z2 = c[1] * sint + z1 * cost;
-          var sc = f / (f + z2);
-          var sx = cx + x1 * R * sc, sy = cy + y1 * R * sc;
-          var a = 0.18 + 0.62 * Math.max(0, Math.min(1, (sc - 0.58) / 0.78));
-          var s = Math.min(2, 1.2 * sc);
-          ctx.fillStyle = 'rgba(' + rgb + ',' + a.toFixed(3) + ')';
-          ctx.fillRect(sx, sy, s, s);
-        }
-        if (!reduce) { rot += 0.0022; }
+      function draw(now) {
         raf = requestAnimationFrame(draw);
+        if (!document.body.classList.contains('home') || document.body.classList.contains('wordscreen')) { ctx.clearRect(0, 0, W, H); return; }
+        if (!t0) { t0 = now; last = now; }
+        var t = (now - t0) / 1000, dt = Math.min(0.25, (now - last) / 1000); last = now;
+        var fol = 1 - Math.exp(-dt * 4);
+        tilt += (tx - tilt) * fol; lean += (ty - lean) * fol;
+        ctx.clearRect(0, 0, W, H);
+        var cx = W / 2, cy = narrow ? H * 0.2 : H * 0.47;
+        var R = narrow ? Math.min(W * 0.2, H * 0.11) : Math.min(W * 0.15, H * 0.28);
+        var rr = (reduce ? 0.35 : 0.55 * Math.sin(t * 0.45)) + lean;
+        var tb = 0.16 + tilt;
+        var f = 2.4, cosr = Math.cos(rr), sinr = Math.sin(rr), cost = Math.cos(tb), sint = Math.sin(tb);
+        var rad = narrow ? 60 : 110, rad2 = rad * rad, ease = reduce ? 1 : 1 - Math.exp(-dt * 5.5);
+        var i, pass, c, g;
+        for (pass = 0; pass < 2; pass++) {
+          ctx.fillStyle = 'rgba(' + (pass ? acc : col) + ',' + (pass ? 0.95 : 0.62) + ')';
+          for (i = 0; i < N; i++) {
+            if (hot[i] !== pass) continue;
+            c = cur[i]; g = tgt[i];
+            c[0] += (g[0] - c[0]) * ease; c[1] += (g[1] - c[1]) * ease; c[2] += (g[2] - c[2]) * ease;
+            var x1 = c[0] * cosr + c[2] * sinr;
+            var z1 = -c[0] * sinr + c[2] * cosr;
+            var y1 = c[1] * cost - z1 * sint;
+            var z2 = c[1] * sint + z1 * cost;
+            var sc = f / (f - z2);
+            var sx = cx + x1 * R * sc, sy = cy + y1 * R * sc;
+            var dx = sx - px, dy = sy - py, d2 = dx * dx + dy * dy;
+            if (d2 < rad2) {
+              var d = Math.sqrt(d2) || 1, k = 1 - d / rad;
+              sx += dx / d * k * k * 54; sy += dy / d * k * k * 54;
+            }
+            var s = (pass ? 1.7 : 1.25) * sc;
+            ctx.fillRect(sx, sy, s, s);
+          }
+        }
       }
 
       build();
       tone();
-      draw();
+      raf = requestAnimationFrame(draw);
 
       window.addEventListener('resize', function () { build(); tone(); });
       window.addEventListener('pointermove', function (e) {
-        var nx = (e.clientX / window.innerWidth - 0.5);
-        var ny = (e.clientY / window.innerHeight - 0.5);
-        tx = ny * 0.34; ty = nx * 0.5;
+        px = e.clientX; py = e.clientY;
+        tx = (e.clientY / window.innerHeight - 0.5) * 0.5;
+        ty = (e.clientX / window.innerWidth - 0.5) * 0.9;
       }, { passive: true });
+      document.addEventListener('pointerleave', function () { px = py = -9999; });
+      window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { px = py = -9999; } }, { passive: true });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
         else if (!raf) { raf = requestAnimationFrame(draw); }
       });
-      (function loop() {
-        tilt += (tx - tilt) * 0.06;
-        requestAnimationFrame(loop);
-      })();
 
       return {
-        shape: function (i) { shape(i); tone(); }
+        shape: function (i) { shape((CH[i] && CH[i].shape) || 'eye'); tone(); }
       };
     })();
 

@@ -18,7 +18,7 @@
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   function pickLayout() { return window.innerWidth >= 700 ? 'line' : 'stack'; }
-  var LAYOUT = window.NOTICED_LAYOUT || pickLayout();
+  var LAYOUT = 'line';   /* one line of NOTICED at every width, as he asked */
   var DPR = Math.min(2, window.devicePixelRatio || 1);
   var STEP = 4.2;               /* device px between particles, same grain as the hero */
   var DOTFIX = 3.2;             /* device px dot, same as the hero */              /* particles across the whole word */
@@ -119,22 +119,15 @@
     var margin = H2 * 0.075;            /* top and bottom air */
     var lineW = W2 * 0.98;              /* edge to edge, nothing cropped */
 
-    if (LAYOUT === 'stack') {
-      var a = fitLine('NOT', lineW), b = fitLine('ICED', lineW);
-      if (!a || !b) return;
-      var hA = lineW * (a.inkH / a.inkW), hB = lineW * (b.inkH / b.inkW);
-      /* the leftover height goes into the gap between the lines, never into
-         stretching the letters */
-      var gap = Math.max(H2 * 0.02, (H2 - margin * 2) - hA - hB);
-      var top = margin + ((H2 - margin * 2) - hA - hB - gap) / 2;
-      rects.push({ m: a, x: W2 / 2 - lineW / 2, y: top, w: lineW, h: hA });
-      rects.push({ m: b, x: W2 / 2 - lineW / 2, y: top + hA + gap, w: lineW, h: hB });
-    } else {
-      var l = fitLine('NOTICED', W2 * 0.90);
-      if (!l) return;
-      var lh = (W2 * 0.90) * (l.inkH / l.inkW);
-      rects.push({ m: l, x: W2 / 2 - (W2 * 0.90) / 2, y: H2 * 0.48 - lh / 2, w: W2 * 0.90, h: lh });
-    }
+    /* One line, always. Fitted to the width with a margin either side, real
+       letterforms, never wrapped, never cropped, never stretched. On a phone
+       that is a small word at phone width and space below it, which is what he
+       asked for. */
+    var lw = W2 * 0.92;
+    var l = fitLine('NOTICED', lw);
+    if (!l) return;
+    var lh = lw * (l.inkH / l.inkW);
+    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * 0.44 - lh / 2, w: lw, h: lh });
 
     var step = STEP;   /* STEP is already in device px: 4.2 device px grain, as on the hero */
     var pts = fit(step, rects);

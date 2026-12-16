@@ -1892,7 +1892,7 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
   var DRIFT = 0.5, PUSH_R = 78, PUSH_F = 26, DOT = 3.0;
 
   var mark, canvas, ctx, W = 0, H = 0, raf = null, t0 = 0, tNow = 0;
-  var parts = [], state = 'idle', dead = false, hidden = false;
+  var parts = [], buckets = [], viewTop = 0, band = null, shrunk = false, state = 'idle', dead = false, hidden = false;
   var pointer = { x: -9999, y: -9999, on: false };
   var keep = /[?&]keep=1/.test(location.search);   /* debug: skip the frame rate fallback */
   var fps = [], fpsDone = keep, ink = '#ece9e3', scripted = true, sweepBox = [0, 0, 0, 0];
@@ -2016,13 +2016,37 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
       else if (side === 1) { sx0 = W + off; sy0 = ty + (Math.random() - 0.5) * 260 * DPR; }
       else if (side === 2) { sx0 = tx + (Math.random() - 0.5) * 260 * DPR; sy0 = H + off; }
       else { sx0 = -off; sy0 = ty + (Math.random() - 0.5) * 260 * DPR; }
+      var ph0 = Math.random() * Math.PI * 2, a0 = 0.78 + Math.random() * 0.22;
       parts.push({
         tx: tx, ty: ty, sx: sx0, sy: sy0,
         d: Math.random() * 260, k: 360 + Math.random() * 260,
-        ph: Math.random() * Math.PI * 2, a: 0.78 + Math.random() * 0.22,
+        ph: ph0, a: a0,
+        s1: Math.sin(ph0), c1: Math.cos(ph0),
+        s2: Math.sin(ph0 * 1.7), c2: Math.cos(ph0 * 1.7),
+        b: Math.min(7, Math.floor((a0 - 0.78) / 0.22 * 8)),
         vx: 0, vy: 0
       });
     }
+    /* group by alpha: globalAlpha is then set 8 times a frame instead of once
+       per particle, and one fill draws a whole group */
+    buckets = [];
+    for (var bi = 0; bi < 8; bi++) buckets.push([]);
+    for (var pi = 0; pi < parts.length; pi++) buckets[parts[pi].b].push(parts[pi]);
+
+    /* the band the word can move in: the canvas is cut down to this once the
+       arrival is over, so each frame only touches that strip instead of the
+       whole screen */
+    var minY = 1e9, maxY = -1e9;
+    for (var ri = 0; ri < rects.length; ri++) {
+      if (rects[ri].y < minY) minY = rects[ri].y;
+      if (rects[ri].y + rects[ri].h > maxY) maxY = rects[ri].y + rects[ri].h;
+    }
+    var padY = 300;
+    var by0 = Math.max(0, minY - padY), by1 = Math.min(H, maxY + padY);
+    band = [Math.round(by0), Math.round(by1 - by0)];
+    shrunk = false;
+    viewTop = 0;
+
     t0 = performance.now();
     state = 'arriving';
     scripted = true;
@@ -2032,10 +2056,31 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
 
   function easeOut(t) { return 1 - Math.pow(1 - t, 4); }
 
+  function shrink() {
+    if (shrunk || !band || band[1] <= 0) return;
+    shrunk = true;
+    viewTop = band[0];
+    canvas.height = band[1];
+    canvas.style.top = (band[0] / DPR) + 'px';
+    canvas.style.height = (band[1] / DPR) + 'px';
+  }
+
+  var lastTs = 0, kNow = 0.20, dNow = 0.74;
+
   function frame(ts) {
     tNow = ts;
+    if (lastTs) {
+      var dt = ts - lastTs;
+      if (dt > 0) {
+        if (dt > 50) dt = 50; if (dt < 8) dt = 8;
+        var k = dt / 16.667;
+        kNow = 1 - Math.pow(0.80, k);
+        dNow = Math.pow(0.74, k);
+      }
+    }
+    lastTs = ts;
     var t = ts - t0;
-    if (state === 'arriving' && t > 1400) state = 'holding';
+    if (state === 'arriving' && t > 1400) { state = 'holding'; shrink(); }
     if (!hidden && !dead) draw(t);
     if (!fpsDone && state === 'holding') checkFps(ts);
     raf = requestAnimationFrame(frame);
@@ -2057,41 +2102,55 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
   }
 
   function draw(t) {
-    ctx.clearRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, 0, -viewTop);
+    ctx.clearRect(0, viewTop, W, canvas.height);
     ctx.fillStyle = ink;
     var scale = Math.max(1, DOT / 3);
     var pr = PUSH_R * DPR * Math.min(1.6, scale * 0.6), pf = PUSH_F * DPR * Math.min(1.9, scale * 0.7), holding = state === 'holding';
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i];
-      var e = p.d >= t ? 0 : Math.min(1, (t - p.d) / p.k);
-      e = easeOut(e);
-      var bx = p.sx + (p.tx - p.sx) * e, by = p.sy + (p.ty - p.sy) * e;
-      var x = bx, y = by;
-      if (holding) {
-        x += Math.sin(tNow * 0.00040 + p.ph) * DRIFT * DPR;
-        y += Math.cos(tNow * 0.00033 + p.ph * 1.7) * DRIFT * DPR;
-        var gx = bx, gy = by;
-        if (scripted && t < 2600) {
-          var spx = sweepBox[0] + sweepBox[2] * (0.5 + 0.46 * Math.sin(t / 620));
-          var spy = sweepBox[1] + sweepBox[3] * (0.5 + 0.12 * Math.sin(t / 410));
-          var qdx = x - spx, qdy = y - spy, qd2 = qdx * qdx + qdy * qdy;
-          if (qd2 < pr * pr) {
-            var qd = Math.sqrt(qd2) || 1, qf = 1 - qd / pr;
-            gx += (qdx / qd) * qf * qf * pf * 0.7; gy += (qdy / qd) * qf * qf * pf * 0.7;
+    var dw = DRIFT * DPR;
+    var sinA = Math.sin(tNow * 0.00040), cosA = Math.cos(tNow * 0.00040);
+    var sinB = Math.sin(tNow * 0.00033), cosB = Math.cos(tNow * 0.00033);
+    var sweepOn = scripted && t < 2600, spx = 0, spy = 0;
+    if (sweepOn) {
+      spx = sweepBox[0] + sweepBox[2] * (0.5 + 0.46 * Math.sin(t / 620));
+      spy = sweepBox[1] + sweepBox[3] * (0.5 + 0.12 * Math.sin(t / 410));
+    }
+    var hx = DOT / 2;
+    for (var bi = 0; bi < buckets.length; bi++) {
+      var list = buckets[bi];
+      if (!list.length) continue;
+      ctx.globalAlpha = 0.78 + (bi + 0.5) * (0.22 / 8);
+      ctx.beginPath();
+      for (var j = 0; j < list.length; j++) {
+        var p = list[j];
+        var e = p.d >= t ? 0 : Math.min(1, (t - p.d) / p.k);
+        e = easeOut(e);
+        var bx = p.sx + (p.tx - p.sx) * e, by = p.sy + (p.ty - p.sy) * e;
+        var x = bx, y = by;
+        if (holding) {
+          x += (sinA * p.c1 + cosA * p.s1) * dw;
+          y += (cosB * p.c2 - sinB * p.s2) * dw;
+          var gx = bx, gy = by;
+          if (sweepOn) {
+            var qdx = x - spx, qdy = y - spy, qd2 = qdx * qdx + qdy * qdy;
+            if (qd2 < pr * pr) {
+              var qd = Math.sqrt(qd2) || 1, qf = 1 - qd / pr;
+              gx += (qdx / qd) * qf * qf * pf * 0.7; gy += (qdy / qd) * qf * qf * pf * 0.7;
+            }
+          } else if (pointer.on) {
+            var dx = x - pointer.x, dy = y - pointer.y, d2 = dx * dx + dy * dy;
+            if (d2 < pr * pr) {
+              var d = Math.sqrt(d2) || 1, f = 1 - d / pr;
+              gx += (dx / d) * f * f * pf * 0.7; gy += (dy / d) * f * f * pf * 0.7;
+            }
           }
-        } else if (pointer.on) {
-          var dx = x - pointer.x, dy = y - pointer.y, d2 = dx * dx + dy * dy;
-          if (d2 < pr * pr) {
-            var d = Math.sqrt(d2) || 1, f = 1 - d / pr;
-            gx += (dx / d) * f * f * pf * 0.7; gy += (dy / d) * f * f * pf * 0.7;
-          }
+          p.vx += (gx - x) * kNow; p.vy += (gy - y) * kNow;
+          p.vx *= dNow; p.vy *= dNow;
+          x += p.vx; y += p.vy;
         }
-        p.vx += (gx - x) * 0.20; p.vy += (gy - y) * 0.20;
-        p.vx *= 0.74; p.vy *= 0.74;
-        x += p.vx; y += p.vy;
+        ctx.rect(x - hx, y - hx, DOT, DOT);
       }
-      ctx.globalAlpha = p.a;
-      ctx.fillRect(x - DOT / 2, y - DOT / 2, DOT, DOT);
+      ctx.fill();
     }
     ctx.globalAlpha = 1;
   }
@@ -2100,6 +2159,10 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
     W = Math.round(window.innerWidth * DPR);
     H = Math.round(window.innerHeight * DPR);
     canvas.width = W; canvas.height = H;
+    canvas.style.top = '0px';
+    canvas.style.height = '100%';
+    shrunk = false;
+    viewTop = 0;
   }
 
   function onScroll() {
@@ -2146,6 +2209,7 @@ body:not(.home) .stage,body:not(.home) .hud,body:not(.home) #space{display:none}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
 
 </script>
 </body>

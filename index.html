@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>noticed. your work, kept</title>
-<meta name="description" content="Noticed keeps a record of your work, one line at a time, and turns it into what you need next: a resume, a post, a self review, or a work test score a hiring manager can open.">
+<title>noticed. good work, seen by the right people</title>
+<meta name="description" content="Good work is not enough. The right people have to see it. Noticed helps you get seen: on LinkedIn, when you apply, when you switch, and at appraisal.">
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
 <!-- The Noticed page, with the chapter text decode. Styles come from site.css,
@@ -110,10 +110,10 @@ body.wordscreen #wordmark{opacity:0}
   <div class="first-main">
     <p class="first-line">Good work isn&rsquo;t enough. The right people have to see it.</p>
     <div class="first-doors">
-      <a class="door" href="#" data-go="1"><em>01</em><b>I just graduated</b><span>CV, who to message, what to say</span></a>
-      <a class="door" href="#" data-go="2"><em>02</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
-      <a class="door" href="#" data-go="4"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
-      <a class="door hot" href="#" data-go="3"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
+      <a class="door" href="#" data-go="2"><em>01</em><b>I just graduated</b><span>CV, who to message, what to say</span></a>
+      <a class="door" href="#" data-go="4"><em>02</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
+      <a class="door" href="#" data-go="5"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
+      <a class="door hot" href="#" data-go="1"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
     </div>
   </div>
   <div class="first-foot"><span>Scroll &darr;</span><span><span class="by">Built by Mahendra Singh</span><span class="sep"> &middot; </span>14k+ connections &middot; 2M+ impressions</span></div>
@@ -135,7 +135,7 @@ document.getElementById('first').addEventListener('click',function(e){
 <main id="app">
 
 <div class="view" id="view-home" hidden>
-  <h1 class="sr">noticed. your work, kept. Then turned into the next thing.</h1>
+  <h1 class="sr">noticed. Good work is not enough. The right people have to see it.</h1>
 </div>
 <!-- ============ TEST ============ -->
 <div class="view" id="view-test" hidden>
@@ -1083,115 +1083,112 @@ document.getElementById('first').addEventListener('click',function(e){
 /* ---------- v3 home: chapters, cloud, wordmark ---------- */
   var CH = [
     {
-      id: 'intro', word: 'NOTICED', numeral: '1 LINE', role: 'one a day, kept',
-      lead: 'Your work, kept. Then turned into the next thing.',
-      work: 'Nobody keeps a record of their own work. The fresher has none, the switcher has a stale one, and everyone goes blank at appraisal. Noticed keeps it, one line at a time, and hands it back when it counts.',
-      meta: 'One line a day. Private by default.',
+      id: 'seen', word: 'NOTICED', numeral: '2 HALVES', role: 'the work, and who sees it',
+      lead: 'Good work is half of it. Being seen is the other half.',
+      work: 'Most people do the work and wait. Nobody is looking. Noticed helps you show it to the right people, at each step of a career.',
+      meta: 'Pick where you are. Not sure? Start with LinkedIn.',
       tone: 'dark', shape: 'knot',
       right: [
-        { label: 'What it is', items: ['One line a day, in your words', 'Kept private by default', 'Comes back as a resume point, a post or a self review', 'Or a work test score a hiring manager can open'] },
-        { label: 'Start here', links: [{ t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
+        { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:4' }, { t: 'Appraisal is coming', tag: '06', act: 'go:5' }] }
       ],
-      pills: [{ t: '27 NOV', x: 21, y: 33 }, { t: 'resume', x: 78, y: 29 }, { t: 'self review', x: 81, y: 45, hot: 1 }, { t: 'post', x: 17, y: 49 }]
+      pills: [{ t: 'your work', x: 21, y: 33 }, { t: 'the right people', x: 78, y: 29, hot: 1 }, { t: 'a reply', x: 81, y: 45 }, { t: 'one comment', x: 17, y: 49 }]
     },
     {
-      id: 'fresher', word: 'FRESHER', numeral: '0', role: 'years of work to show',
-      lead: 'No experience to show, and a resume that looks like everyone else.',
-      work: 'College projects, internships and part time work are still work. Noticed turns them into a first resume, a first answer to tell me about yourself, and a work test score a hiring manager can open.',
-      meta: 'For anyone in the first two years.',
-      tone: 'light', shape: 'sphere',
+      id: 'linkedin', word: 'LINKEDIN', numeral: '1 COMMENT', role: 'is where it starts',
+      lead: 'Not sure what to say on LinkedIn? Start with one comment.',
+      work: 'Paste a post. We tell you if it is worth your comment, and what you can add from your own work. You write it. We help you make it clear. You post it yourself. Five good comments a day is enough.',
+      meta: 'Built on what worked for Mahendra Singh: 14k+ connections, 2M+ impressions.',
+      tone: 'light', shape: 'grid',
       right: [
-        { label: 'What you get', items: ['A first resume, built from college and internship work', 'Ten answers for interviews, in your words', 'A work test score out of 100', 'The bar is 70, and you can take it again'] },
-        { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: 'free', act: 'test' }] }
+        { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'What to post this week', 'No extension. No LinkedIn login.'] },
+        { label: 'Status', links: [{ t: 'The comment coach opens soon', tag: 'soon', act: 'go:8' }] }
       ],
-      pills: [{ t: 'no record yet', x: 20, y: 30, hot: 1 }, { t: 'first resume', x: 78, y: 34 }, { t: 'score 78', x: 76, y: 48 }]
+      pills: [{ t: 'paste a post', x: 21, y: 29 }, { t: 'your angle', x: 79, y: 31, hot: 1 }, { t: 'you post it', x: 74, y: 46 }]
     },
     {
-      id: 'switcher', word: 'SWITCHER', numeral: '2 — 6', role: 'years in, and no proof',
-      lead: 'Your best work is two years old and you cannot prove any of it.',
-      work: 'Rebuild the year in 15 minutes. Noticed asks what you did, month by month, and keeps the answers. Then it gives you the points that match the job you are going for, and two people worth a message, with the note written from your work.',
+      id: 'graduate', word: 'GRADUATE', numeral: '0 REPLIES', role: 'after all those applications',
+      lead: 'Applied everywhere and heard nothing? Message a person.',
+      work: 'Paste the job. Get a CV that fits it, built from your projects and internships. See who to reach at the company, and why them. Get the first message and one follow up. Most messages get no reply. That is normal, and we say so.',
+      meta: 'You send every message yourself.',
+      tone: 'dark', shape: 'sphere',
+      right: [
+        { label: 'What you get', items: ['A CV matched to the job', 'Who to reach, and why them', 'The first message and one follow up', 'Soon: your answer when they reply'] },
+        { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: 'free', act: 'go:3' }] }
+      ],
+      pills: [{ t: 'the job', x: 20, y: 30 }, { t: 'who to reach', x: 78, y: 34, hot: 1 }, { t: 'follow up, day 6', x: 76, y: 48 }]
+    },
+    {
+      id: 'test', word: 'WORK TEST', numeral: '20 MIN', role: 'ten questions, entry level sales',
+      lead: 'Show how you sell before anyone reads your CV.',
+      work: 'You open a cold call, write the follow up email, and answer objections. You get a score out of 100 and what to fix. You keep the result and choose who sees it.',
+      meta: 'Six choices, four written answers.',
+      tone: 'light', shape: 'dial',
+      right: [
+        { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'The bar is 70', 'Free, and you keep the result'] },
+        { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
+      ],
+      pills: [{ t: 'the call', x: 18, y: 31 }, { t: 'the email', x: 79, y: 30, hot: 1 }, { t: 'bar 70', x: 77, y: 46 }]
+    },
+    {
+      id: 'switch', word: 'SWITCH', numeral: '2 YEARS', role: 'since your best work',
+      lead: 'Your best work is two years old. Bring it back.',
+      work: 'Rebuild your year in 15 minutes. We ask, you answer. Get the points that match the role you want. See who to reach, and get the message written from your own work.',
       meta: 'You send every message yourself.',
       tone: 'dark', shape: 'helix',
       right: [
-        { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Resume points matched to the role', 'Two people worth a message', 'The note, written from your entries'] },
-        { label: 'Cost', links: [{ t: 'Free to rebuild', tag: 'free', act: 'money' }] }
+        { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Points matched to the role', 'Who to reach, and why them', 'The message, from your own work'] },
+        { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
       ],
-      pills: [{ t: 'jan — dec', x: 19, y: 31 }, { t: 'matched points', x: 79, y: 33, hot: 1 }, { t: 'the note', x: 76, y: 47 }]
+      pills: [{ t: 'jan to dec', x: 19, y: 31 }, { t: 'matched points', x: 79, y: 33, hot: 1 }, { t: 'the message', x: 76, y: 47 }]
     },
     {
-      id: 'linkedin', word: 'LINKEDIN', numeral: '1 / WEEK', role: 'one entry, one post',
-      lead: 'You do not know who to ask, what to write, or what to say on someone else\u2019s post.',
-      work: 'One entry a week becomes a post in your own voice. Noticed also finds three people worth connecting to and a comment you can actually post. You send everything yourself, from your own account.',
-      meta: 'Free connection notes, always.',
-      tone: 'light', shape: 'grid',
-      right: [
-        { label: 'What you get', items: ['A post a week, in your voice', 'Three people worth connecting to', 'A comment you can post today', 'A public page you choose what to show on'] },
-        { label: 'Next', links: [{ t: 'See a public page', tag: 'sample', act: 'hiring' }] }
-      ],
-      pills: [{ t: 'week 04', x: 21, y: 29 }, { t: '3 people', x: 79, y: 31, hot: 1 }, { t: 'your voice', x: 74, y: 46 }]
-    },
-    {
-      id: 'appraisal', word: 'APPRAISAL', numeral: '1 HOUR', role: 'instead of a lost weekend',
-      lead: 'You did the work and forgot all of it by the time it is written down.',
-      work: 'Your self review is written from your own entries, with the source under every line. It leaves one question for you: what I want next year.',
+      id: 'appraisal', word: 'APPRAISAL', numeral: '1 LINE', role: 'a day, or catch up monthly',
+      lead: 'You did the work. Do not forget it in March.',
+      work: 'Write one line a day. Or catch up once a month. Missed days are fine. At review time it becomes your self review, with the source under every line. You also get one page your manager can take into the room.',
       meta: 'March is not a memory test.',
-      tone: 'dark', shape: 'box',
+      tone: 'light', shape: 'box',
       right: [
-        { label: 'What you get', items: ['A self review from your entries', 'The source under every line', 'Your numbers in one place', 'One pack, no monthly plan'] },
-        { label: 'Cost', links: [{ t: 'A pack is \u20b9199', tag: 'one time', act: 'money' }] }
+        { label: 'What you get', items: ['One line a day, or a monthly catch up', 'A self review, with sources', 'One page for your manager', 'Your company never sees your record'] },
+        { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
       ],
-      pills: [{ t: 'q1', x: 18, y: 32 }, { t: 'source under it', x: 78, y: 30, hot: 1 }, { t: 'my review', x: 77, y: 47 }]
+      pills: [{ t: '27 nov', x: 18, y: 32 }, { t: 'source under it', x: 78, y: 30, hot: 1 }, { t: 'for your manager', x: 77, y: 47 }]
     },
     {
-      id: 'log', word: 'THE LOG', numeral: '60 SEC', role: 'a day, that is the habit',
-      lead: 'One line a day. That is the whole habit.',
-      work: 'Write what you did, in your own words, in a minute, or say it as a 30 second voice note. What you did, who it helped, any number that moved. Noticed keeps it, and every later thing it writes shows which entry it came from.',
-      meta: 'One line, or a voice note.',
-      tone: 'light', shape: 'spiral',
+      id: 'rules', word: 'RULES', numeral: 'YOU', role: 'send, post and decide',
+      lead: 'You stay in control.',
+      work: 'You send every message and post every comment yourself. We never log in to your LinkedIn. Your record is private until you choose to show it.',
+      meta: 'Never pay anyone to apply for a job.',
+      tone: 'dark', shape: 'spiral',
       right: [
-        { label: 'How it works', items: ['You log it: one line, in your words', 'It is kept: a year of entries, private', 'It comes back: a point, a post, a review', 'Each line shows its source'] },
-        { label: 'Start here', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
+        { label: 'What we do not do', items: ['We do not post or message for you', 'We do not ask for your LinkedIn login', 'We do not show your record to your company', 'We do not promise a job, a referral or a reply'] }
       ],
-      pills: [{ t: '01 you log it', x: 19, y: 30 }, { t: '02 it is kept', x: 77, y: 33 }, { t: '03 it comes back', x: 74, y: 47, hot: 1 }]
+      pills: [{ t: 'you send it', x: 19, y: 30 }, { t: 'private', x: 77, y: 33, hot: 1 }, { t: 'no promises', x: 74, y: 47 }]
     },
     {
-      id: 'test', word: 'WORK TEST', numeral: '10', role: 'questions, twenty minutes, one attempt',
-      lead: 'Round 1 Pass. A real work test for entry level sales.',
-      work: 'Ten questions, twenty minutes, a score out of 100. Clear the bar and your work goes to hiring managers who agreed to look, with your call opening and your writing attached. No resumes.',
-      meta: 'Six choices, four written answers.',
-      tone: 'dark', shape: 'dial',
-      right: [
-        { label: 'What it is', items: ['The work, not general aptitude', 'The clock runs once', 'The bar is 70', 'Free, and you keep the score'] },
-        { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
-      ],
-      pills: [{ t: 'the call', x: 18, y: 31 }, { t: 'the email', x: 79, y: 30 }, { t: 'score 78', x: 77, y: 46, hot: 1 }, { t: 'bar 70', x: 21, y: 47 }]
-    },
-    {
-      id: 'money', word: 'FREE', numeral: '\u20b90', role: 'to keep a record',
-      lead: 'Free to keep a record. \u20b9199 when you need a pack.',
-      work: 'No monthly plan. No placement fee. One pack, when you need it: an appraisal self review, resume points, or a month of LinkedIn posts.',
+      id: 'money', word: 'MONEY', numeral: 'FREE', role: 'to start',
+      lead: 'Start free. Pay only for what you use.',
+      work: 'The work test, your first CV and your record are free. Some help will be paid when it opens. Prices will be in rupees, with no placement fee and no lock on your downloads.',
       meta: 'We do not promise a job. Ever.',
       tone: 'light', shape: 'coin',
       right: [
-        { label: 'The money', items: ['Free: the record, the entries, the rebuild', 'Free: the work test, the score, the breakdown', 'Free: find and apply, with real job links', '\u20b9199: a pack, with the source under every line'] },
-        { label: 'Privacy', links: [{ t: 'Only you see your record', tag: 'default', act: 'start' }] }
+        { label: 'The money', items: ['Free: the work test and the result', 'Free: your first CV', 'Free: your record', 'Paid: more help, when you need it'] },
+        { label: 'Privacy', links: [{ t: 'Only you see your record', tag: 'default', act: 'go:6' }] }
       ],
-      pills: [{ t: 'free', x: 20, y: 31 }, { t: '\u20b9199', x: 78, y: 32, hot: 1 }, { t: 'no placement fee', x: 75, y: 47 }]
+      pills: [{ t: 'free to start', x: 20, y: 31, hot: 1 }, { t: 'rupees', x: 78, y: 32 }, { t: 'no placement fee', x: 75, y: 47 }]
     },
     {
-      id: 'start', word: 'START', numeral: 'NOW', role: 'one line is enough',
-      lead: 'Start with one line.',
-      work: 'Write what you did today. That is the whole first step. Nothing goes public unless you choose it, and your company never gets access.',
+      id: 'start', word: 'START', numeral: 'TODAY', role: 'pick one door',
+      lead: 'Start with one thing today.',
+      work: 'Just graduated? Open the job kit with one job you want. In sales? Take the work test. Appraisal coming? Write one line about today. The LinkedIn comment coach opens soon.',
       meta: 'No account needed to look around.',
       tone: 'dark', shape: 'column',
       right: [
-        { label: 'Start here', items: ['Log one line from today', 'Take the work test', 'Or look at the hiring view'] },
-        { label: 'Contact', links: [{ t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
+        { label: 'Start here', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
       ],
-      pills: [{ t: 'today', x: 21, y: 33 }, { t: 'one line', x: 78, y: 34, hot: 1 }]
+      pills: [{ t: 'today', x: 21, y: 33 }, { t: 'one door', x: 78, y: 34, hot: 1 }]
     }
   ];
-  var RAIL = ['Intro', 'Fresher', 'Switcher', 'LinkedIn', 'Appraisal', 'The log', 'Work test', 'Free', 'Start'];
+  var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Rules', 'Money', 'Start'];
 
 /* ---------- v3 home engine ---------- */
   function initScene() {
@@ -1305,7 +1302,8 @@ document.getElementById('first').addEventListener('click',function(e){
       var b = e.target.closest('[data-act]');
       if (!b) return;
       var a = b.getAttribute('data-act');
-      if (a === 'test') location.hash = '#/test';
+      if (a.indexOf('go:') === 0) go(+a.slice(3));
+      else if (a === 'test') location.hash = '#/test';
       else if (a === 'hiring') location.hash = '#/hiring';
       else if (a === 'money') go(7);
       else if (a === 'start') go(8);

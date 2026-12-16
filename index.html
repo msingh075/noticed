@@ -1577,11 +1577,11 @@
     var l = fitLine('NOTICED', lw);
     if (!l) return;
     var lh = lw * (l.inkH / l.inkW);
-    /* the first screen now carries the chapter's promise line at the top left,
-       so on a laptop the word sits in the lower band where the plain wordmark
-       already lives, clear of the panel above it and standing on the plinth.
-       On a phone the panel starts below the word, so it keeps 33%. */
-    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.33 : 0.44) - lh / 2, w: lw, h: lh });
+    /* the first screen holds the word and nothing else. On a phone the word
+       sits on the middle of the screen, measured to its ink, so its centre is
+       the viewport's centre at any phone height; the shelf behind it keeps the
+       same centre. On a laptop the word keeps the lower band it has always had. */
+    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.5 : 0.44) - lh / 2, w: lw, h: lh });
 
     var step = STEP;   /* STEP is already in device px: 4.2 device px grain, as on the hero */
     var pts = fit(step, rects);

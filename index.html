@@ -15,6 +15,16 @@
 /* One dot object per chapter sits in the middle of the room. It is hidden on
    the word screen, where the hero word is the only thing drawn. */
 #cloud{transition:opacity .5s}
+/* the floating tags are buttons: each opens a short note */
+.pill{pointer-events:auto;cursor:pointer}
+.pill:hover,.pill:focus-visible{opacity:1;border-color:var(--line);color:var(--line);outline:none}
+.pillnote{position:fixed;z-index:30;width:min(260px,calc(100vw - 24px));padding:12px 14px 13px;border-radius:6px;
+  background:#0b0b0c;color:#ece9e3;border:1px solid #ff4a1c;font-family:var(--sans);font-size:14px;line-height:1.4}
+body[data-tone="dark"] .pillnote{background:#ece9e3;color:#0b0b0c;border-color:#e85d00}
+.pillnote b{display:block;font-family:var(--mono);font-weight:500;font-size:11px;text-transform:lowercase;opacity:.65;margin-bottom:5px}
+.pillnote p{margin:0}
+.pillnote button{margin-top:10px;padding:7px 10px;border:0;border-radius:4px;background:#ff4a1c;color:#0b0b0c;font:500 13px var(--sans);cursor:pointer}
+.pillnote[hidden]{display:none}
 body.wordscreen #cloud{opacity:0}
 
 /* the decode: one word box, frozen at the width of the real word.
@@ -1092,7 +1102,7 @@ document.getElementById('first').addEventListener('click',function(e){
       right: [
         { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:4' }, { t: 'Appraisal is coming', tag: '06', act: 'go:5' }] }
       ],
-      pills: [{ t: 'your work', x: 21, y: 33 }, { t: 'the right people', x: 78, y: 29, hot: 1 }, { t: 'a reply', x: 81, y: 45 }, { t: 'one comment', x: 17, y: 49 }]
+      pills: [{ t: 'your work', x: 21, y: 33, d: 'What you did, in your own words.' }, { t: 'the right people', x: 78, y: 29, hot: 1, d: 'A hiring manager, your own manager, people in your field.' }, { t: 'a reply', x: 81, y: 45, d: 'What every message here is written to get.', act: 'go:2', go: 'See how' }, { t: 'one comment', x: 17, y: 49, d: 'The easiest way to start on LinkedIn.', act: 'go:1', go: 'Open LinkedIn' }]
     },
     {
       id: 'linkedin', word: 'LINKEDIN', numeral: '1 COMMENT', role: 'is where it starts',
@@ -1104,7 +1114,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'What to post this week', 'No extension. No LinkedIn login.'] },
         { label: 'Status', items: ['The comment coach opens soon'] }
       ],
-      pills: [{ t: 'paste a post', x: 21, y: 29 }, { t: 'your angle', x: 79, y: 31, hot: 1 }, { t: 'you post it', x: 74, y: 46 }]
+      pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it in. The comment coach is not open yet.' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'We ask one question to find what you can add from your own work.' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'See the rules' }]
     },
     {
       id: 'graduate', word: 'GRADUATE', numeral: '0 REPLIES', role: 'after all those applications',
@@ -1116,7 +1126,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What you get', items: ['A CV matched to the job', 'Who to reach, and why them', 'The first message and one follow up', 'Soon: your answer when they reply'] },
         { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: 'free', act: 'go:3' }] }
       ],
-      pills: [{ t: 'the job', x: 20, y: 30 }, { t: 'who to reach', x: 78, y: 34, hot: 1 }, { t: 'follow up, day 6', x: 76, y: 48 }]
+      pills: [{ t: 'the job', x: 20, y: 30, d: 'Paste the job description. The kit reads it and builds your CV around it.', act: 'kit', go: 'Open the job kit' }, { t: 'who to reach', x: 78, y: 34, hot: 1, d: 'The people worth a message at that company, and why each one.', act: 'kit', go: 'Open the job kit' }, { t: 'follow up, day 4', x: 76, y: 48, d: 'One follow up on day four if nobody answers. Then stop.', act: 'kit', go: 'Open the job kit' }]
     },
     {
       id: 'test', word: 'WORK TEST', numeral: '20 MIN', role: 'ten questions, entry level sales',
@@ -1128,7 +1138,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'The bar is 70', 'Free, and you keep the result'] },
         { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
       ],
-      pills: [{ t: 'the call', x: 18, y: 31 }, { t: 'the email', x: 79, y: 30, hot: 1 }, { t: 'bar 70', x: 77, y: 46 }]
+      pills: [{ t: 'the call', x: 18, y: 31, d: 'You write how you would open a cold call.', act: 'test', go: 'Start the work test' }, { t: 'the email', x: 79, y: 30, hot: 1, d: 'You write the follow up email after the call.', act: 'test', go: 'Start the work test' }, { t: 'bar 70', x: 77, y: 46, d: 'Score 70 or more out of 100 to pass.', act: 'hiring', go: 'See the hiring view' }]
     },
     {
       id: 'switch', word: 'SWITCH', numeral: '2 YEARS', role: 'since your best work',
@@ -1140,7 +1150,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Points matched to the role', 'Who to reach, and why them', 'The message, from your own work'] },
         { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
       ],
-      pills: [{ t: 'jan to dec', x: 19, y: 31 }, { t: 'matched points', x: 79, y: 33, hot: 1 }, { t: 'the message', x: 76, y: 47 }]
+      pills: [{ t: 'jan to dec', x: 19, y: 31, d: 'We ask what you did, month by month. It takes about 15 minutes.' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work. You send it yourself.', act: 'go:6', go: 'See the rules' }]
     },
     {
       id: 'appraisal', word: 'APPRAISAL', numeral: '1 LINE', role: 'a day, or catch up monthly',
@@ -1152,7 +1162,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What you get', items: ['One line a day, or a monthly catch up', 'A self review, with sources', 'One page for your manager', 'Your company never sees your record'] },
         { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
       ],
-      pills: [{ t: '27 nov', x: 18, y: 32 }, { t: 'source under it', x: 78, y: 30, hot: 1 }, { t: 'for your manager', x: 77, y: 47 }]
+      pills: [{ t: '27 nov', x: 18, y: 32, d: 'One line about what you did that day. That is an entry.' }, { t: 'source under it', x: 78, y: 30, hot: 1, d: 'Every line in your self review shows the entry it came from.' }, { t: 'for your manager', x: 77, y: 47, d: 'One page your manager can take into the appraisal room.' }]
     },
     {
       id: 'rules', word: 'RULES', numeral: 'YOU', role: 'send, post and decide',
@@ -1163,7 +1173,7 @@ document.getElementById('first').addEventListener('click',function(e){
       right: [
         { label: 'What we do not do', items: ['We do not post or message for you', 'We do not ask for your LinkedIn login', 'We do not show your record to your company', 'We do not promise a job, a referral or a reply'] }
       ],
-      pills: [{ t: 'you send it', x: 19, y: 30 }, { t: 'private', x: 77, y: 33, hot: 1 }, { t: 'no promises', x: 74, y: 47 }]
+      pills: [{ t: 'you send it', x: 19, y: 30, d: 'Nothing is sent or posted for you.' }, { t: 'private', x: 77, y: 33, hot: 1, d: 'Only you see your record, until you choose to show it.' }, { t: 'no promises', x: 74, y: 47, d: 'We do not promise a job, a referral or a reply.' }]
     },
     {
       id: 'money', word: 'MONEY', numeral: 'FREE', role: 'to start',
@@ -1175,7 +1185,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'The money', items: ['Free: the work test and the result', 'Free: your first CV', 'Free: your record', 'Paid: more help, when you need it'] },
         { label: 'Privacy', links: [{ t: 'Only you see your record', tag: 'default', act: 'go:6' }] }
       ],
-      pills: [{ t: 'free to start', x: 20, y: 31, hot: 1 }, { t: 'rupees', x: 78, y: 32 }, { t: 'no placement fee', x: 75, y: 47 }]
+      pills: [{ t: 'free to start', x: 20, y: 31, hot: 1, d: 'The work test, your first CV and your record cost nothing.', act: 'test', go: 'Take the work test' }, { t: 'rupees', x: 78, y: 32, d: 'Prices will be in rupees. They are not set yet.' }, { t: 'no placement fee', x: 75, y: 47, d: 'We never take a cut of your salary.' }]
     },
     {
       id: 'start', word: 'START', numeral: 'TODAY', role: 'pick one door',
@@ -1186,7 +1196,7 @@ document.getElementById('first').addEventListener('click',function(e){
       right: [
         { label: 'Start here', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
       ],
-      pills: [{ t: 'today', x: 21, y: 33 }, { t: 'one door', x: 78, y: 34, hot: 1 }]
+      pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'kit', go: 'Open the job kit' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
     }
   ];
   var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Rules', 'Money', 'Start'];
@@ -1272,7 +1282,7 @@ document.getElementById('first').addEventListener('click',function(e){
         var px = 50 + (p.x - 50) * (narrow ? 1 : 0.6);
         var top = p.y + '%';
         if (narrow) top = (8 + Math.max(0, Math.min(1, (p.y - 29) / 20)) * 12).toFixed(1) + '%';
-        return '<span class="pill' + (p.hot ? ' hot' : '') + '" style="left:' + px.toFixed(1) + '%;top:' + top + ';animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
+        return '<span class="pill' + (p.hot ? ' hot' : '') + '" role="button" tabindex="0" data-k="' + k + '" style="left:' + px.toFixed(1) + '%;top:' + top + ';animation-delay:' + (k * 0.7) + 's">' + p.t + '</span>';
       }).join('');
       requestAnimationFrame(function () {
         Array.prototype.forEach.call(pillsBox.children, function (n) { n.setAttribute('data-on', ''); });
@@ -1299,10 +1309,7 @@ document.getElementById('first').addEventListener('click',function(e){
     });
     if (goStart) goStart.addEventListener('click', function (e) { e.preventDefault(); go(8); });
 
-    pR.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-act]');
-      if (!b) return;
-      var a = b.getAttribute('data-act');
+    function doAct(a) {
       if (a.indexOf('go:') === 0) go(+a.slice(3));
       else if (a === 'test') location.hash = '#/test';
       else if (a === 'hiring') location.hash = '#/hiring';
@@ -1310,7 +1317,47 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'start') go(8);
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
+    }
+    pR.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]');
+      if (b) doAct(b.getAttribute('data-act'));
     });
+
+    /* a tag opens a short note about itself, with a way in where one exists */
+    var note = document.createElement('div'), noteFor = null;
+    note.className = 'pillnote'; note.hidden = true;
+    document.body.appendChild(note);
+    function closeNote() { note.hidden = true; noteFor = null; }
+    function openNote(el) {
+      var p = CH[idx].pills[+el.getAttribute('data-k')];
+      if (!p) return;
+      if (noteFor === el) { closeNote(); return; }
+      noteFor = el;
+      note.innerHTML = '<b>' + p.t + '</b><p>' + p.d + '</p>' +
+        (p.act ? '<button type="button" data-act="' + p.act + '">' + p.go + ' &rarr;</button>' : '');
+      note.hidden = false;
+      var r = el.getBoundingClientRect(), w = note.offsetWidth, h = note.offsetHeight;
+      var x = Math.max(12, Math.min(window.innerWidth - w - 12, r.left + r.width / 2 - w / 2));
+      var y = r.bottom + 10;
+      if (y + h > window.innerHeight - 12) y = r.top - h - 10;
+      note.style.left = x + 'px'; note.style.top = y + 'px';
+    }
+    pillsBox.addEventListener('click', function (e) {
+      var el = e.target.closest('.pill');
+      if (el) { e.stopPropagation(); openNote(el); }
+    });
+    pillsBox.addEventListener('keydown', function (e) {
+      var el = e.target.closest('.pill');
+      if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openNote(el); }
+    });
+    note.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var b = e.target.closest('[data-act]');
+      if (b) { var a = b.getAttribute('data-act'); closeNote(); doAct(a); }
+    });
+    document.addEventListener('click', closeNote);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNote(); });
+    window.addEventListener('scroll', closeNote, { passive: true });
 
     /* scroll drives the chapter, and the chapter settles into place */
     var ticking = false, snapTimer = null;

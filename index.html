@@ -1297,10 +1297,14 @@ document.getElementById('first').addEventListener('click',function(e){
       cloud.shape(i);
     }
 
+    /* One chapter is one slice of the scroll space. On a phone innerHeight
+       changes as the address bar hides, which made the chapter flip back and
+       forth; the slice does not change. */
+    function unit() { return (space.offsetHeight / CH.length) || window.innerHeight || 1; }
     function go(i) {
       i = Math.max(0, Math.min(CH.length - 1, i));
       set(i);
-      window.scrollTo({ top: i * window.innerHeight, behavior: reduce ? 'auto' : 'smooth' });
+      window.scrollTo({ top: i * unit(), behavior: reduce ? 'auto' : 'smooth' });
     }
 
     cue.addEventListener('click', function (e) {
@@ -1367,9 +1371,10 @@ document.getElementById('first').addEventListener('click',function(e){
       requestAnimationFrame(function () {
         ticking = false;
         if (!document.body.classList.contains('home')) return;
-        var vh = window.innerHeight || 1;
-        var i = Math.round(window.scrollY / vh);
-        if (i !== idx) set(i);
+        var vh = unit();
+        var f = window.scrollY / vh, i = Math.round(f);
+        /* change chapter only once clearly past the halfway line */
+        if (i !== idx && Math.abs(f - idx) > 0.56) set(i);
       });
       /* 120ms after the last scroll the page snaps to the nearest viewport, so a
          chapter always settles. Reduced motion snaps with no animation. A snap
@@ -1378,7 +1383,7 @@ document.getElementById('first').addEventListener('click',function(e){
       snapTimer = setTimeout(function () {
         snapTimer = null;
         if (!document.body.classList.contains('home')) return;
-        var vh = window.innerHeight || 1;
+        var vh = unit();
         var y = Math.round(window.scrollY / vh) * vh;
         if (Math.abs(window.scrollY - y) < 2) return;
         window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
@@ -1572,13 +1577,16 @@ document.getElementById('first').addEventListener('click',function(e){
         acc = hex(cs.getPropertyValue('--line'), acc);
       }
 
-      function build() {
+      function size() {
         W = window.innerWidth; H = window.innerHeight;
         dpr = Math.min(2, window.devicePixelRatio || 1);
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         narrow = W < 760;
-        N = narrow ? 2200 : 4600;
+      }
+      function build() {
+        size();
+        N = narrow ? 1500 : 4600;
         var r = points(want);
         tgt = r[0]; hot = r[1];
         cur = tgt.map(function (p) { return [p[0], p[1], p[2]]; });
@@ -1590,7 +1598,7 @@ document.getElementById('first').addEventListener('click',function(e){
         var r = points(name), i;
         tgt = r[0]; hot = r[1];
         /* the old object breaks up a little before the new one forms */
-        if (!reduce) for (i = 0; i < N; i++) {
+        if (!reduce && !narrow) for (i = 0; i < N; i++) {
           cur[i][0] += (rnd(i, 21) - 0.5) * 0.5; cur[i][1] += (rnd(i, 22) - 0.5) * 0.5; cur[i][2] += (rnd(i, 23) - 0.5) * 0.5;
         }
       }
@@ -1605,7 +1613,7 @@ document.getElementById('first').addEventListener('click',function(e){
         ctx.clearRect(0, 0, W, H);
         var cx = W / 2, cy = narrow ? H * 0.2 : H * 0.47;
         var R = narrow ? Math.min(W * 0.2, H * 0.11) : Math.min(W * 0.15, H * 0.28);
-        var rr = (reduce ? 0.35 : 0.55 * Math.sin(t * 0.45)) + lean;
+        var rr = (reduce ? 0.35 : (narrow ? 0.38 * Math.sin(t * 0.3) : 0.55 * Math.sin(t * 0.45))) + lean;
         var tb = 0.16 + tilt;
         var f = 2.4, cosr = Math.cos(rr), sinr = Math.sin(rr), cost = Math.cos(tb), sint = Math.sin(tb);
         var rad = narrow ? 60 : 110, rad2 = rad * rad, ease = reduce ? 1 : 1 - Math.exp(-dt * 5.5);
@@ -1627,7 +1635,7 @@ document.getElementById('first').addEventListener('click',function(e){
               var d = Math.sqrt(d2) || 1, k = 1 - d / rad;
               sx += dx / d * k * k * 54; sy += dy / d * k * k * 54;
             }
-            var s = (pass ? 1.7 : 1.25) * sc;
+            var s = (narrow ? (pass ? 2.2 : 1.8) : (pass ? 1.7 : 1.25)) * sc;
             ctx.fillRect(sx, sy, s, s);
           }
         }
@@ -1637,8 +1645,14 @@ document.getElementById('first').addEventListener('click',function(e){
       tone();
       raf = requestAnimationFrame(draw);
 
-      window.addEventListener('resize', function () { build(); tone(); });
+      var lastW = window.innerWidth, rz = null;
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastW) { lastW = window.innerWidth; build(); tone(); return; }
+        if (rz) clearTimeout(rz);
+        rz = setTimeout(function () { rz = null; if (Math.abs(window.innerHeight - H) > 1) size(); }, 250);
+      });
       window.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;   /* a finger scrolling is not a hover */
         px = e.clientX; py = e.clientY;
         tx = (e.clientY / window.innerHeight - 0.5) * 0.5;
         ty = (e.clientX / window.innerWidth - 0.5) * 0.9;

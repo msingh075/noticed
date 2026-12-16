@@ -373,7 +373,7 @@
     /* the first screen is the word alone; from chapter 1 the live page returns */
     document.body.classList.toggle('wordscreen', !(y > window.innerHeight * 0.35) && !dead);
     /* the sculpture is chapter 1's; past it the page is the live page again */
-    var far = y > window.innerHeight * 1.35;
+    var far = y > window.innerHeight * 0.5;
     if (far === hidden) return;
     hidden = far;
     canvas.style.opacity = hidden || dead ? '0' : '1';

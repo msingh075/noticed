@@ -1581,7 +1581,7 @@
        so on a laptop the word sits in the lower band where the plain wordmark
        already lives, clear of the panel above it and standing on the plinth.
        On a phone the panel starts below the word, so it keeps 33%. */
-    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.33 : 0.70) - lh / 2, w: lw, h: lh });
+    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.33 : 0.44) - lh / 2, w: lw, h: lh });
 
     var step = STEP;   /* STEP is already in device px: 4.2 device px grain, as on the hero */
     var pts = fit(step, rects);
@@ -1788,8 +1788,12 @@
        promise line are what the first screen says. The wordscreen now clears
        only the right-hand column, the tags, the cue and the rail. */
     var css = document.createElement('style');
-    css.textContent = 'body.wordscreen #pRight,body.wordscreen #pills,body.wordscreen #cue,body.wordscreen #rail{opacity:0;pointer-events:none}'
-      + '#pLeft,#pRight,#pills,#cue,#rail{transition:opacity .35s}';
+    /* the first screen is the word and nothing else: no panel, no tags, no
+       cue, no rail, and no nav. Everything comes back from chapter 1 on. */
+    css.textContent = 'body.wordscreen #pLeft,body.wordscreen #pRight,body.wordscreen #pills,body.wordscreen #cue,body.wordscreen #rail{opacity:0;pointer-events:none}'
+      + 'body.wordscreen .top{opacity:0}'
+      + 'body.wordscreen .top,body.wordscreen .top a{pointer-events:none}'
+      + '#pLeft,#pRight,#pills,#cue,#rail,.hud .top{transition:opacity .35s}';
     document.head.appendChild(css);
     document.body.classList.add('wordscreen');
     onScroll();

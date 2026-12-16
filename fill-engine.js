@@ -10,7 +10,8 @@
   function pickLayout() { return window.innerWidth >= 700 ? 'line' : 'stack'; }
   var LAYOUT = window.NOTICED_LAYOUT || pickLayout();
   var DPR = Math.min(2, window.devicePixelRatio || 1);
-  var WANT = 5200;              /* particles across the whole word */
+  var STEP = 4.2;               /* device px between particles, same grain as the hero */
+  var DOTFIX = 3.2;             /* device px dot, same as the hero */              /* particles across the whole word */
   var DRIFT = 0.5, PUSH_R = 78, PUSH_F = 26, DOT = 3.0;
 
   var mark, canvas, ctx, W = 0, H = 0, raf = null, t0 = 0, tNow = 0;
@@ -94,41 +95,43 @@
 
     LAYOUT = window.NOTICED_LAYOUT || pickLayout();
     rects = [];
-    if (LAYOUT === 'stack') {
-      /* NOT over ICED, each line the full width of the phone, together the
-         height of the first screen. Each line is scaled to its own box, so a
-         three letter line and a four letter line both reach the edges. */
-      var lineH = H2 * 0.40, gap = H2 * 0.02;
-      var top = H2 * 0.50 - (lineH * 2 + gap) / 2;
-      px = 200;
-      var a = mask(['NOT'], px), b = mask(['ICED'], px);
-      if (!a || !b) return;
-      rects.push({ m: a, x: W2 / 2 - W2 * 0.51, y: top, w: W2 * 1.02, h: lineH });
-      rects.push({ m: b, x: W2 / 2 - W2 * 0.51, y: top + lineH + gap, w: W2 * 1.02, h: lineH });
-    } else {
-      /* one line, the width of the screen, letterforms true */
-      m = mask(['NOTICED'], 200);
-      if (!m) return;
-      var lw = W2 * 0.90, lh = lw * (m.inkH / m.inkW);
-      rects.push({ m: m, x: W2 / 2 - lw / 2, y: H2 * 0.48 - lh / 2, w: lw, h: lh });
+
+    /* size one line so its ink is exactly this wide, letterforms true */
+    function fitLine(txt, targetW) {
+      var px = 200, mm = mask([txt], px), guard = 0;
+      while (mm && Math.abs(mm.inkW - targetW) > 0.5 && guard++ < 24) {
+        px = px * (targetW / mm.inkW);
+        mm = mask([txt], px);
+      }
+      return mm;
     }
 
-    /* pick the step that lands near WANT particles, then let the dot grow with
-       it so the word still reads solid at this size */
-    var step = 8, pts = fit(step, rects), guard = 0;
-    while (pts.length < WANT && step > 1.6 && guard++ < 12) {
-      step *= Math.sqrt(pts.length / WANT) * 0.98;
-      pts = fit(step, rects);
+    var margin = H2 * 0.075;            /* top and bottom air */
+    var lineW = W2 * 0.98;              /* edge to edge, nothing cropped */
+
+    if (LAYOUT === 'stack') {
+      var a = fitLine('NOT', lineW), b = fitLine('ICED', lineW);
+      if (!a || !b) return;
+      var hA = lineW * (a.inkH / a.inkW), hB = lineW * (b.inkH / b.inkW);
+      /* the leftover height goes into the gap between the lines, never into
+         stretching the letters */
+      var gap = Math.max(H2 * 0.02, (H2 - margin * 2) - hA - hB);
+      var top = margin + ((H2 - margin * 2) - hA - hB - gap) / 2;
+      rects.push({ m: a, x: W2 / 2 - lineW / 2, y: top, w: lineW, h: hA });
+      rects.push({ m: b, x: W2 / 2 - lineW / 2, y: top + hA + gap, w: lineW, h: hB });
+    } else {
+      var l = fitLine('NOTICED', W2 * 0.90);
+      if (!l) return;
+      var lh = (W2 * 0.90) * (l.inkH / l.inkW);
+      rects.push({ m: l, x: W2 / 2 - (W2 * 0.90) / 2, y: H2 * 0.48 - lh / 2, w: W2 * 0.90, h: lh });
     }
-    while (pts.length > WANT * 1.5 && step < 30) {
-      step *= Math.sqrt(pts.length / WANT) * 1.02;
-      pts = fit(step, rects);
-      if (guard++ > 30) break;
-    }
-    DOT = Math.max(2.4, Math.min(step * 0.92, 9));
+
+    var step = STEP;   /* STEP is already in device px: 4.2 device px grain, as on the hero */
+    var pts = fit(step, rects);
+    DOT = DOTFIX;
     window.__n = pts.length;
     sweepBox = [rects[0].x, rects[0].y, rects[0].w, rects[0].h];
-    window.__dbgFill = { layout: LAYOUT, step: +step.toFixed(2), dot: +DOT.toFixed(2), n: pts.length };
+    window.__dbgFill = { layout: LAYOUT, step: +step.toFixed(2), dot: +DOT.toFixed(2), n: pts.length, gap: +((rects.length > 1 ? (rects[1].y - rects[0].y - rects[0].h) : 0) / DPR).toFixed(1) };
 
     var st = mark ? getComputedStyle(mark) : null;
     ink = (st && st.color) || '#ece9e3';

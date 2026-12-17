@@ -127,7 +127,7 @@ body.wordscreen #wordmark{opacity:0}
     <nav class="contacts" aria-label="Sections">
       <a href="coach.html">Coach</a>
       <a href="kit.html">Job kit</a>
-      <a href="#/test">Work test</a>
+      <a href="sample.html">Work sample</a>
       <a href="record.html">Record</a>
     </nav>
   </header>
@@ -143,8 +143,8 @@ body.wordscreen #wordmark{opacity:0}
     <p class="first-line">Good work isn&rsquo;t enough. The right people have to see it.</p>
     <div class="first-doors">
       <a class="door" href="#" data-go="2"><em>01</em><b>I just graduated</b><span>CV, who to message, what to say</span></a>
-      <a class="door" href="#" data-go="4"><em>02</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
-      <a class="door" href="#" data-go="5"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
+      <a class="door" href="#" data-go="3"><em>02</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
+      <a class="door" href="#" data-go="4"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
       <a class="door hot" href="#" data-go="1"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
     </div>
     <p class="first-proof"><em><img class="first-me" src="me.jpg" alt="Mahendra Singh" width="36" height="36">Built by <a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh</a></em><i> &middot; </i><span><b>14k+</b> connections &middot; <a href="coach.html#proof"><b>2M+</b> impressions on LinkedIn</a></span></p>
@@ -871,6 +871,9 @@ document.getElementById('first').addEventListener('click',function(e){
   function route() {
     var h = location.hash || '#/';
     var anchor = '';
+    /* the timed test is retired: old links go to the work sample */
+    if (h === '#/test' || h === '#/result' || h.indexOf('#jobs') === 0) { location.replace('sample.html'); return; }
+    if (h === '#/hiring') h = '#/';
     if (h.indexOf('#jobs') === 0) { anchor = 'jobs'; h = '#/result'; }
     if (h.indexOf('#how') === 0) { anchor = 'how'; h = '#/'; }
     var id = VIEWS[h] || 'view-home';
@@ -1129,7 +1132,7 @@ document.getElementById('first').addEventListener('click',function(e){
       meta: 'Pick where you are. Not sure? Start with LinkedIn.',
       tone: 'dark', shape: 'eye',
       right: [
-        { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:4' }, { t: 'Appraisal is coming', tag: '06', act: 'go:5' }] }
+        { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:3' }, { t: 'Appraisal is coming', tag: '06', act: 'go:4' }] }
       ],
       pills: [{ t: 'your work', x: 21, y: 33, d: 'What you did, in your own words.' }, { t: 'the right people', x: 78, y: 29, hot: 1, d: 'A hiring manager, your own manager, people in your field.' }, { t: 'a reply', x: 81, y: 45, d: 'What every message here is written to get.', act: 'go:2', go: 'See how' }, { t: 'one comment', x: 17, y: 49, d: 'The easiest way to start on LinkedIn.', act: 'go:1', go: 'Open LinkedIn' }]
     },
@@ -1153,21 +1156,9 @@ document.getElementById('first').addEventListener('click',function(e){
       tone: 'dark', shape: 'plane',
       right: [
         { label: 'What you get', items: ['A CV matched to the job', 'Who to reach, and why them', 'The first message and one follow up', 'Soon: your answer when they reply'] },
-        { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: 'free', act: 'go:3' }] }
+        { label: 'Next', links: [{ t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Write a work sample', tag: 'proof link', act: 'sample' }] }
       ],
       pills: [{ t: 'the job', x: 20, y: 30, d: 'Paste the job description. The kit reads it and builds your CV around it.', act: 'kit', go: 'Open the job kit' }, { t: 'who to reach', x: 78, y: 34, hot: 1, d: 'The people worth a message at that company, and why each one.', act: 'kit', go: 'Open the job kit' }, { t: 'follow up, day 4', x: 76, y: 48, d: 'One follow up on day four if nobody answers. Then stop.', act: 'kit', go: 'Open the job kit' }]
-    },
-    {
-      id: 'test', word: 'WORK TEST', numeral: '20 MIN', role: 'ten questions, entry level sales',
-      lead: 'Show how you sell before anyone reads your CV.',
-      work: 'You open a cold call, write the follow up email, and answer objections. You get a score out of 100 and what to fix. The score is for you. To show someone, write one short work sample and send the link.',
-      meta: 'Six choices, four written answers.',
-      tone: 'light', shape: 'watch',
-      right: [
-        { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'A score for you, the bar is 70', 'A work sample link to send as proof'] },
-        { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'Write a work sample', tag: '10 min', act: 'sample' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
-      ],
-      pills: [{ t: 'the call', x: 18, y: 31, d: 'You write how you would open a cold call.', act: 'test', go: 'Start the work test' }, { t: 'the email', x: 79, y: 30, hot: 1, d: 'You write the follow up email after the call.', act: 'test', go: 'Start the work test' }, { t: 'proof link', x: 77, y: 46, d: 'One short task in your own words, with a link you can put in your message.', act: 'sample', go: 'Write a work sample' }]
     },
     {
       id: 'switch', word: 'SWITCH', numeral: '2 YEARS', role: 'since your best work',
@@ -1208,29 +1199,29 @@ document.getElementById('first').addEventListener('click',function(e){
     {
       id: 'money', word: 'MONEY', numeral: 'FREE', role: 'to start',
       lead: 'Start free. Pay only for what you use.',
-      work: 'The work test, your first CV and your record are free. Some help will be paid when it opens. Prices will be in rupees, with no placement fee and no lock on your downloads.',
+      work: 'Your work sample, your first CV and your record are free. Some help will be paid when it opens. Prices will be in rupees, with no placement fee and no lock on your downloads.',
       meta: 'We do not promise a job. Ever.',
       tone: 'light', shape: 'coin',
       right: [
-        { label: 'The money', items: ['Free: the work test and the result', 'Free: your first CV', 'Free: your record', 'Paid: more help, when you need it'] },
-        { label: 'Privacy', links: [{ t: 'Only you see your record', tag: 'default', act: 'go:6' }] }
+        { label: 'The money', items: ['Free: your work sample link', 'Free: your first CV', 'Free: your record', 'Paid: more help, when you need it'] },
+        { label: 'Privacy', links: [{ t: 'Only you see your record', tag: 'default', act: 'go:5' }] }
       ],
-      pills: [{ t: 'free to start', x: 20, y: 31, hot: 1, d: 'The work test, your first CV and your record cost nothing.', act: 'test', go: 'Take the work test' }, { t: 'rupees', x: 78, y: 32, d: 'Prices will be in rupees. They are not set yet.' }, { t: 'no placement fee', x: 75, y: 47, d: 'We never take a cut of your salary.' }]
+      pills: [{ t: 'free to start', x: 20, y: 31, hot: 1, d: 'Your work sample, your first CV and your record cost nothing.', act: 'sample', go: 'Write a work sample' }, { t: 'rupees', x: 78, y: 32, d: 'Prices will be in rupees. They are not set yet.' }, { t: 'no placement fee', x: 75, y: 47, d: 'We never take a cut of your salary.' }]
     },
     {
       id: 'start', word: 'START', numeral: 'TODAY', role: 'pick one door',
       lead: 'Start with one thing today.',
-      work: 'Just graduated? Open the job kit with one job you want. In sales? Take the work test. Appraisal coming? Write one line about today. Or paste one LinkedIn post into the comment coach.',
+      work: 'Just graduated? Open the job kit with one job you want. Want proof of your work? Write a work sample. Appraisal coming? Write one line about today. Or paste one LinkedIn post into the comment coach.',
       meta: 'No account needed to look around.',
       tone: 'dark', shape: 'door',
       right: [
-        { label: 'Start here', links: [{ t: 'Open the comment coach', tag: 'LinkedIn', act: 'coach' }, { t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }] },
+        { label: 'Start here', links: [{ t: 'Open the comment coach', tag: 'LinkedIn', act: 'coach' }, { t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Write a work sample', tag: '10 min', act: 'sample' }] },
         { label: 'Contact', links: [{ t: 'LinkedIn', tag: 'Mahendra Singh', act: 'linkedin' }, { t: 'Email', tag: 'write to me', act: 'email' }, { t: 'My record', tag: 'this device', act: 'record' }] }
       ],
       pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'coach', go: 'Open the comment coach' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
     }
   ];
-  var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Why us', 'Money', 'Start'];
+  var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Switch', 'Appraisal', 'Why us', 'Money', 'Start'];
 
 /* ---------- v3 home engine ---------- */
   function initScene() {
@@ -1342,14 +1333,14 @@ document.getElementById('first').addEventListener('click',function(e){
       e.preventDefault();
       go(idx + 1 >= CH.length ? 0 : idx + 1);
     });
-    if (goStart) goStart.addEventListener('click', function (e) { e.preventDefault(); go(8); });
+    if (goStart) goStart.addEventListener('click', function (e) { e.preventDefault(); go(7); });
 
     function doAct(a) {
       if (a.indexOf('go:') === 0) go(+a.slice(3));
-      else if (a === 'test') location.hash = '#/test';
+      else if (a === 'test') location.href = 'sample.html';
       else if (a === 'hiring') location.hash = '#/hiring';
-      else if (a === 'money') go(7);
-      else if (a === 'start') go(8);
+      else if (a === 'money') go(6);
+      else if (a === 'start') go(7);
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
       else if (a === 'kitx') location.href = 'kit.html#switch';

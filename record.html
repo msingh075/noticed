@@ -92,6 +92,16 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
   </section>
 
   <section class="sec">
+    <h2>Work samples <a href="sample.html">Write a sample &rarr;</a></h2>
+    <div class="card" id="samples"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Self review <a href="appraisal.html">Open it &rarr;</a></h2>
+    <div class="card" id="review"></div>
+  </section>
+
+  <section class="sec">
     <h2>Keep it safe</h2>
     <p class="note" style="font-size:14px;margin:0">Download a copy of your record as a file. Erasing removes everything noticed has saved in this browser, including your job kit.</p>
     <div class="row">
@@ -163,6 +173,20 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
     }).join('') : '<div class="empty">No test taken yet. <a href="./#/test">Take the 20 minute work test</a>.</div>';
   }
 
+  function renderMore() {
+    var NAMES = { email: 'Cold email', opener: 'Call opener', objection: 'Reply to "send me an email"', complaint: 'Reply to an angry customer' };
+    var sm = read(KEYS[4], {}) || {}, made = Array.isArray(sm.made) ? sm.made : [];
+    $('samples').innerHTML = made.length ? made.slice(0, 10).map(function (x) {
+      return '<div class="item"><div class="rowline"><span><b>' + esc(NAMES[x.t] || 'Work sample') + '</b> · ' + esc(x.words || 0) + ' words</span><span class="when mono">' + day(x.when) + '</span></div>' +
+        (/^https?:/.test(x.link || '') ? '<div class="on"><a href="' + esc(x.link) + '" target="_blank" rel="noopener">Open the link</a></div>' : '') + '</div>';
+    }).join('') : '<div class="empty">No work sample yet. <a href="sample.html">Write one short task</a> and get a link to send as proof.</div>';
+    var rv = read(KEYS[3], {}) || {}, mo = rv.months || {}, filled = 0, k;
+    for (k in mo) if (String(mo[k] || '').trim()) filled++;
+    $('review').innerHTML = (filled || rv.review) ? '<div class="item"><div class="rowline"><span><b>' + filled + ' of 12 months</b> filled in' + (rv.role ? ' · ' + esc(rv.role) : '') + '</span>' +
+      '<span class="when mono">' + (rv.when ? day(rv.when) : '') + '</span></div><div class="on">' + (rv.review ? 'Self review written, ' + String(rv.review).trim().split(/\s+/).length + ' words. <a href="appraisal.html">Open it</a>' : 'No self review written yet. <a href="appraisal.html">Carry on</a>') + '</div></div>'
+      : '<div class="empty">Nothing yet. <a href="appraisal.html">Rebuild your year</a> with one line a month.</div>';
+  }
+  renderMore();
   $('more').addEventListener('click', function () { shown += 20; render(); });
   $('export').addEventListener('click', function () {
     var out = { exported: new Date().toISOString() };
@@ -175,7 +199,7 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
   $('erase').addEventListener('click', function () {
     if (!confirm('Erase everything noticed has saved in this browser? This cannot be undone.')) return;
     KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
-    render();
+    render(); renderMore();
   });
   render();
 })();

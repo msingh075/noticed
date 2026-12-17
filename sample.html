@@ -193,7 +193,7 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
         <button id="tokit">Use it as proof in my job kit</button>
       </div>
       <p class="done" id="done" hidden>Done.</p>
-      <p class="hint" style="margin:12px 0 0">Anyone with the link can read your sample. Nothing is uploaded: the text travels inside the link itself. If you change your answer, make a new link.</p>
+      <p class="hint" id="linknote" style="margin:12px 0 0"></p>
     </div>
   </section>
 
@@ -238,18 +238,25 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
 
   window.addEventListener('hashchange', function () { if (/[#&]s=/.test(location.hash)) location.reload(); });
   /* ---- reading a shared link ---- */
-  var m = /[#&]s=([A-Za-z0-9_-]+)/.exec(location.hash);
-  if (m) {
-    try {
-      var got = JSON.parse(b64d(m[1])), tk = taskOf(got.t);
+  function showSample(got) {
+      var tk = taskOf(got.t);
       if (!tk || !got.a) throw new Error('bad');
       $('vTitle').textContent = 'Work sample: ' + tk.name.toLowerCase().replace(/^reply/, 'reply');
       $('vBy').textContent = 'By ' + (String(got.n || 'a candidate').slice(0, 40)) + (got.d ? ' · written on ' + day(got.d) : '') + ' · ' + words(got.a) + ' words';
       $('vTask').textContent = tk.brief;
       $('vAns').textContent = String(got.a).slice(0, 1500);
       $('view').hidden = false; $('make').hidden = true;
-      return;
-    } catch (e) { /* a broken link falls through to the normal page */ }
+  }
+  var w = /[?&]w=([a-z0-9]{6,12})/.exec(location.search);
+  if (w) {
+    $('make').hidden = true;
+    fetch(API + '?s=' + w[1]).then(function (r) { if (!r.ok) throw new Error('gone'); return r.json(); }).then(showSample)
+      .catch(function () { $('view').hidden = false; $('vTitle').textContent = 'This work sample is not available'; $('vBy').textContent = 'The link may be wrong, or the sample is more than a year old.'; document.querySelector('.paper .fine').hidden = true; var ls = document.querySelectorAll('.paper .lab'); for (var i = 0; i < ls.length; i++) ls[i].hidden = true; });
+    return;
+  }
+  var m = /[#&]s=([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (m) {
+    try { showSample(JSON.parse(b64d(m[1]))); return; } catch (e) { /* a broken link falls through to the normal page */ }
   }
 
   /* ---- writing one ---- */
@@ -322,14 +329,25 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
     if (!name) { $('who').focus(); return; }
     store.name = name;
     var when = new Date().toISOString().slice(0, 10);
-    lastLink = location.origin + location.pathname + '#s=' + b64e(JSON.stringify({ n: name, t: cur.id, a: tidy($('ans').value.trim()), d: when }));
-    $('link').value = lastLink; $('open').href = lastLink; $('got').hidden = false; $('done').hidden = true;
-    store.made.unshift({ t: cur.id, when: when, words: words($('ans').value), link: lastLink });
-    if (store.made.length > 30) store.made.length = 30;
-    save();
+    var ans = tidy($('ans').value.trim()), t = cur, btn = this, label = btn.textContent;
+    if (!store.cid) store.cid = 's' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    function finish(link, short) {
+      lastLink = link;
+      $('link').value = lastLink; $('open').href = lastLink; $('got').hidden = false; $('done').hidden = true;
+      $('linknote').textContent = short ? 'Anyone with the link can read your sample. To keep the link short, the sample is saved on our server for one year, with your first name and nothing else. If you change your answer, make a new link.' : 'Anyone with the link can read your sample. The short link is busy right now, so this one carries the text inside the link itself. It works the same.';
+      store.made.unshift({ t: t.id, when: when, words: words(ans), link: lastLink });
+      if (store.made.length > 30) store.made.length = 30;
+      save(); btn.textContent = label; btn.disabled = false;
+    }
+    var base = location.origin + location.pathname;
+    btn.textContent = 'Making...'; btn.disabled = true;
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: 'save', cid: store.cid, n: name, t: t.id, a: ans }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.id) throw new Error('no'); return d; }); })
+      .then(function (d) { finish(base + '?w=' + d.id, true); })
+      .catch(function () { finish(base + '#s=' + b64e(JSON.stringify({ n: name, t: t.id, a: ans, d: when })), false); });
   });
   $('cp').addEventListener('click', function () {
-    function ok() { $('done').hidden = false; $('done').textContent = 'Link copied. Put it in your message as the proof line.'; }
+    function ok() { $('done').hidden = false; $('done').textContent = 'Link copied. It is short enough for a connection note too.'; }
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastLink).then(ok, function () { $('link').select(); document.execCommand('copy'); ok(); });
     else { $('link').select(); document.execCommand('copy'); ok(); }
   });

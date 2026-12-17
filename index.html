@@ -145,7 +145,7 @@ body.wordscreen #wordmark{opacity:0}
       <a class="door" href="#" data-go="5"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
       <a class="door hot" href="#" data-go="1"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
     </div>
-    <p class="first-proof"><em>Built by <a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh</a></em><i> &middot; </i><span><b>14k+</b> connections &middot; <b>2M+</b> impressions on LinkedIn</span></p>
+    <p class="first-proof"><em>Built by <a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh</a></em><i> &middot; </i><span><b>14k+</b> connections &middot; <a href="coach.html#proof"><b>2M+</b> impressions on LinkedIn</a></span></p>
     <a class="first-scroll" href="#" data-go="1"><span>See how it works</span><i aria-hidden="true">&darr;</i></a>
   </div>
 </div>
@@ -293,8 +293,8 @@ document.getElementById('first').addEventListener('click',function(e){
 
     <section style="padding-top:clamp(26px,4vw,40px)">
       <div class="promise" style="border-bottom:0">
-        <strong>Your work goes on the Friday shortlist.</strong>
-        <p class="small" style="max-width:56ch">The Friday shortlist is for hiring managers: the tested people, with the call opening and the writing attached. Your phone number reaches them only after you say yes.</p>
+        <strong>The Friday shortlist is being set up.</strong>
+        <p class="small" style="max-width:56ch">We are signing up hiring managers now. When it opens, tested people go to them every Friday, with the call opening and the writing attached. Your phone number reaches them only after you say yes.</p>
         <p class="small" style="max-width:56ch">We do not guarantee a job. And you never pay a placement fee.</p>
       </div>
     </section>
@@ -581,12 +581,12 @@ document.getElementById('first').addEventListener('click',function(e){
   function band(score) {
     if (score >= 85) return {
       v: 'You can sell. You opened with a reason, asked before you pitched, and did not fold at the first no.',
-      m: 'At this level the work goes to hiring managers as it is. They will listen to the call opening first, so keep it as sharp as it is here.',
+      m: 'At this level the work can go to hiring managers as it is. They will listen to the call opening first, so keep it as sharp as it is here.',
       pass: true
     };
     if (score >= PASS) return {
       v: 'You can hold a sales conversation. The shape is right and one part is soft.',
-      m: 'You clear the bar. Fix the part marked below before Friday, because a hiring manager hears the weak part first.',
+      m: 'You clear the bar. Fix the part marked below, because a hiring manager hears the weak part first.',
       pass: true
     };
     if (score >= 55) return {
@@ -1132,7 +1132,7 @@ document.getElementById('first').addEventListener('click',function(e){
       tone: 'light', shape: 'bubble',
       right: [
         { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'A check before you post it', 'No extension. No LinkedIn login.'] },
-        { label: 'Try it', links: [{ t: 'Open the comment coach', tag: 'free', act: 'coach' }, { t: 'A post that reached 45,044', tag: '1 day', act: 'post1' }] }
+        { label: 'Try it', links: [{ t: 'Open the comment coach', tag: 'free', act: 'coach' }, { t: 'A post that reached 54,779', tag: 'read it', act: 'post1' }] }
       ],
       pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it into the coach.', act: 'coach', go: 'Open the comment coach' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'The coach asks one question to find what you can add from your own work.', act: 'coach', go: 'Open the comment coach' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'See the rules' }]
     },
@@ -1344,7 +1344,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'kit') location.href = 'kit.html';
       else if (a === 'coach') location.href = 'coach.html';
       else if (a === 'linkedin') window.open('https://www.linkedin.com/in/mahendrasingh75/', '_blank', 'noopener');
-      else if (a === 'post1') window.open('https://www.linkedin.com/feed/update/urn:li:activity:7538445266216091648/', '_blank', 'noopener');
+      else if (a === 'post1') window.open('https://lnkd.in/p/dGqzTYYh', '_blank', 'noopener');
       else if (a === 'email') location.href = 'mailto:hellomahendrasingh07@gmail.com';
     }
     pR.addEventListener('click', function (e) {

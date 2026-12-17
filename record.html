@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>noticed. my record</title>
+<meta name="description" content="Everything you have done on noticed, kept in this browser: comments, jobs, messages and your work test score.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--c-line:#ff4a1c;--c-card:#121213;--c-hair:rgba(236,233,227,.14);--c-hair2:rgba(236,233,227,.07);--c-dim:rgba(236,233,227,.6);--c-dim2:rgba(236,233,227,.4);--c-good:#7cc27f}
+html{background:#0b0b0c}
+body{margin:0;background:#0b0b0c;color:#ece9e3;font-family:'Archivo',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:auto;height:auto}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--c-hair2);position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.home{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.home b{color:var(--c-line)}
+.note{font-size:12px;color:var(--c-dim)}
+.mast{padding:34px 0 6px}
+.mast h1{margin:0;font-size:clamp(26px,5.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.mast h1 em{font-style:normal;color:var(--c-line)}
+.mast p{margin:14px 0 0;max-width:54ch;color:var(--c-dim);font-size:15px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}
+@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{padding:14px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card)}
+.tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.tile span{font-size:12px;color:var(--c-dim)}
+.sec{margin:26px 0}
+.sec h2{margin:0 0 10px;font-size:19px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec h2 a{font:500 13px 'Archivo',system-ui,sans-serif;color:var(--c-line);text-decoration:none;white-space:nowrap}
+.card{border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card);padding:4px 16px}
+.item{padding:12px 0;border-top:1px solid var(--c-hair2)}
+.item:first-child{border-top:0}
+.when{font-size:12px;color:var(--c-dim2)}
+.item p{margin:4px 0 0;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item .on{margin-top:6px;font-size:13px;color:var(--c-dim)}
+.rowline{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.pass{color:var(--c-good)}
+.empty{padding:14px 0;color:var(--c-dim);font-size:14.5px}
+.empty a{color:#ece9e3}
+.more{margin:10px 0 0}
+button{font:500 14px 'Archivo',system-ui,sans-serif;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--c-hair);background:transparent;color:#ece9e3}
+button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.foot{margin:30px 0 50px;padding-top:18px;border-top:1px solid var(--c-hair2);font-size:13px;color:var(--c-dim)}
+.foot a{color:#ece9e3}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="home" href="./">noticed<b>.</b></a>
+  <span class="note mono">kept in this browser</span>
+</div></header>
+
+<main class="wrap">
+  <section class="mast">
+    <h1>My <em>record.</em></h1>
+    <p>What you have done here so far. It is stored in this browser on this device, with no account. Use another phone or clear your browser data and it will not be there, so download a copy now and then.</p>
+  </section>
+
+  <div class="tiles">
+    <div class="tile"><b id="nComments">0</b><span>comments written</span></div>
+    <div class="tile"><b id="nJobs">0</b><span>jobs worked on</span></div>
+    <div class="tile"><b id="nMsgs">0</b><span>messages sent</span></div>
+    <div class="tile"><b id="nScore">&ndash;</b><span>best work test score</span></div>
+  </div>
+
+  <section class="sec">
+    <h2>LinkedIn comments <a href="coach.html">Open the coach &rarr;</a></h2>
+    <div class="card" id="comments"></div>
+    <p class="more" id="moreWrap" hidden><button id="more">Show older comments</button></p>
+  </section>
+
+  <section class="sec">
+    <h2>Jobs <a href="kit.html">Open the job kit &rarr;</a></h2>
+    <div class="card" id="jobs"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Work test <a href="./#/test">Take the test &rarr;</a></h2>
+    <div class="card" id="tests"></div>
+  </section>
+
+  <section class="sec">
+    <h2>Keep it safe</h2>
+    <p class="note" style="font-size:14px;margin:0">Download a copy of your record as a file. Erasing removes everything noticed has saved in this browser, including your job kit.</p>
+    <div class="row">
+      <button id="export">Download my record</button>
+      <button id="erase">Erase everything</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><a href="coach.html">Comment coach</a> &nbsp;&middot;&nbsp; <a href="kit.html">Job kit</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function read(k, fb) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch (e) { return fb; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function day(iso) {
+    var d = new Date(iso); if (isNaN(d)) return esc(iso || '');
+    return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  var KEYS = ['noticed.coach.v1', 'noticed.kit.v3', 'noticed.tests.v1'];
+  var shown = 10;
+
+  function render() {
+    var coach = read(KEYS[0], {}) || {}, kit = read(KEYS[1], {}) || {}, tests = read(KEYS[2], []);
+    var log = Array.isArray(coach.log) ? coach.log : [];
+    if (!Array.isArray(tests)) tests = [];
+
+    /* comments */
+    $('nComments').textContent = log.length;
+    $('comments').innerHTML = log.length ? log.slice(0, shown).map(function (c) {
+      return '<div class="item"><div class="when mono">' + day(c.when) + '</div><p>' + esc(c.comment) + '</p>' +
+        (c.post ? '<div class="on">On: ' + esc(c.post) + (c.post.length >= 160 ? '…' : '') + '</div>' : '') + '</div>';
+    }).join('') : '<div class="empty">No comments yet. <a href="coach.html">Paste one post into the coach</a> and write your first.</div>';
+    $('moreWrap').hidden = log.length <= shown;
+
+    /* jobs */
+    var jobs = [], sentNow = 0, k;
+    var msgs = kit.msgs || {};
+    for (k in msgs) if (msgs[k] && msgs[k].sentAt) sentNow++;
+    var job = kit.job || {};
+    if (job.company || job.role) jobs.push({ company: job.company, role: job.role, when: 'In progress', people: sentNow, live: 1 });
+    var hist = Array.isArray(kit.history) ? kit.history.slice().reverse() : [];
+    jobs = jobs.concat(hist);
+    var totalMsgs = 0; jobs.forEach(function (j) { totalMsgs += (+j.people || 0); });
+    $('nJobs').textContent = jobs.length;
+    $('nMsgs').textContent = totalMsgs;
+    $('jobs').innerHTML = jobs.length ? jobs.map(function (j) {
+      return '<div class="item"><div class="rowline"><span><b>' + esc(j.role || 'Role not set') + '</b>' + (j.company ? ' at ' + esc(j.company) : '') + '</span>' +
+        '<span class="when mono">' + (j.live ? 'in progress' : day(j.when)) + '</span></div>' +
+        '<div class="on">' + (+j.people || 0) + ' of 4 messages sent</div></div>';
+    }).join('') : '<div class="empty">No jobs yet. <a href="kit.html">Open the job kit</a> and work through one job.</div>';
+
+    /* tests */
+    var best = null; tests.forEach(function (t) { if (best === null || t.score > best) best = t.score; });
+    $('nScore').textContent = best === null ? '–' : best;
+    $('tests').innerHTML = tests.length ? tests.map(function (t) {
+      return '<div class="item"><div class="rowline"><span><b>' + esc(t.score) + '</b> out of 100 ' + (t.score >= 70 ? '<span class="pass">· past the bar of 70</span>' : '· bar is 70') + '</span>' +
+        '<span class="when mono">' + day(t.when) + '</span></div></div>';
+    }).join('') : '<div class="empty">No test taken yet. <a href="./#/test">Take the 20 minute work test</a>.</div>';
+  }
+
+  $('more').addEventListener('click', function () { shown += 20; render(); });
+  $('export').addEventListener('click', function () {
+    var out = { exported: new Date().toISOString() };
+    KEYS.forEach(function (k) { out[k] = read(k, null); });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], { type: 'application/json' }));
+    a.download = 'noticed-record.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('erase').addEventListener('click', function () {
+    if (!confirm('Erase everything noticed has saved in this browser? This cannot be undone.')) return;
+    KEYS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

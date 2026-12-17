@@ -86,7 +86,7 @@ ul.why li.tip::before{background:var(--c-warn)}
 <body>
 <header class="top"><div class="wrap top-in">
   <a class="home" href="./">noticed<b>.</b></a>
-  <span class="count mono" id="count">today <b>0</b> / 5</span>
+  <span style="display:flex;gap:16px;align-items:center"><a class="count mono" href="record.html">My record</a><span class="count mono" id="count">today <b>0</b> / 5</span></span>
 </div></header>
 
 <main class="wrap">
@@ -166,7 +166,7 @@ ul.why li.tip::before{background:var(--c-warn)}
 
   <footer class="foot">
     <p>This coach reads for patterns. No AI writes your comment, and we never log in to your LinkedIn. You post it yourself.</p>
-    <p><a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh on LinkedIn</a> &nbsp;&middot;&nbsp; <a href="mailto:hellomahendrasingh07@gmail.com">hellomahendrasingh07@gmail.com</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
+    <p><a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh on LinkedIn</a> &nbsp;&middot;&nbsp; <a href="mailto:hellomahendrasingh07@gmail.com">hellomahendrasingh07@gmail.com</a> &nbsp;&middot;&nbsp; <a href="record.html">My record</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
   </footer>
 </main>
 
@@ -301,10 +301,14 @@ ul.why li.tip::before{background:var(--c-warn)}
 
   function copied() {
     if (store.day !== today()) { store.day = today(); store.n = 0; }
-    store.n = (store.n || 0) + 1; save(); showCount();
+    store.n = (store.n || 0) + 1;
+    if (!Array.isArray(store.log)) store.log = [];
+    store.log.unshift({ when: new Date().toISOString(), post: post.replace(/\s+/g, ' ').slice(0, 160), comment: $('comment').value.trim() });
+    if (store.log.length > 300) store.log.length = 300;
+    save(); showCount();
     var n = store.n;
     $('done').hidden = false;
-    $('done').textContent = 'Copied. Go back to the post on LinkedIn and paste it. ' + (n >= 5 ? 'That is five today. Enough for one day.' : 'That is ' + n + ' of 5 for today.');
+    $('done').textContent = 'Copied. Go back to the post on LinkedIn and paste it. ' + (n >= 5 ? 'That is five today. Enough for one day.' : 'That is ' + n + ' of 5 for today.') + ' Saved to your record.';
   }
 
   $('read').addEventListener('click', readPost);

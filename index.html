@@ -126,7 +126,7 @@ body.wordscreen #wordmark{opacity:0}
       <a href="coach.html">Coach</a>
       <a href="kit.html">Job kit</a>
       <a href="#/test">Work test</a>
-      <a href="#" id="goStart">Start</a>
+      <a href="record.html">Record</a>
     </nav>
   </header>
   <div class="panel left" id="pLeft" aria-live="polite"></div>
@@ -718,6 +718,13 @@ document.getElementById('first').addEventListener('click',function(e){
     state.done = true;
     state.result = computeResult();
     save();
+    try {
+      var rec = JSON.parse(localStorage.getItem('noticed.tests.v1') || '[]');
+      if (!Array.isArray(rec)) rec = [];
+      rec.unshift({ when: new Date().toISOString(), score: state.result.total });
+      if (rec.length > 50) rec.length = 50;
+      localStorage.setItem('noticed.tests.v1', JSON.stringify(rec));
+    } catch (e) {}
     document.body.classList.remove('focus');
     if (timerId) { clearInterval(timerId); timerId = null; }
     location.hash = '#/result';
@@ -1215,7 +1222,7 @@ document.getElementById('first').addEventListener('click',function(e){
       tone: 'dark', shape: 'door',
       right: [
         { label: 'Start here', links: [{ t: 'Open the comment coach', tag: 'LinkedIn', act: 'coach' }, { t: 'Open the job kit', tag: 'CV to DM', act: 'kit' }, { t: 'Take the work test', tag: '20 min', act: 'test' }] },
-        { label: 'Contact', links: [{ t: 'LinkedIn', tag: 'Mahendra Singh', act: 'linkedin' }, { t: 'Email', tag: 'write to me', act: 'email' }, { t: 'Back to the top', tag: '01', act: 'top' }] }
+        { label: 'Contact', links: [{ t: 'LinkedIn', tag: 'Mahendra Singh', act: 'linkedin' }, { t: 'Email', tag: 'write to me', act: 'email' }, { t: 'My record', tag: 'this device', act: 'record' }] }
       ],
       pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'coach', go: 'Open the comment coach' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
     }
@@ -1343,6 +1350,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
       else if (a === 'coach') location.href = 'coach.html';
+      else if (a === 'record') location.href = 'record.html';
       else if (a === 'linkedin') window.open('https://www.linkedin.com/in/mahendrasingh75/', '_blank', 'noopener');
       else if (a === 'post1') window.open('https://lnkd.in/p/dGqzTYYh', '_blank', 'noopener');
       else if (a === 'email') location.href = 'mailto:hellomahendrasingh07@gmail.com';

@@ -131,7 +131,7 @@
     var lh = lw * (l.inkH / l.inkW);
     /* the word sits where the live page puts it: middle of a phone, the lower
        band on a laptop */
-    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.5 : 0.44) - lh / 2, w: lw, h: lh });
+    rects.push({ m: l, x: W2 / 2 - lw / 2, y: H2 * (narrow ? 0.33 : 0.44) - lh / 2, w: lw, h: lh });
 
     var pts = fit(STEP, rects);
     DOT = DOTFIX;

@@ -156,6 +156,9 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
     <h2>Paste the post</h2>
     <p class="hint">Copy the full text of a post from your LinkedIn feed.</p>
     <textarea id="post" maxlength="4000" placeholder="Paste the post here"></textarea>
+    <label for="angle" style="margin-top:14px">Your angle <span class="mono" style="opacity:.6">optional</span></label>
+    <p class="hint" style="margin:2px 0 6px">What do you think about this post? One rough line is enough. The comments are then built on your view, not ours.</p>
+    <input type="text" id="angle" maxlength="300" placeholder="For example: agree, but the first win came late for me and coaching fixed it">
     <div class="row">
       <button class="go" id="goC">Get 3 comments</button>
       <button id="sample">Try with an example</button>
@@ -287,12 +290,12 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
   if (location.hash === '#post') tab('p');
 
   /* ---- the call ---- */
-  function ask(mode, text, msgId, btn, done) {
+  function ask(mode, text, msgId, btn, done, angle) {
     if (!hasProf()) { showProf(true); note('profMsg', 'Fill this in once, then try again.'); $('prof').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
     if (words(text) < 5) { note(msgId, mode === 'post' ? 'Write a few lines about what you want to say.' : 'Paste the full post first.'); return; }
     if (used() >= LIMIT) { note(msgId, 'That is ' + LIMIT + ' for today. Come back tomorrow.'); return; }
     var label = btn.textContent; btn.textContent = 'Writing...'; btn.parentNode.classList.add('busy'); note(msgId, '');
-    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: mode, text: text, profile: store.profile, cid: store.cid }) })
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ mode: mode, text: text, profile: store.profile, cid: store.cid, angle: angle || '' }) })
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var er = new Error(d.error || 'error'); er.code = d.error; throw er; } return d; }); })
       .then(function (d) {
         if (store.day !== today()) { store.day = today(); store.n = 0; }
@@ -309,12 +312,12 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
   function keep(list, item) { if (!Array.isArray(store[list])) store[list] = []; store[list].unshift(item); if (store[list].length > 300) store[list].length = 300; save(); }
 
   /* ---- comments ---- */
-  var NAMES = { experience: 'From your experience', add: 'Add a point', question: 'Ask a question' };
+  var NAMES = { experience: 'From your experience', add: 'Add a point', question: 'Ask a question', view: 'Your view, said clearly', viewx: 'Your view, with your experience', viewq: 'Your view, with a question' };
   var lastPost = '';
   function getComments() {
     lastPost = $('post').value.trim();
     ask('comment', lastPost, 'msgC', $('goC'), function (d) {
-      var list = (d.comments || []).map(function (c) { return { angle: c.angle, text: tidy(c.text) }; });
+      var list = (d.comments || []).map(function (c) { return { angle: c.angle, text: polish(tidy(c.text)) }; });
       var good = list.filter(function (c) { return !generic(c.text); });
       if (good.length) list = good;
       $('outC').innerHTML = list.map(function (c, i) {
@@ -325,7 +328,13 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
       Array.prototype.forEach.call($('outC').querySelectorAll('textarea'), function (t) { grow(t); count(t); });
       note('msgC', 'Pick one, change any word you like, then copy it.', true);
       $('outC').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
+    }, $('angle').value.trim());
+  }
+  var FIX = { dont: "don't", cant: "can't", wont: "won't", didnt: "didn't", doesnt: "doesn't", isnt: "isn't", im: "I'm", ive: "I've" };
+  function polish(s) {
+    return String(s).replace(/\s*This answers the point[^.]*\./gi, '')
+      .replace(/\b(dont|cant|wont|didnt|doesnt|isnt|im|ive)\b/gi, function (w) { var f = FIX[w.toLowerCase()]; return w.charAt(0) === w.charAt(0).toUpperCase() && f.charAt(0) !== 'I' ? f.charAt(0).toUpperCase() + f.slice(1) : f; })
+      .replace(/ {2,}/g, ' ').trim();
   }
   function count(t) { var w = $('outC').querySelector('[data-w="' + t.getAttribute('data-c') + '"]'); if (w) w.textContent = words(t.value) + ' words'; }
   $('goC').addEventListener('click', getComments);

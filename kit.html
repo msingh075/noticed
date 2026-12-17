@@ -135,6 +135,37 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
 .k-sub{font-size:13px;color:var(--k-dim);margin:14px 0 6px;font-weight:600}
 .k-ans{width:100%;margin:10px 0 0}
 .k-empty{border:1px dashed var(--k-hair);border-radius:10px;padding:16px;color:var(--k-dim2);font-size:14px}
+/* ---------- look ---------- */
+:root{--k-pop:#c8f53c;--k-dim:rgba(236,233,227,.76);--k-dim2:rgba(236,233,227,.56);--k-hair:rgba(236,233,227,.16)}
+body{background:
+  radial-gradient(circle at 1px 1px,rgba(236,233,227,.11) 1px,transparent 1.6px) 0 0/22px 22px,
+  linear-gradient(rgba(236,233,227,.045) 1px,transparent 1px) 0 0/100% 110px,
+  radial-gradient(900px 420px at 85% -80px,rgba(255,74,28,.20),transparent 70%),
+  #0b0b0c;background-attachment:fixed}
+.k-top{background:rgba(11,11,12,.78);backdrop-filter:blur(14px)}
+.k-home{font-size:21px}
+.k-top-note{font-size:12px;letter-spacing:0;text-transform:none;padding:6px 11px;border:1px solid var(--k-hair);border-radius:999px;color:var(--k-dim)}
+.k-mast h1{font-size:clamp(32px,8.4vw,56px);line-height:.98;letter-spacing:-.045em;font-weight:900;max-width:14ch}
+.k-mast h1 em{background:linear-gradient(92deg,#ff4a1c 10%,#ff9a3c 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k-mast p{font-size:16.5px;margin-top:18px}
+.k-mode{background:#141415;border:1px solid var(--k-hair);border-radius:999px;padding:5px;gap:4px;display:inline-flex;flex-wrap:nowrap;max-width:100%}
+.k-mode button{border:0;padding:11px 16px;white-space:nowrap}
+.k-card,.k-person,.k-msg{border-radius:20px;background:linear-gradient(180deg,#161617,#101011);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.k-card h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.k-label{font-size:12px;letter-spacing:.04em;color:var(--k-dim)}
+.k-hint{font-size:14px;color:var(--k-dim)}
+.k-tag{font-size:11px;letter-spacing:.04em}
+input[type=text],input[type=email],input[type=url],input[type=tel],textarea,select{border-radius:14px}
+input:focus,textarea:focus,select:focus{border-color:var(--k-pop)}
+.k-btn{border-radius:999px;font-weight:600}
+.k-btn.primary{background:var(--k-line);border-color:var(--k-line);color:#0b0b0c;font-weight:700;box-shadow:0 8px 26px rgba(255,74,28,.32)}
+.k-btn.primary:hover{background:#ff6a3c}
+.k-btn:active{transform:scale(.97)}
+.k-step[aria-current="true"]{background:#ece9e3;color:#0b0b0c;border-color:#ece9e3}
+.k-ok{color:var(--k-pop)}
+.k-have .yn button.on.y{background:var(--k-pop);border-color:var(--k-pop)}
+.k-empty{border-radius:16px}
+@media(max-width:420px){.k-mode button{padding:11px 12px;font-size:13.5px}}
 </style>
 <style>
 /* ---- pills, tags, coverage ---- */

@@ -112,16 +112,60 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
 .msg{margin:14px 0 0;font-size:14px;color:var(--c-warn)}
 .msg.ok{color:var(--c-good)}
 .busy{opacity:.6;pointer-events:none}
+/* ---------- look ---------- */
+:root{--c-pop:#c8f53c;--c-dim:rgba(236,233,227,.76);--c-dim2:rgba(236,233,227,.5);--c-hair:rgba(236,233,227,.16);--c-good:#c8f53c}
+body{font-size:16.5px;background:
+  radial-gradient(circle at 1px 1px,rgba(236,233,227,.11) 1px,transparent 1.6px) 0 0/22px 22px,
+  linear-gradient(rgba(236,233,227,.045) 1px,transparent 1px) 0 0/100% 110px,
+  radial-gradient(900px 420px at 85% -80px,rgba(255,74,28,.20),transparent 70%),
+  #0b0b0c;background-attachment:fixed}
+.top{background:rgba(11,11,12,.78);backdrop-filter:blur(14px)}
+.home{font-size:21px}
+.count{font-size:13px;padding:6px 11px;border:1px solid var(--c-hair);border-radius:999px;text-decoration:none}
+.streak[hidden]{display:none}
+.streak{font:500 13px 'JetBrains Mono',monospace;color:#0b0b0c;background:var(--c-pop);padding:6px 11px;border-radius:999px}
+.mast{padding:34px 0 8px}
+.mast .kick{display:inline-block;font:500 12.5px 'JetBrains Mono',monospace;color:var(--c-pop);border:1px solid rgba(200,245,60,.45);border-radius:999px;padding:5px 11px;margin-bottom:16px}
+.mast h1{font-size:clamp(32px,8.4vw,56px);line-height:.98;letter-spacing:-.045em;font-weight:900;max-width:12ch}
+.mast h1 em{background:linear-gradient(92deg,#ff4a1c 10%,#ff9a3c 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast p{font-size:16.5px;margin-top:18px}
+.tabs{background:#141415;border:1px solid var(--c-hair);border-radius:999px;padding:5px;gap:4px;margin-top:26px}
+.tab{border:0;border-radius:999px;padding:13px 10px;font-size:15px;color:var(--c-dim)}
+.tab[aria-selected="true"]{background:#ece9e3;color:#0b0b0c}
+.step{border-radius:20px;padding:22px;background:linear-gradient(180deg,#161617,#101011);border-color:rgba(236,233,227,.13);box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+.step h2{font-size:23px;font-weight:800;letter-spacing:-.025em}
+.hint{font-size:15px}
+label{font-size:14px}
+textarea,input[type=text],select{border-radius:14px;padding:14px;font-size:16px;background:#09090a}
+textarea:focus,input:focus{outline:2px solid var(--c-pop)}
+button{border-radius:999px;padding:12px 18px;font-size:15px;font-weight:600;transition:transform .12s,background .15s}
+button:active{transform:scale(.97)}
+button.go{font-weight:700;padding:13px 22px;box-shadow:0 8px 26px rgba(255,74,28,.32)}
+#goC::after,#goP::after{content:' \2192'}
+.draft{border-radius:18px;padding:16px;background:#0c0c0d;transition:border-color .2s,background .2s}
+.draft .lab{font-size:13px;font-family:'JetBrains Mono',monospace;color:var(--c-dim)}
+.draft textarea{font-size:16px}
+.draft.copied{border-color:var(--c-pop);background:rgba(200,245,60,.06)}
+.draft.copied button:first-of-type{background:var(--c-pop);border-color:var(--c-pop);color:#0b0b0c}
+.draft.copied button:first-of-type::before{content:'\2713  '}
+.msg.ok{color:var(--c-pop);font-size:15px;font-weight:500}
+.who{border-radius:999px;padding:10px 10px 10px 18px;font-size:14.5px}
+.why h2,.proof h2{font-size:23px;font-weight:800;letter-spacing:-.025em}
+.why li{font-size:15.5px}
+.post{border-radius:18px}
+@media(max-width:420px){.top-in .count[href]{display:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
   <a class="home" href="./">noticed<b>.</b></a>
-  <span style="display:flex;gap:16px;align-items:center"><a class="count mono" href="record.html">My record</a><span class="count mono" id="count">today <b>0</b> / 5</span></span>
+  <span style="display:flex;gap:16px;align-items:center"><a class="count mono" href="record.html">My record</a><span class="streak" id="streak" hidden></span><span class="count mono" id="count">today <b>0</b> / 5</span></span>
 </div></header>
 
 <main class="wrap">
   <section class="mast">
+    <span class="kick">free · no sign-up</span>
     <h1>Paste a post. <em>Get your comment.</em></h1>
     <p>Three comments in your voice, built from your own work. Or give your rough notes and get a full post. You post it yourself, and we never log in to your LinkedIn.</p>
   </section>
@@ -236,7 +280,18 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function used() { return store.day === today() ? (store.n || 0) : 0; }
-  function showCount() { $('count').innerHTML = 'today <b>' + used() + '</b> / ' + LIMIT; }
+  function streak() {
+    var days = Array.isArray(store.days) ? store.days : [], n = 0, d = new Date();
+    var key = function (x) { return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); };
+    if (days.indexOf(key(d)) < 0) d.setDate(d.getDate() - 1);
+    while (days.indexOf(key(d)) >= 0 && n < 400) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function showCount() {
+    $('count').innerHTML = 'today <b>' + used() + '</b> / ' + LIMIT;
+    var n = streak(), el = $('streak');
+    el.hidden = n < 2; el.textContent = 'day ' + n; el.title = n + ' days in a row';
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function words(t) { return (String(t).match(/\S+/g) || []).length; }
   /* no long dashes, ever */
@@ -299,7 +354,10 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
       .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var er = new Error(d.error || 'error'); er.code = d.error; throw er; } return d; }); })
       .then(function (d) {
         if (store.day !== today()) { store.day = today(); store.n = 0; }
-        store.n = (store.n || 0) + 1; save(); showCount(); done(d);
+        store.n = (store.n || 0) + 1;
+        if (!Array.isArray(store.days)) store.days = [];
+        if (store.days.indexOf(today()) < 0) { store.days.push(today()); if (store.days.length > 60) store.days.shift(); }
+        save(); showCount(); done(d);
       })
       .catch(function (e) { note(msgId, e && e.code === 'limit' ? 'That is ' + LIMIT + ' for today. Come back tomorrow.' : 'The writer is busy right now. Try again in a minute.'); })
       .then(function () { btn.textContent = label; btn.parentNode.classList.remove('busy'); });
@@ -385,5 +443,6 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
   showCount(); showProf(!hasProf());
 })();
 </script>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.draft button');if(!b)return;setTimeout(function(){if(/Copied/.test(b.textContent))b.closest('.draft').classList.add('copied');},60);});</script>
 </body>
 </html>

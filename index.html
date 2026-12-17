@@ -1170,14 +1170,14 @@ document.getElementById('first').addEventListener('click',function(e){
     {
       id: 'switch', word: 'SWITCH', numeral: '2 YEARS', role: 'since your best work',
       lead: 'Your best work is two years old. Bring it back.',
-      work: 'Rebuild your year in 15 minutes. We ask, you answer. Get the points that match the role you want. See who to reach, and get the message written from your own work.',
+      work: 'Paste the role you want and tick what you have really done. Your resume is rebuilt around the wins that fit that role. Then you get the one person to reach, usually the hiring manager, and the message written from your own work.',
       meta: 'You send every message yourself.',
       tone: 'dark', shape: 'stairs',
       right: [
-        { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Points matched to the role', 'Who to reach, and why them', 'The message, from your own work'] },
-        { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
+        { label: 'What you get', items: ['A resume built around your wins', 'Points matched to the role', 'Who to reach, and why them', 'The message, and the follow up'] },
+        { label: 'Try it', links: [{ t: 'Open the job kit', tag: 'free', act: 'kitx' }, { t: 'Rebuild your year first', tag: '15 min', act: 'review' }] }
       ],
-      pills: [{ t: 'jan to dec', x: 19, y: 31, d: 'We ask what you did, month by month. It takes about 15 minutes.' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work. You send it yourself.', act: 'go:6', go: 'Why us' }]
+      pills: [{ t: 'your wins', x: 19, y: 31, d: 'Three or four things you delivered at work, each with a number.', act: 'kitx', go: 'Open the job kit' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.', act: 'kitx', go: 'Open the job kit' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work, to the hiring manager first. You send it yourself.', act: 'kitx', go: 'Open the job kit' }]
     },
     {
       id: 'appraisal', word: 'APPRAISAL', numeral: '15 MIN', role: 'to rebuild your whole year',
@@ -1350,6 +1350,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'start') go(8);
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
+      else if (a === 'kitx') location.href = 'kit.html#switch';
       else if (a === 'review') location.href = 'appraisal.html';
       else if (a === 'coach') location.href = 'coach.html';
       else if (a === 'postw') location.href = 'coach.html#post';

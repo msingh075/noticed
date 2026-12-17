@@ -55,6 +55,10 @@ a{color:inherit}
 .k-mast h1{margin:0;font-size:clamp(26px,5.2vw,44px);line-height:1.06;letter-spacing:-.03em;font-weight:800;max-width:20ch}
 .k-mast h1 em{font-style:normal;color:var(--k-line)}
 .k-mast p{margin:14px 0 0;max-width:56ch;color:var(--k-dim);font-size:15px}
+.k-mode{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.k-mode button{appearance:none;font:600 14px 'Archivo',system-ui,sans-serif;padding:10px 16px;border-radius:999px;border:1px solid var(--k-hair);background:transparent;color:var(--k-dim);cursor:pointer}
+.k-mode button[aria-pressed="true"]{background:#ece9e3;color:#0b0b0c;border-color:#ece9e3}
+.exp-only[hidden]{display:none}
 
 /* rail */
 .k-railwrap{background:transparent}
@@ -258,8 +262,12 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
 <main id="main">
   <div class="k-wrap">
     <div class="k-mast">
-      <h1>100 applications. Silence. <em>Here is where it breaks.</em></h1>
-      <p>One job at a time. Cut a resume for that job's description, find the one person to write to, send three lines with proof, then follow up once on day four. Saved in this browser, no account.</p>
+      <h1 id="mast-h">100 applications. Silence. <em>Here is where it breaks.</em></h1>
+      <p id="mast-p">One job at a time. Cut a resume for that job's description, find the one person to write to, send three lines with proof, then follow up once on day four. Saved in this browser, no account.</p>
+      <div class="k-mode" role="group" aria-label="Where you are">
+        <button type="button" data-mode="fresher" aria-pressed="true">I am a fresher</button>
+        <button type="button" data-mode="exp" aria-pressed="false">I have work experience</button>
+      </div>
     </div>
   </div>
 
@@ -286,9 +294,12 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       <h3>Who you are</h3>
       <div class="k-grid">
         <div class="k-field"><label class="k-label" for="me-name">Full name</label><input id="me-name" type="text" autocomplete="name" placeholder="Aditi Rao"></div>
+        <div class="k-field exp-only" hidden><label class="k-label" for="me-title">Current role</label><input id="me-title" type="text" placeholder="Senior inside sales rep"></div>
+        <div class="k-field exp-only" hidden><label class="k-label" for="me-company">Current company</label><input id="me-company" type="text" placeholder="Freshworks"></div>
+        <div class="k-field exp-only" hidden><label class="k-label" for="me-years">Years of experience</label><input id="me-years" type="text" inputmode="numeric" placeholder="4"></div>
         <div class="k-field"><label class="k-label" for="me-college">College</label><input id="me-college" type="text" placeholder="VIT Vellore"></div>
         <div class="k-field"><label class="k-label" for="me-degree">Degree</label><input id="me-degree" type="text" placeholder="B.Tech Computer Science"></div>
-        <div class="k-field"><label class="k-label" for="me-gradYear">Graduating year</label><input id="me-gradYear" type="text" inputmode="numeric" placeholder="2026"></div>
+        <div class="k-field"><label class="k-label" for="me-gradYear" id="l-grad">Graduating year</label><input id="me-gradYear" type="text" inputmode="numeric" placeholder="2026"></div>
         <div class="k-field"><label class="k-label" for="me-email">Email</label><input id="me-email" type="email" autocomplete="email" placeholder="you@example.com"></div>
         <div class="k-field"><label class="k-label" for="me-phone">Phone</label><input id="me-phone" type="tel" autocomplete="tel" placeholder="+91 90000 00000"></div>
         <div class="k-field"><label class="k-label" for="me-city">City</label><input id="me-city" type="text" placeholder="Bengaluru"></div>
@@ -316,14 +327,14 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       <p class="k-hint">With a score and a link, the proof line in your message points at the score instead of a project.</p>
     </div>
     <div class="k-card">
-      <h3>Projects</h3>
-      <p class="k-hint" style="margin:0 0 12px">Two or three is plenty. Each one needs a link, because that link is the proof in your message.</p>
+      <h3 id="h-projects">Projects</h3>
+      <p class="k-hint" id="hint-projects" style="margin:0 0 12px">Two or three is plenty. Each one needs a link, because that link is the proof in your message.</p>
       <div id="projects"></div>
       <button class="k-btn small" id="project-add" type="button">+ Add a project</button>
     </div>
 
     <div class="k-card">
-      <h3>Internships <span class="k-tag" style="margin-left:6px">optional</span></h3>
+      <h3><span id="h-interns">Internships</span> <span class="k-tag" style="margin-left:6px">optional</span></h3>
       <div id="interns"></div>
       <button class="k-btn small" id="intern-add" type="button">+ Add an internship</button>
     </div>
@@ -466,7 +477,8 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function blank() {
     return {
       v: 3,
-      me: { name: '', college: '', degree: '', gradYear: '', email: '', phone: '', city: '', linkedin: '' },
+      me: { name: '', title: '', company: '', years: '', college: '', degree: '', gradYear: '', email: '', phone: '', city: '', linkedin: '' },
+      mode: 'fresher',
       skills: [],
       projects: [],
       interns: [],
@@ -505,6 +517,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
         follow: got.follow || {},
         history: Array.isArray(got.history) ? got.history : [],
         cid: got.cid || '',
+        mode: got.mode === 'exp' ? 'exp' : 'fresher',
         step: got.step || 'job'
       };
       if (!Array.isArray(state.job.musts)) state.job.musts = [];
@@ -728,7 +741,27 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   }
 
   /* ---------- your details ---------- */
-  var ME_FIELDS = ['name', 'college', 'degree', 'gradYear', 'email', 'phone', 'city', 'linkedin'];
+  var ME_FIELDS = ['name', 'title', 'company', 'years', 'college', 'degree', 'gradYear', 'email', 'phone', 'city', 'linkedin'];
+  function isExp() { return state.mode === 'exp'; }
+  function lab(t) { return isExp() && t.xlabel ? t.xlabel : t.label; }
+  function whyOf(t) { return isExp() && t.xwhy ? t.xwhy : t.why; }
+  function ptypes() { return isExp() ? ['manager', 'peer', 'recruiter', 'alum'].map(function (k) { return PTYPES.filter(function (t) { return t.k === k; })[0]; }) : PTYPES; }
+  function applyMode() {
+    var x = isExp();
+    var bs = document.querySelectorAll('.k-mode button');
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute('aria-pressed', String(bs[i].getAttribute('data-mode') === state.mode));
+    var eo = document.querySelectorAll('.exp-only');
+    for (var j = 0; j < eo.length; j++) eo[j].hidden = !x;
+    $('mast-h').innerHTML = x ? 'Good work. Wrong inbox. <em>Reach the right one.</em>' : '100 applications. Silence. <em>Here is where it breaks.</em>';
+    $('mast-p').textContent = x ? 'One role at a time. Your resume is rebuilt around the wins that fit that role, you get the one person to write to, usually the hiring manager, and three lines with proof. Saved in this browser, no account.' : 'One job at a time. Cut a resume for that job\'s description, find the one person to write to, send three lines with proof, then follow up once on day four. Saved in this browser, no account.';
+    $('h-projects').textContent = x ? 'Wins at work' : 'Projects';
+    $('hint-projects').textContent = x ? 'Three or four things you delivered. One win each, with a number. A link is optional.' : 'Two or three is plenty. Each one needs a link, because that link is the proof in your message.';
+    $('project-add').textContent = x ? '+ Add a win' : '+ Add a project';
+    $('h-interns').textContent = x ? 'Roles you have held' : 'Internships';
+    $('intern-add').textContent = x ? '+ Add a role' : '+ Add an internship';
+    $('l-grad').textContent = x ? 'Year you graduated' : 'Graduating year';
+    $('load-sample').textContent = x ? 'Load a sample' : 'Load the sample fresher';
+  }
   function renderMe() {
     ME_FIELDS.forEach(function (f) {
       var el = $('me-' + f);
@@ -737,6 +770,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
     $('score-wrap').hidden = !SHOW_SCORE;
     if (SHOW_SCORE) { $('me-score').value = state.score || ''; $('me-scoreUrl').value = state.scoreUrl || ''; }
     pills($('skills-pills'), state.skills, { empty: 'No skills yet. Add three or four.' });
+    applyMode();
     renderProjects();
     renderInterns();
   }
@@ -744,15 +778,15 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function projectCard(p, i) {
     return '<div class="k-card" style="background:#0e0e0f;margin-bottom:12px" data-pid="' + p.id + '">' +
       '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">' +
-        '<span class="k-label" style="margin:0">Project ' + (i + 1) + '</span>' +
+        '<span class="k-label" style="margin:0">' + (isExp() ? 'Win ' : 'Project ') + (i + 1) + '</span>' +
         '<button class="k-del" type="button" data-delproj="' + p.id + '">Remove</button>' +
       '</div>' +
       '<div class="k-grid">' +
         '<div class="k-field"><label class="k-label" for="p-name-' + p.id + '">Name</label>' +
-          '<input id="p-name-' + p.id + '" type="text" data-p="' + p.id + '" data-f="name" value="' + esc(p.name) + '" placeholder="Campus lost and found"></div>' +
-        '<div class="k-field"><label class="k-label" for="p-link-' + p.id + '">Link</label>' +
+          '<input id="p-name-' + p.id + '" type="text" data-p="' + p.id + '" data-f="name" value="' + esc(p.name) + '" placeholder="' + (isExp() ? 'Rebuilt the renewals process' : 'Campus lost and found') + '"></div>' +
+        '<div class="k-field"><label class="k-label" for="p-link-' + p.id + '">' + (isExp() ? 'Link, optional' : 'Link') + '</label>' +
           '<input id="p-link-' + p.id + '" type="url" data-p="' + p.id + '" data-f="link" value="' + esc(p.link) + '" placeholder="github.com/you/project"></div>' +
-        '<div class="k-field full"><label class="k-label" for="p-tags-' + p.id + '">What it uses, comma separated</label>' +
+        '<div class="k-field full"><label class="k-label" for="p-tags-' + p.id + '">' + (isExp() ? 'Skills it shows, comma separated' : 'What it uses, comma separated') + '</label>' +
           '<input id="p-tags-' + p.id + '" type="text" data-p="' + p.id + '" data-f="tags" value="' + esc(p.tags) + '" placeholder="React, Node.js, MongoDB"></div>' +
         '<div class="k-field full"><label class="k-label" for="p-bullets-' + p.id + '">What you did, one line each</label>' +
           '<textarea id="p-bullets-' + p.id + '" rows="3" data-p="' + p.id + '" data-f="bullets" placeholder="Built a lost and found board used by 400 students in the first month">' + esc(p.bullets) + '</textarea>' +
@@ -762,7 +796,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function renderProjects() {
     var box = $('projects');
     if (!state.projects.length) {
-      box.innerHTML = '<div class="k-empty">No projects yet. Add one: it is the proof your message points at.</div>';
+      box.innerHTML = '<div class="k-empty">' + (isExp() ? 'No wins yet. Add one thing you delivered, with a number. It is the proof your message points at.' : 'No projects yet. Add one: it is the proof your message points at.') + '</div>';
     } else {
       box.innerHTML = state.projects.map(projectCard).join('');
     }
@@ -770,7 +804,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function internCard(p, i) {
     return '<div class="k-card" style="background:#0e0e0f;margin-bottom:12px" data-iid="' + p.id + '">' +
       '<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">' +
-        '<span class="k-label" style="margin:0">Internship ' + (i + 1) + '</span>' +
+        '<span class="k-label" style="margin:0">' + (isExp() ? 'Role ' : 'Internship ') + (i + 1) + '</span>' +
         '<button class="k-del" type="button" data-delintern="' + p.id + '">Remove</button>' +
       '</div>' +
       '<div class="k-grid">' +
@@ -789,7 +823,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function renderInterns() {
     var box = $('interns');
     if (!state.interns.length) {
-      box.innerHTML = '<div class="k-empty">None yet. Skip it if you have not done one.</div>';
+      box.innerHTML = '<div class="k-empty">' + (isExp() ? 'None yet. Add your current role and the one before it.' : 'None yet. Skip it if you have not done one.') + '</div>';
     } else {
       box.innerHTML = state.interns.map(internCard).join('');
     }
@@ -852,18 +886,21 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
     html += '<h1>' + esc(me.name || 'Your name') + '</h1>';
     if (contact) html += '<p class="who">' + contact + '</p>';
 
-    html += '<h2>Education</h2>';
-    html += '<p><b>' + esc(me.degree || 'Your degree') + '</b>' + (me.college ? ', ' + esc(me.college) : '') +
-      (me.gradYear ? ' · expected ' + esc(me.gradYear) : '') + '</p>';
+    var X = isExp();
+    if (X) { var hl = [me.title, me.company, me.years ? me.years + ' years' : ''].filter(Boolean).map(esc).join(' · '); if (hl) html += '<p class="who">' + hl + '</p>'; }
+    var edu = '<h2>Education</h2>' + '<p><b>' + esc(me.degree || 'Your degree') + '</b>' + (me.college ? ', ' + esc(me.college) : '') +
+      (me.gradYear ? (X ? ' · ' : ' · expected ') + esc(me.gradYear) : '') + '</p>';
+    if (!X) html += edu;
 
-    html += '<h2>Skills</h2>';
-    html += '<p class="sk">' + (skills.length ? skills.map(esc).join(' · ') : 'Add your skills in the details step') + '</p>';
+    var sk = '<h2>Skills</h2>' + '<p class="sk">' + (skills.length ? skills.map(esc).join(' · ') : 'Add your skills in the details step') + '</p>';
+    if (!X) html += sk;
+    var keep = html; html = '';
 
-    html += '<h2>Projects</h2>';
-    if (!proj.length) html += '<p>Add a project in the details step.</p>';
+    html += '<h2>' + (X ? 'Key wins' : 'Projects') + '</h2>';
+    if (!proj.length) html += '<p>' + (X ? 'Add a win in the details step.' : 'Add a project in the details step.') + '</p>';
     proj.forEach(function (r) {
       var p = r.it;
-      html += '<div class="item"><p class="t">' + esc(p.name || 'Project') +
+      html += '<div class="item"><p class="t">' + esc(p.name || (X ? 'Win' : 'Project')) +
         (p.link ? ' <span class="m">· ' + esc(p.link) + '</span>' : '') + '</p>';
       var lines = String(p.bullets || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
       if (lines.length) {
@@ -873,11 +910,12 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       html += '</div>';
     });
 
+    var projHtml = html; html = '';
     if (intern.length) {
-      html += '<h2>Internships</h2>';
+      html += '<h2>' + (X ? 'Experience' : 'Internships') + '</h2>';
       intern.forEach(function (r) {
         var p = r.it;
-        html += '<div class="item"><p class="t">' + esc(p.role || 'Intern') + (p.company ? ' · ' + esc(p.company) : '') +
+        html += '<div class="item"><p class="t">' + esc(p.role || (X ? 'Role' : 'Intern')) + (p.company ? ' · ' + esc(p.company) : '') +
           (p.when ? ' <span class="m">· ' + esc(p.when) + '</span>' : '') + '</p>';
         var lines = String(p.bullets || '').split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
         if (lines.length) html += '<ul>' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
@@ -886,6 +924,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       });
     }
 
+    html = X ? keep + html + projHtml + sk + edu : keep + projHtml + html;
     sheet.innerHTML = html;
 
     /* coverage */
@@ -907,7 +946,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       if (total && pct < 60) {
         $('cov-advice').textContent = 'Under 60%. Either tap the missing ones you really have, or put this job down and pick one you are closer to. Applying at 20% is how the silence happens.';
       } else if (total) {
-        $('cov-advice').textContent = 'Above 60%, which is the line where a fresher resume starts getting read. Apply, then message the people in the next step.';
+        $('cov-advice').textContent = 'Above 60%, which is the line where a resume starts getting read. Apply, then message the people in the next step.';
       }
     }
 
@@ -919,7 +958,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
         '. A number is what makes a line believable:<ul style="margin:8px 0 0;padding-left:18px">' +
         flags.slice(0, 6).map(function (f) { return '<li>' + esc(f.line) + '</li>'; }).join('') + '</ul></div>';
     } else if (state.projects.length) {
-      fb.innerHTML = '<div class="k-note">Every bullet has a number in it. That is the part most fresher resumes miss.</div>';
+      fb.innerHTML = '<div class="k-note">Every bullet has a number in it. That is the part most resumes miss.</div>';
     } else {
       fb.innerHTML = '';
     }
@@ -934,10 +973,10 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
 
   /* ---------- the four people ---------- */
   var PTYPES = [
-    { k: 'alum', label: 'College alumnus at the company', why: 'Same college. One shared thing to open with, and they usually answer.' },
-    { k: 'peer', label: 'Peer one or two years ahead', why: 'They sat where you sit. They remember exactly how it felt.' },
+    { k: 'alum', label: 'College alumnus at the company', why: 'Same college. One shared thing to open with, and they usually answer.', xlabel: 'Someone from your college or a past company', xwhy: 'One shared thing to open with. They can tell you how the team really works.' },
+    { k: 'peer', label: 'Peer one or two years ahead', why: 'They sat where you sit. They remember exactly how it felt.', xlabel: 'Someone doing this role there now', xwhy: 'They know what the team needs this quarter, and they can walk your name to the manager.' },
     { k: 'recruiter', label: 'Recruiter', why: 'They own the req. Role and link is all they need from you.' },
-    { k: 'manager', label: 'Hiring manager', why: 'They will work with you. A project tells them more than a resume does.' }
+    { k: 'manager', label: 'Hiring manager', why: 'They will work with you. A project tells them more than a resume does.', xwhy: 'They own the decision. One win that fits their team tells them more than a resume in a queue.' }
   ];
   function ensurePeople() {
     if (!Array.isArray(state.people)) state.people = [];
@@ -952,7 +991,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function searchQuery(type) {
     var c = state.job.company || 'the company', r = state.job.role || 'this role';
     var col = state.me.college || 'my college';
-    if (type === 'alum') return '"' + c + '" "' + col + '"';
+    if (type === 'alum') return '"' + c + '" "' + (isExp() && state.me.company ? state.me.company : col) + '"';
     if (type === 'peer') return '"' + c + '" "' + r + '"';
     if (type === 'recruiter') return '"' + c + '" recruiter';
     return '"' + c + '" "' + r + '" manager';
@@ -963,8 +1002,9 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function nextPerson() {
     ensurePeople();
     var sent = state.msgs || {};
-    for (var i = 0; i < PTYPES.length; i++) {
-      var p = personOf(PTYPES[i].k);
+    var PT = ptypes();
+    for (var i = 0; i < PT.length; i++) {
+      var p = personOf(PT[i].k);
       if (p && p.name && !(sent[p.type] && sent[p.type].sentAt)) return p;
     }
     return null;
@@ -976,16 +1016,16 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
     if (!state.job.company && !state.job.role) {
       html += '<div class="k-empty">Fill the company and role in the job step first, then these searches carry the right words.</div>';
     }
-    var firstK = (next && next.type) || PTYPES[0].k;
+    var firstK = (next && next.type) || ptypes()[0].k;
     var restOpen = PTYPES.some(function (t) { var q = personOf(t.k); return t.k !== firstK && q && q.name; });
-    var order = PTYPES.filter(function (t) { return t.k === firstK; }).concat(PTYPES.filter(function (t) { return t.k !== firstK; }));
+    var order = ptypes().filter(function (t) { return t.k === firstK; }).concat(ptypes().filter(function (t) { return t.k !== firstK; }));
     order.forEach(function (t, oi) {
       var p = personOf(t.k);
       var isNext = t.k === firstK;
       if (oi === 1) html += '<details class="k-morep"' + (restOpen ? ' open' : '') + '><summary>Three more people, if you want them</summary>';
       html += '<div class="k-person' + (isNext ? ' next' : '') + '">' +
-        '<h4>' + esc(t.label) + (isNext ? ' <span class="k-tag go">start here</span>' : '') + '</h4>' +
-        '<p class="k-hint" style="margin:6px 0 0">' + esc(t.why) + '</p>' +
+        '<h4>' + esc(lab(t)) + (isNext ? ' <span class="k-tag go">start here</span>' : '') + '</h4>' +
+        '<p class="k-hint" style="margin:6px 0 0">' + esc(whyOf(t)) + '</p>' +
         '<div class="k-q">' + esc(searchQuery(t.k)) + '</div>' +
         '<div class="k-links">' +
           '<a href="' + esc(searchUrl(t.k)) + '" target="_blank" rel="noopener">Open the LinkedIn search</a>' +
@@ -1022,12 +1062,23 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       return s + ', with the result open at ' + state.scoreUrl + '.';
     }
     var p = bestProject();
+    if (isExp()) {
+      if (!p) return 'I can send one thing I delivered that fits this role.';
+      var b1 = String(p.bullets || '').split(/\r?\n/)[0].trim().replace(/\.$/, '');
+      return 'One thing I did recently: ' + (b1 || p.name || 'a result I can share') + '.' + (p.link ? ' It is here: ' + p.link + '.' : '');
+    }
     if (!p) return 'I have a project I can send if it is useful.';
     var nm = p.name || 'a project';
     return 'I built ' + nm + (p.link ? ', and it is here: ' + p.link + '.' : '.');
   }
   function askLine(type) {
     var c = state.job.company || 'the company', r = state.job.role || 'this role';
+    if (isExp()) {
+      if (type === 'manager') return 'Is that the kind of work your team needs for ' + r + '? A yes or a no is enough.';
+      if (type === 'peer') return 'Is ' + r + ' on your team still open, and would work like that fit? A yes or a no is fine.';
+      if (type === 'recruiter') return 'Is ' + r + ' still open? I have applied and can share anything you need.';
+      return 'Would you say ' + c + ' is a good place for someone with that background? A yes or a no is fine.';
+    }
     if (type === 'alum') return 'Is ' + c + ' taking freshers for ' + r + ' this year? A yes or a no is enough.';
     if (type === 'peer') return 'Would you say ' + r + ' at ' + c + ' is a fit for someone with work like that? A yes or a no is fine.';
     if (type === 'recruiter') return 'Is ' + r + ' still open, and is it worth applying with project work like that?';
@@ -1035,6 +1086,11 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   }
   function introLine(type, person) {
     var me = state.me;
+    if (isExp()) {
+      var hx = 'Hi ' + firstWord(person.name) + ', I am ' + (me.name || 'writing') + (me.title ? ', ' + me.title : '') + (me.company ? ' at ' + me.company : '') + (me.years ? ', ' + me.years + ' years in' : '') + '.';
+      if (type === 'recruiter') return hx + ' I have applied for ' + (state.job.role || 'the role') + (state.job.company ? ' at ' + state.job.company : '') + '.';
+      return hx + ' I am looking at ' + (state.job.role || 'a role') + (state.job.company ? ' at ' + state.job.company : '') + '.';
+    }
     var who = me.degree || 'a fresher';
     var at = me.college ? ' at ' + me.college : '';
     var yr = me.gradYear ? ', graduating ' + me.gradYear : '';
@@ -1052,6 +1108,11 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
     var p = personOf(type);
     var me = state.me;
     var s = 'Hi ' + firstWord(p.name) + ', ' + (me.name || 'this is me') + ' here';
+    if (isExp()) {
+      s += (me.title ? ', ' + me.title : '') + (me.company ? ' at ' + me.company : '') + '. ';
+      s += (type === 'recruiter' ? 'I have applied for ' : 'I am looking at ') + (state.job.role || 'a role') + ' at ' + (state.job.company || 'your company') + '. One quick question.';
+      return s.slice(0, 200);
+    }
     if (me.degree) s += ', ' + me.degree + (me.college ? ' at ' + me.college : '');
     if (me.gradYear) s += ', ' + me.gradYear;
     s += '. ';
@@ -1100,7 +1161,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       var m = msgOf(t.k);
       var w = msgWarnings(m.lines, m.note);
       html += '<div class="k-msg">' +
-        '<p class="to">To <b>' + esc(p.name) + '</b> · ' + esc(t.label) + (m.sentAt ? ' · <span class="k-ok">sent ' + esc(m.sentAt) + '</span>' : '') + '</p>' +
+        '<p class="to">To <b>' + esc(p.name) + '</b> · ' + esc(lab(t)) + (m.sentAt ? ' · <span class="k-ok">sent ' + esc(m.sentAt) + '</span>' : '') + '</p>' +
         '<p class="k-sub">Not connected yet? Send this note with the connection request.</p>' +
         '<div class="k-field"><label class="k-label" for="note-' + t.k + '">Connection note, 200 characters</label>' +
           '<input id="note-' + t.k + '" type="text" data-note="' + t.k + '" value="' + esc(m.note) + '" maxlength="260">' +
@@ -1168,6 +1229,28 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       (other ? (other.name || 'a second project') + (other.link ? ' is here, ' + other.link : '') + '.' : 'my work is here if it helps.');
     var l2 = 'If it is not a fit, no problem at all. Just say so and I will stop.';
     return [l1, l2];
+  }
+  /* a mode change rewrites the drafts, but never a message already sent */
+  function sentOnly(msgs) {
+    var out = {};
+    Object.keys(msgs || {}).forEach(function (k) { if (msgs[k] && msgs[k].sentAt) out[k] = msgs[k]; });
+    return out;
+  }
+  function loadSampleExp() {
+    var cid = state.cid;
+    state = blank(); state.cid = cid; state.mode = 'exp';
+    state.me = { name: 'Rohan Mehta', title: 'Inside sales rep', company: 'Zoho', years: '3', college: 'Pune University', degree: 'B.Com', gradYear: '2023',
+      email: 'rohan.mehta@example.com', phone: '+91 98765 43210', city: 'Pune', linkedin: 'linkedin.com/in/rohanmehta' };
+    state.skills = ['B2B sales', 'Cold calling', 'CRM', 'Excel'];
+    state.projects = [
+      { id: uid(), name: 'Rebuilt the renewals follow up', tags: 'Account management, CRM', link: '', bullets: 'Took over 60 lapsed accounts and brought 22 back in one quarter\nCut the renewal follow up from 9 days to 3' },
+      { id: uid(), name: 'Objection sheet for the team', tags: 'Sales enablement, Coaching', link: '', bullets: 'Wrote the objection sheet 12 reps now use on every call' }
+    ];
+    state.interns = [
+      { id: uid(), company: 'Zoho', role: 'Inside sales rep', when: '2023 to now', tags: 'B2B sales, SaaS', bullets: 'Booked 22 meetings in my best month against a target of 14\nTrained 2 new joiners on cold calling' }
+    ];
+    state.job = { company: 'Freshworks', role: 'Account Executive, SMB', url: '', jd: 'Requirements: 2 to 4 years in B2B sales. Must have closed deals end to end. Strong with a CRM. Experience selling SaaS is required. Good to have: account management, Excel.', musts: ['B2B sales', 'Closing deals', 'CRM', 'SaaS'], nices: ['Account management', 'Excel'], parsed: true, have: {} };
+    ensurePeople();
   }
   function markSent(k) {
     var m = msgOf(k);
@@ -1246,7 +1329,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
         var due = followDate(r.m.sentAt);
         var status = r.m.repliedAt ? '<span class="k-ok">replied ' + esc(r.m.repliedAt) + '</span>' : r.m.followedAt ? 'followed up ' + esc(r.m.followedAt)
           : (today() >= due ? '<span style="color:#ffb9a3">follow up now</span>' : 'follow up on ' + esc(due));
-        html += '<tr><td data-l="Company">' + esc(state.job.company || '-') + '</td><td data-l="Person">' + esc(r.p.name) + '</td><td data-l="Type">' + esc(r.t.label) + '</td><td class="a" data-l="Sent">' + esc(r.m.sentAt) + '</td><td data-l="Status">' + status + '</td></tr>';
+        html += '<tr><td data-l="Company">' + esc(state.job.company || '-') + '</td><td data-l="Person">' + esc(r.p.name) + '</td><td data-l="Type">' + esc(lab(r.t)) + '</td><td class="a" data-l="Sent">' + esc(r.m.sentAt) + '</td><td data-l="Status">' + status + '</td></tr>';
       });
       html += '</tbody></table></div>';
 
@@ -1265,7 +1348,7 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
         }
         var ready = today() >= due;
         var lines = followLines(r.t.k);
-        html += '<div class="k-follow"><h4>' + esc(r.p.name) + ' · ' + esc(r.t.label) + '</h4>' +
+        html += '<div class="k-follow"><h4>' + esc(r.p.name) + ' · ' + esc(lab(r.t)) + '</h4>' +
           '<p class="k-hint" style="margin:0 0 6px">Sent ' + esc(r.m.sentAt) + '. Follow up on ' + esc(due) + (ready ? ', which is now.' : '.') + '</p>' +
           '<div class="two" id="fl-' + r.t.k + '">' + lines.map(esc).join('<br>') + '</div>' +
           '<div class="k-row"><button class="k-btn small" type="button" data-copyfollow="' + r.t.k + '">Copy the two lines</button>' +
@@ -1458,6 +1541,14 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
       toast('Added to your resume');
       return;
     }
+    var md = t.closest('[data-mode]');
+    if (md) {
+      state.mode = md.getAttribute('data-mode') === 'exp' ? 'exp' : 'fresher';
+      state.msgs = sentOnly(state.msgs);
+      renderMe(); show(state.step, false); save();
+      toast(isExp() ? 'Set for work experience' : 'Set for freshers');
+      return;
+    }
     var hv = t.closest('[data-have]');
     if (hv) { setHave(parseInt(hv.getAttribute('data-have'), 10), hv.getAttribute('data-v')); return; }
     var delp = t.closest('[data-delproj]');
@@ -1471,8 +1562,8 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
     if (t.closest('#job-parse')) { parseFromForm(); return; }
     if (t.closest('#must-add')) { addTagFrom('must-input', state.job.musts, renderTags); return; }
     if (t.closest('#nice-add')) { addTagFrom('nice-input', state.job.nices, renderTags); return; }
-    if (t.closest('#load-sample2')) { loadSample(); renderMe(); renderTags(); renderJob(); show('job'); save(); toast('Sample loaded. Erase everything in the last step to clear it.'); return; }
-    if (t.closest('#load-sample')) { loadSample(); renderMe(); renderTags(); renderJob(); show('me'); sampleBanner(); save(); toast('Sample loaded'); return; }
+    if (t.closest('#load-sample2')) { if (isExp()) loadSampleExp(); else loadSample(); renderMe(); renderTags(); renderJob(); show('job'); save(); toast('Sample loaded. Erase everything in the last step to clear it.'); return; }
+    if (t.closest('#load-sample')) { if (isExp()) loadSampleExp(); else loadSample(); renderMe(); renderTags(); renderJob(); show('me'); sampleBanner(); save(); toast('Sample loaded'); return; }
     if (t.closest('#resume-copy')) { copyText(resumeText(), 'Resume text copied'); return; }
     if (t.closest('#resume-print')) {
       var ok = false;
@@ -1655,6 +1746,8 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function init() {
     var had = load();
     noteStorage();
+    if (location.hash === '#switch') state.mode = 'exp';
+    if (location.hash === '#fresher') state.mode = 'fresher';
     ensurePeople();
     renderMe();
     renderTags();
@@ -1673,12 +1766,13 @@ details.k-morep>summary{cursor:pointer;font-size:14px;color:var(--k-dim);padding
   function aboutMe() {
     var me = state.me, out = [];
     if (me.name) out.push('Name: ' + me.name);
+    if (isExp()) out.push('Now: ' + [me.title, me.company, me.years ? me.years + ' years of experience' : ''].filter(Boolean).join(', '));
     var edu = [me.degree, me.college, me.gradYear ? 'graduating ' + me.gradYear : '', me.city].filter(Boolean).join(', ');
     if (edu) out.push(edu);
     if (state.skills.length) out.push('Skills: ' + state.skills.join(', '));
-    state.interns.forEach(function (i) { out.push('Internship: ' + [i.role, i.company, i.when].filter(Boolean).join(', ') + '. ' + String(i.bullets || '').replace(/\n+/g, '. ')); });
+    state.interns.forEach(function (i) { out.push((isExp() ? 'Role: ' : 'Internship: ') + [i.role, i.company, i.when].filter(Boolean).join(', ') + '. ' + String(i.bullets || '').replace(/\n+/g, '. ')); });
     rankItems(state.projects, state.job.musts || [], state.job.nices || []).forEach(function (r) {
-      var p = r.it; out.push('Project: ' + (p.name || '') + '. ' + String(p.bullets || '').replace(/\n+/g, '. ') + (p.link ? ' Link: ' + p.link : ''));
+      var p = r.it; out.push((isExp() ? 'Win at work: ' : 'Project: ') + (p.name || '') + '. ' + String(p.bullets || '').replace(/\n+/g, '. ') + (p.link ? ' Link: ' + p.link : ''));
     });
     return out.join('\n').slice(0, 1400);
   }

@@ -251,6 +251,19 @@ select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:
     if (hasProf()) $('whoText').textContent = p.role + (p.exp ? ' · ' + p.exp : '');
     if (open) {
       $('pRole').value = p.role || store.field || ''; $('pDone').value = p.done || '';
+      /* nothing typed here yet: start from the job kit's details, if this browser has them */
+      if (!p.role && !p.done) {
+        try {
+          var kit = JSON.parse(localStorage.getItem('noticed.kit.v3') || 'null');
+          if (kit && kit.me && kit.me.name) {
+            var m = kit.me;
+            if (!$('pRole').value && m.degree) $('pRole').value = (m.degree + (m.college ? ', ' + m.college : '') + (m.gradYear ? ', graduating ' + m.gradYear : '')).slice(0, 160);
+            var done = [];
+            (kit.interns || []).concat(kit.projects || []).forEach(function (x) { var b = String(x.bullets || '').split(/\r?\n/)[0]; if (b) done.push(b.replace(/\.$/, '') + '.'); });
+            if (done.length) $('pDone').value = done.slice(0, 3).join(' ').slice(0, 600);
+          }
+        } catch (e) {}
+      }
       if (p.exp) $('pExp').value = p.exp;
       var r = document.querySelector('input[name="tone"][value="' + (p.tone || 'plain') + '"]'); if (r) r.checked = true;
     }

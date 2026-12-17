@@ -1,4 +1,4 @@
-/* Noticed — proximity lift for the display word only.
+/* Noticed: proximity lift for the display word only.
    Nothing else on the page changes: no new sections, no split body copy, no drag,
    no drop-and-stay. A letter near the pointer lifts straight up, further the closer
    the pointer is, floats while the pointer stays, and settles back when it leaves.

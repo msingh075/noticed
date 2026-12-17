@@ -1192,15 +1192,16 @@ document.getElementById('first').addEventListener('click',function(e){
       pills: [{ t: '27 nov', x: 18, y: 32, d: 'One line about what you did that day. That is an entry.' }, { t: 'source under it', x: 78, y: 30, hot: 1, d: 'Every line in your self review shows the entry it came from.' }, { t: 'for your manager', x: 77, y: 47, d: 'One page your manager can take into the appraisal room.' }]
     },
     {
-      id: 'rules', word: 'RULES', numeral: 'YOU', role: 'send, post and decide',
-      lead: 'You stay in control.',
-      work: 'You send every message and post every comment yourself. We never log in to your LinkedIn. Your record is private until you choose to show it.',
-      meta: 'Never pay anyone to apply for a job.',
+      id: 'why', word: 'WHY US', numeral: 'NOT GENERIC', role: 'why not a free AI tool',
+      lead: 'Why not just use ChatGPT? It does not know you.',
+      work: 'A free AI tool starts from zero every time, so you get the same comment as everyone else. Noticed asks once what you have done, uses only your facts, and keeps a record of all of it. You still send and post everything yourself, and your record stays private.',
+      meta: 'We never log in to your LinkedIn.',
       tone: 'dark', shape: 'lock',
       right: [
-        { label: 'What we do not do', items: ['We do not post or message for you', 'We do not ask for your LinkedIn login', 'We do not show your record to your company', 'We do not promise a job, a referral or a reply'] }
+        { label: 'What is different', items: ['It knows your work, asked once', 'No prompt to write', 'It never invents a fact about you', 'No promise of a job, a referral or a reply'] },
+        { label: 'Try it', links: [{ t: 'Comment or post', tag: 'free', act: 'coach' }] }
       ],
-      pills: [{ t: 'you send it', x: 19, y: 30, d: 'Nothing is sent or posted for you.' }, { t: 'private', x: 77, y: 33, hot: 1, d: 'Only you see your record, until you choose to show it.' }, { t: 'no promises', x: 74, y: 47, d: 'We do not promise a job, a referral or a reply.' }]
+      pills: [{ t: 'knows you', x: 19, y: 30, d: 'You tell it once what you do and what you have done. Every draft is built from that.' }, { t: 'your facts only', x: 77, y: 33, hot: 1, d: 'It is told never to invent a number or an experience. Read every draft before you post it.' }, { t: 'you send it', x: 74, y: 47, d: 'Nothing is sent or posted for you.' }]
     },
     {
       id: 'money', word: 'MONEY', numeral: 'FREE', role: 'to start',
@@ -1227,7 +1228,7 @@ document.getElementById('first').addEventListener('click',function(e){
       pills: [{ t: 'today', x: 21, y: 33, d: 'Pick one thing and do it now.', act: 'coach', go: 'Open the comment coach' }, { t: 'one door', x: 78, y: 34, hot: 1, d: 'Four doors. Pick the one that fits you today.', act: 'top', go: 'Back to the doors' }]
     }
   ];
-  var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Rules', 'Money', 'Start'];
+  var RAIL = ['Seen', 'LinkedIn', 'Graduate', 'Work test', 'Switch', 'Appraisal', 'Why us', 'Money', 'Start'];
 
 /* ---------- v3 home engine ---------- */
   function initScene() {

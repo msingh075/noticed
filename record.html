@@ -25,8 +25,7 @@ a{color:inherit}
 .mast h1{margin:0;font-size:clamp(26px,5.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
 .mast h1 em{font-style:normal;color:var(--c-line)}
 .mast p{margin:14px 0 0;max-width:54ch;color:var(--c-dim);font-size:15px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 8px}
-@media(max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin:24px 0 8px}
 .tile{padding:14px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card)}
 .tile b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 .tile span{font-size:12px;color:var(--c-dim)}
@@ -65,15 +64,21 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
 
   <div class="tiles">
     <div class="tile"><b id="nComments">0</b><span>comments written</span></div>
+    <div class="tile"><b id="nPosts">0</b><span>posts written</span></div>
     <div class="tile"><b id="nJobs">0</b><span>jobs worked on</span></div>
     <div class="tile"><b id="nMsgs">0</b><span>messages sent</span></div>
-    <div class="tile"><b id="nScore">&ndash;</b><span>best work test score</span></div>
+    <div class="tile"><b id="nScore">0</b><span>best work test score</span></div>
   </div>
 
   <section class="sec">
     <h2>LinkedIn comments <a href="coach.html">Open the coach &rarr;</a></h2>
     <div class="card" id="comments"></div>
     <p class="more" id="moreWrap" hidden><button id="more">Show older comments</button></p>
+  </section>
+
+  <section class="sec">
+    <h2>LinkedIn posts <a href="coach.html#post">Write a post &rarr;</a></h2>
+    <div class="card" id="posts"></div>
   </section>
 
   <section class="sec">
@@ -121,9 +126,16 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
     $('nComments').textContent = log.length;
     $('comments').innerHTML = log.length ? log.slice(0, shown).map(function (c) {
       return '<div class="item"><div class="when mono">' + day(c.when) + '</div><p>' + esc(c.comment) + '</p>' +
-        (c.post ? '<div class="on">On: ' + esc(c.post) + (c.post.length >= 160 ? '…' : '') + '</div>' : '') + '</div>';
+        (c.post ? '<div class="on">On: ' + esc(c.post) + (c.post.length >= 160 ? '...' : '') + '</div>' : '') + '</div>';
     }).join('') : '<div class="empty">No comments yet. <a href="coach.html">Paste one post into the coach</a> and write your first.</div>';
     $('moreWrap').hidden = log.length <= shown;
+
+    /* posts */
+    var posts = Array.isArray(coach.posts) ? coach.posts : [];
+    $('nPosts').textContent = posts.length;
+    $('posts').innerHTML = posts.length ? posts.slice(0, 20).map(function (p) {
+      return '<div class="item"><div class="when mono">' + day(p.when) + '</div><p>' + esc(p.post) + '</p></div>';
+    }).join('') : '<div class="empty">No posts yet. <a href="coach.html#post">Give your rough notes</a> and get a full post.</div>';
 
     /* jobs */
     var jobs = [], sentNow = 0, k;
@@ -144,7 +156,7 @@ button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
 
     /* tests */
     var best = null; tests.forEach(function (t) { if (best === null || t.score > best) best = t.score; });
-    $('nScore').textContent = best === null ? '–' : best;
+    $('nScore').textContent = best === null ? 0 : best;
     $('tests').innerHTML = tests.length ? tests.map(function (t) {
       return '<div class="item"><div class="rowline"><span><b>' + esc(t.score) + '</b> out of 100 ' + (t.score >= 70 ? '<span class="pass">· past the bar of 70</span>' : '· bar is 70') + '</span>' +
         '<span class="when mono">' + day(t.when) + '</span></div></div>';

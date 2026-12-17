@@ -1134,14 +1134,14 @@ document.getElementById('first').addEventListener('click',function(e){
     {
       id: 'linkedin', word: 'LINKEDIN', numeral: '1 COMMENT', role: 'is where it starts',
       lead: 'Not sure what to say on LinkedIn? Start with one comment.',
-      work: 'Paste a post. We tell you if it is worth your comment, and what you can add from your own work. You write it. We help you make it clear. You post it yourself. Five good comments a day is enough.',
+      work: 'Paste a post and get three comments built from your own work. Pick one, change any word, and post it yourself. Want to post too? Give your rough notes in simple English and get a full post. Five a day is enough.',
       meta: 'Built on what worked for Mahendra Singh: 14k+ connections, 2M+ impressions.',
       tone: 'light', shape: 'bubble',
       right: [
-        { label: 'What you get', items: ['Is this post worth your comment', 'Your angle, from your own work', 'A check before you post it', 'No extension. No LinkedIn login.'] },
-        { label: 'Try it', links: [{ t: 'Open the comment coach', tag: 'free', act: 'coach' }, { t: 'A post that reached 54,779', tag: 'read it', act: 'post1' }] }
+        { label: 'What you get', items: ['Three comments for any post', 'Your angle, from your own work', 'A full post from your rough notes', 'No extension. No LinkedIn login.'] },
+        { label: 'Try it', links: [{ t: 'Comment on a post', tag: 'free', act: 'coach' }, { t: 'Write a post', tag: 'free', act: 'postw' }, { t: 'A post that reached 54,779', tag: 'read it', act: 'post1' }] }
       ],
-      pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it into the coach.', act: 'coach', go: 'Open the comment coach' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'The coach asks one question to find what you can add from your own work.', act: 'coach', go: 'Open the comment coach' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'See the rules' }]
+      pills: [{ t: 'paste a post', x: 21, y: 29, d: 'Copy any post from your LinkedIn feed and paste it in. You get three comments.', act: 'coach', go: 'Comment on a post' }, { t: 'your angle', x: 79, y: 31, hot: 1, d: 'You tell us once what you have done. Every comment and post is built from that.', act: 'coach', go: 'Comment on a post' }, { t: 'write a post', x: 50, y: 66, d: 'Give your rough notes in simple English. You get a full post with three first lines to pick from.', act: 'postw', go: 'Write a post' }, { t: 'you post it', x: 74, y: 46, d: 'You post from your own account. We never log in to your LinkedIn.', act: 'go:6', go: 'Why us' }]
     },
     {
       id: 'graduate', word: 'GRADUATE', numeral: '0 REPLIES', role: 'after all those applications',
@@ -1177,7 +1177,7 @@ document.getElementById('first').addEventListener('click',function(e){
         { label: 'What you get', items: ['A year rebuilt in 15 minutes', 'Points matched to the role', 'Who to reach, and why them', 'The message, from your own work'] },
         { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
       ],
-      pills: [{ t: 'jan to dec', x: 19, y: 31, d: 'We ask what you did, month by month. It takes about 15 minutes.' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work. You send it yourself.', act: 'go:6', go: 'See the rules' }]
+      pills: [{ t: 'jan to dec', x: 19, y: 31, d: 'We ask what you did, month by month. It takes about 15 minutes.' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work. You send it yourself.', act: 'go:6', go: 'Why us' }]
     },
     {
       id: 'appraisal', word: 'APPRAISAL', numeral: '1 LINE', role: 'a day, or catch up monthly',
@@ -1351,6 +1351,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
       else if (a === 'coach') location.href = 'coach.html';
+      else if (a === 'postw') location.href = 'coach.html#post';
       else if (a === 'record') location.href = 'record.html';
       else if (a === 'linkedin') window.open('https://www.linkedin.com/in/mahendrasingh75/', '_blank', 'noopener');
       else if (a === 'post1') window.open('https://lnkd.in/p/dGqzTYYh', '_blank', 'noopener');

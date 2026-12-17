@@ -142,10 +142,10 @@ body.wordscreen #wordmark{opacity:0}
   <div class="first-main">
     <p class="first-line">Good work isn&rsquo;t enough. The right people have to see it.</p>
     <div class="first-doors">
-      <a class="door" href="#" data-go="2"><em>01</em><b>I just graduated</b><span>CV, who to message, what to say</span></a>
-      <a class="door" href="#" data-go="3"><em>02</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
-      <a class="door" href="#" data-go="4"><em>03</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
-      <a class="door hot" href="#" data-go="1"><em>04 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
+      <a class="door hot" href="#" data-go="1"><em>01 &middot; start here</em><b>Grow on LinkedIn</b><span>What to post and comment</span></a>
+      <a class="door" href="#" data-go="2"><em>02</em><b>I just graduated</b><span>CV, who to message, what to say</span></a>
+      <a class="door" href="#" data-go="3"><em>03</em><b>I want to switch</b><span>Prove your work, reach the right person</span></a>
+      <a class="door" href="#" data-go="4"><em>04</em><b>Appraisal is coming</b><span>Your year, written down</span></a>
     </div>
     <p class="first-proof"><em><img class="first-me" src="me.jpg" alt="Mahendra Singh" width="36" height="36">Built by <a href="https://www.linkedin.com/in/mahendrasingh75/" target="_blank" rel="noopener">Mahendra Singh</a></em><i> &middot; </i><span><b>14k+</b> connections &middot; <a href="coach.html#proof"><b>2M+</b> impressions on LinkedIn</a></span></p>
     <a class="first-scroll" href="#" data-go="1"><span>See how it works</span><i aria-hidden="true">&darr;</i></a>
@@ -1132,7 +1132,7 @@ document.getElementById('first').addEventListener('click',function(e){
       meta: 'Pick where you are. Not sure? Start with LinkedIn.',
       tone: 'dark', shape: 'eye',
       right: [
-        { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: 'start here', act: 'go:1' }, { t: 'I just graduated', tag: '03', act: 'go:2' }, { t: 'I want to switch', tag: '05', act: 'go:3' }, { t: 'Appraisal is coming', tag: '06', act: 'go:4' }] }
+        { label: 'Pick where you are', links: [{ t: 'Grow on LinkedIn', tag: '01 · start here', act: 'go:1' }, { t: 'I just graduated', tag: '02', act: 'go:2' }, { t: 'I want to switch', tag: '03', act: 'go:3' }, { t: 'Appraisal is coming', tag: '04', act: 'go:4' }] }
       ],
       pills: [{ t: 'your work', x: 21, y: 33, d: 'What you did, in your own words.' }, { t: 'the right people', x: 78, y: 29, hot: 1, d: 'A hiring manager, your own manager, people in your field.' }, { t: 'a reply', x: 81, y: 45, d: 'What every message here is written to get.', act: 'go:2', go: 'See how' }, { t: 'one comment', x: 17, y: 49, d: 'The easiest way to start on LinkedIn.', act: 'go:1', go: 'Open LinkedIn' }]
     },
@@ -1189,7 +1189,7 @@ document.getElementById('first').addEventListener('click',function(e){
       lead: 'Why not just use ChatGPT? It does not know you.',
       work: 'A free AI tool starts from zero every time, so you get the same comment as everyone else. Noticed asks once what you have done, uses only your facts, and keeps a record of all of it. You still send and post everything yourself, and your record stays private.',
       meta: 'We never log in to your LinkedIn.',
-      tone: 'dark', shape: 'lock',
+      tone: 'dark', shape: 'print',
       right: [
         { label: 'What is different', items: ['It knows your work, asked once', 'No prompt to write', 'It never invents a fact about you', 'No promise of a job, a referral or a reply'] },
         { label: 'Try it', links: [{ t: 'Comment or post', tag: 'free', act: 'coach' }] }
@@ -1535,12 +1535,26 @@ document.getElementById('first').addEventListener('click',function(e){
           p.push(line([-1, 0.63, 0.14], [1, 0.63, 0.14], 1.2), line([-1, 0.63, -0.14], [1, 0.63, -0.14], 0.8));
           return p;
         },
-        /* you stay in control: a padlock */
-        lock: function () {
-          return [box(-0.55, 0, -0.22, 0.55, 0.8, 0.22, 6), frame(-0.55, 0, 0.55, 0.8, 0.22, 2), frame(-0.55, 0, 0.55, 0.8, -0.22, 1.2),
-            arc(0, -0.3, 0.05, 0.36, PI, 2 * PI, 1.6), arc(0, -0.3, -0.05, 0.36, PI, 2 * PI, 1.6),
-            line([-0.36, -0.3, 0], [-0.36, 0, 0], 0.7), line([0.36, -0.3, 0], [0.36, 0, 0], 0.7),
-            disc(0, 0.32, 0.24, 0.09, 0.9, 1), line([0, 0.36, 0.24], [0, 0.58, 0.24], 0.7, 1)];
+        /* written from your facts only: a fingerprint */
+        print: function () {
+          var p = [], cy = -0.12;
+          function bulge(x, y) { return 0.34 * Math.sqrt(Math.max(0, 1 - x * x - (y - 0.1) * (y - 0.1) * 0.8)); }
+          function ridge(r, l0, l1, w, h) {
+            var top = PI * r, P = l0 + top + l1;
+            return { w: w, h: h, f: function (u) {
+              var d = u * P, x, y;
+              if (d < l0) { x = -r; y = cy + l0 - d; }
+              else if (d < l0 + top) { var q = PI + (d - l0) / r; x = r * Math.cos(q); y = cy + r * 1.1 * Math.sin(q); }
+              else { x = r; y = cy + (d - l0 - top); }
+              return [x, y, bulge(x, y)];
+            } };
+          }
+          for (var k = 0; k < 7; k++) {
+            var r = 0.13 + k * 0.125;
+            p.push(ridge(r, 0.38 + 0.5 * rnd(k, 3), 0.3 + 0.55 * rnd(k, 7), 0.9 + r * 2.6, k === 3 ? 1 : 0));
+          }
+          p.push({ w: 0.5, f: function (u) { var y = cy + u * 0.6; return [0, y, bulge(0, y)]; } });
+          return p;
         },
         /* free to start: a coin with the rupee sign */
         coin: function () {
@@ -1730,7 +1744,7 @@ body.home.wordscreen.first-ready.peek-on:not(.hero-pushed):not(.peek-off) .peek{
   filter:drop-shadow(2px 0 0 #ece9e3) drop-shadow(-2px 0 0 #ece9e3) drop-shadow(0 2px 0 #ece9e3) drop-shadow(0 -2px 0 #ece9e3) drop-shadow(0 16px 30px rgba(0,0,0,.6))}
 .peek-a:hover .peek-fig,.peek-a:focus-visible .peek-fig{translate:-22px 0;animation-play-state:paused}
 @keyframes peeklean{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(-16deg)}}
-.peek-say{position:relative;z-index:2;margin:0 -14px 92px 0;max-width:172px;padding:10px 14px;border-radius:16px 16px 4px 16px;
+.peek-say{position:relative;z-index:2;margin:0 -14px 78px 0;max-width:172px;padding:10px 14px;border-radius:16px 16px 4px 16px;
   background:#c8f53c;color:#0b0b0c;font:600 14px/1.3 var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.4)}
 .peek-say b{display:block;margin-top:3px;font:500 11.5px var(--mono);opacity:.7}
 .peek-x{position:absolute;right:8px;top:-14px;z-index:3;width:24px;height:24px;padding:0;border:0;border-radius:50%;

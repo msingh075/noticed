@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>noticed. work sample</title>
+<meta name="description" content="Write one short, real task in 10 minutes. Get honest feedback and a link you can send as proof of your work.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noticed.">
+<meta property="og:title" content="A work sample, written on noticed.">
+<meta property="og:description" content="One short, real task, in the candidate's own words. Read it in a minute.">
+<meta property="og:url" content="https://msingh075.github.io/noticed/sample.html">
+<meta property="og:image" content="https://msingh075.github.io/noticed/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--c-line:#ff4a1c;--c-card:#121213;--c-hair:rgba(236,233,227,.14);--c-hair2:rgba(236,233,227,.07);--c-dim:rgba(236,233,227,.6);--c-dim2:rgba(236,233,227,.4);--c-good:#7cc27f;--c-warn:#e0b056}
+html{background:#0b0b0c}
+body{margin:0;background:#0b0b0c;color:#ece9e3;font-family:'Archivo',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:auto;height:auto}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--c-hair2);position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.home{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.home b{color:var(--c-line)}
+.count{font-size:12px;color:var(--c-dim)}
+.count b{color:#ece9e3;font-weight:500}
+.mast{padding:34px 0 6px}
+.mast h1{margin:0;font-size:clamp(26px,5.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:18ch}
+.mast h1 em{font-style:normal;color:var(--c-line)}
+.mast p{margin:14px 0 0;max-width:54ch;color:var(--c-dim);font-size:15px}
+.step{margin:22px 0;padding:20px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card)}
+.step[hidden]{display:none}
+.step h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.step h2 span{color:var(--c-line);font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;margin-right:8px}
+.hint{margin:0 0 14px;color:var(--c-dim);font:400 14px/1.5 'Archivo',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+label{display:block;font-size:13px;color:var(--c-dim);margin:14px 0 6px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:1px solid var(--c-hair);border-radius:8px;padding:12px;font:400 15px/1.5 'Archivo',system-ui,sans-serif}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--c-line);outline-offset:1px;border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:500 14px 'Archivo',system-ui,sans-serif;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--c-hair);background:transparent;color:#ece9e3}
+button.go{background:var(--c-line);border-color:var(--c-line);color:#0b0b0c}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid}
+.badge.yes{color:var(--c-good);border-color:var(--c-good)}
+.badge.maybe{color:var(--c-warn);border-color:var(--c-warn)}
+.badge.no{color:var(--c-line);border-color:var(--c-line)}
+.kind{font-size:13px;color:var(--c-dim)}
+ul.why{margin:0;padding:0;list-style:none}
+ul.why li{padding:7px 0 7px 22px;position:relative;font-size:14.5px;border-top:1px solid var(--c-hair2)}
+ul.why li:first-child{border-top:0}
+ul.why li::before{content:'';position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c-dim2)}
+ul.why li.ok::before{background:var(--c-good)}
+ul.why li.fix::before{background:var(--c-line)}
+ul.why li.tip::before{background:var(--c-warn)}
+.angles{display:grid;gap:8px;margin-top:6px}
+.angle{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--c-hair);border-radius:8px;cursor:pointer;font-size:15px}
+.angle input{margin-top:4px;accent-color:var(--c-line)}
+.angle:has(input:checked){border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.quote{margin:10px 0 0;padding:10px 12px;border-left:2px solid var(--c-line);color:var(--c-dim);font-size:14px}
+.meter{display:flex;justify-content:space-between;font-size:12px;color:var(--c-dim);margin-top:6px}
+.state{font-weight:600}
+.state.ready{color:var(--c-good)}.state.almost{color:var(--c-warn)}.state.notyet{color:var(--c-line)}
+.done{margin-top:12px;font-size:14px;color:var(--c-good)}
+.why{margin:34px 0 6px}
+.why h2{font-size:19px;margin:0 0 6px;font-weight:700}
+.why ul{margin:0;padding:0;list-style:none}
+.why li{padding:10px 0;border-top:1px solid var(--c-hair2);font-size:14.5px;color:var(--c-dim)}
+.why li:first-child{border-top:0}
+.why li b{color:#ece9e3;font-weight:600}
+.proof{margin:34px 0 10px}
+.proof h2{font-size:19px;margin:0 0 4px;font-weight:700}
+.posts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.post{display:block;padding:16px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card);text-decoration:none}
+.post:hover{border-color:var(--c-line)}
+.post p{margin:0 0 12px;font-size:15px}
+.post .n{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--c-dim)}
+.post .n b{color:#ece9e3;font-weight:500}
+.post .n b.big{color:var(--c-line)}
+.foot{margin:30px 0 50px;padding-top:18px;border-top:1px solid var(--c-hair2);font-size:13px;color:var(--c-dim)}
+.foot a{color:#ece9e3}
+
+.tabs{display:flex;gap:8px;margin:22px 0 0}
+.tab{flex:1;padding:12px;font-size:15px;font-weight:600}
+.tab[aria-selected="true"]{background:#ece9e3;color:#0b0b0c;border-color:#ece9e3}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 0;padding:12px 16px;border:1px solid var(--c-hair);border-radius:10px;font-size:14px;color:var(--c-dim)}
+.who b{color:#ece9e3;font-weight:500}
+.who[hidden],.msg[hidden]{display:none}
+.who button{padding:6px 12px;font-size:13px}
+select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:1px solid var(--c-hair);border-radius:8px;padding:12px;font:400 15px 'Archivo',system-ui,sans-serif}
+.tones{display:flex;gap:8px;flex-wrap:wrap}
+.tones label{margin:0;display:flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid var(--c-hair);border-radius:999px;font-size:14px;color:#ece9e3;cursor:pointer}
+.tones input{accent-color:var(--c-line)}
+.out{margin-top:16px;display:grid;gap:12px}
+.draft{border:1px solid var(--c-hair);border-radius:10px;padding:14px;background:#0b0b0c}
+.draft .lab{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--c-dim);margin-bottom:8px}
+.draft textarea{min-height:0;border:0;padding:0;background:transparent;resize:none;overflow:hidden}
+.draft textarea:focus{outline:0}
+.draft .row{margin-top:10px}
+.draft button{padding:8px 14px}
+.hooks{display:grid;gap:8px;margin-bottom:12px}
+.hook{text-align:left;font-weight:400;font-size:14.5px;line-height:1.4}
+.hook[aria-pressed="true"]{border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.msg{margin:14px 0 0;font-size:14px;color:var(--c-warn)}
+.msg.ok{color:var(--c-good)}
+.busy{opacity:.6;pointer-events:none}
+
+.tasks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:8px}
+.task{text-align:left;padding:14px;font-weight:400;line-height:1.4}
+.task b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.task span{font-size:13px;color:var(--c-dim)}
+.task[aria-pressed="true"]{border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.brief{margin:6px 0 0;padding:12px 14px;border-left:2px solid var(--c-line);background:#0b0b0c;font-size:14.5px}
+.fb h3{font-size:14px;margin:16px 0 4px}
+.fb ul{margin:0;padding-left:18px;font-size:14.5px;color:var(--c-dim)}
+.fb li{margin:4px 0}
+.paper{background:#f5f3ee;color:#141413;border-radius:10px;padding:22px;margin:22px 0}
+.paper h2{margin:0 0 2px;font-size:20px}
+.paper .by{font-size:13px;color:#5e5d59;margin:0 0 16px}
+.paper .lab{font-size:12px;color:#5e5d59;margin:16px 0 4px;font-family:'JetBrains Mono',monospace}
+.paper .q{font-size:14.5px;color:#3d3d3a;margin:0}
+.paper .a{font-size:16px;white-space:pre-wrap;margin:0;line-height:1.55}
+.paper .fine{font-size:12.5px;color:#5e5d59;margin:18px 0 0;padding-top:12px;border-top:1px solid #dcd9cd}
+.linkbox{width:100%;box-sizing:border-box;font:400 13px 'JetBrains Mono',monospace}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="home" href="./">noticed<b>.</b></a>
+  <span style="display:flex;gap:16px;align-items:center"><a class="count mono" href="record.html">My record</a></span>
+</div></header>
+
+<main class="wrap">
+  <div id="view" hidden>
+    <article class="paper">
+      <h2 id="vTitle"></h2>
+      <p class="by" id="vBy"></p>
+      <p class="lab">THE TASK</p>
+      <p class="q" id="vTask"></p>
+      <p class="lab">WHAT THEY WROTE</p>
+      <p class="a" id="vAns"></p>
+      <p class="fine">Written on noticed. The task is fixed and the same for everyone. The answer is the candidate's own words. It was typed by them, not written by AI on this page. noticed. does not verify who wrote it.</p>
+    </article>
+    <p class="hint">Want one of your own? <a href="sample.html" id="own">Write a work sample</a>. It takes about 10 minutes.</p>
+  </div>
+
+  <div id="make">
+  <section class="mast">
+    <h1>Do not say you can. <em>Show it.</em></h1>
+    <p>One short, real task. You write it yourself in about 10 minutes, get honest feedback, and get a link you can put in your message as proof of your work.</p>
+  </section>
+
+  <section class="step">
+    <h2><span>1</span>Pick a task</h2>
+    <div class="tasks" id="tasks"></div>
+  </section>
+
+  <section class="step" id="s2" hidden>
+    <h2><span>2</span>Write it yourself</h2>
+    <p class="brief" id="brief"></p>
+    <label for="ans">Your answer</label>
+    <textarea id="ans" maxlength="1500" placeholder="Type it here, in your own words."></textarea>
+    <div class="meter"><span id="wc">0 words</span><span id="lim"></span></div>
+    <div class="row">
+      <button class="go" id="check">Check my answer</button>
+      <button id="skip">Skip the check</button>
+    </div>
+    <p class="hint" style="margin:10px 0 0">The check tells you what works and what to fix. It does not rewrite it. This has to be your work.</p>
+    <p class="msg" id="msg" hidden></p>
+    <div class="fb" id="fb" hidden></div>
+  </section>
+
+  <section class="step" id="s3" hidden>
+    <h2><span>3</span>Get your link</h2>
+    <label for="who">Your first name</label>
+    <input type="text" id="who" maxlength="40" placeholder="Aditi">
+    <div class="row"><button class="go" id="mk">Make my link</button></div>
+    <div id="got" hidden>
+      <label for="link">Your link</label>
+      <input class="linkbox" type="text" id="link" readonly>
+      <div class="row">
+        <button class="go" id="cp">Copy the link</button>
+        <a id="open" target="_blank" rel="noopener" style="font-size:14px">See how it looks</a>
+        <button id="tokit">Use it as proof in my job kit</button>
+      </div>
+      <p class="done" id="done" hidden>Done.</p>
+      <p class="hint" style="margin:12px 0 0">Anyone with the link can read your sample. Nothing is uploaded: the text travels inside the link itself. If you change your answer, make a new link.</p>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>Why a sample and not a score?</h2>
+    <ul>
+      <li><b>A hiring manager can read it in a minute.</b> A score from a site they do not know tells them little.</li>
+      <li><b>It is the job itself.</b> A cold email, a call opener, a reply to a customer. This is what you would do on day one.</li>
+      <li><b>It is yours.</b> The check gives feedback only. It never writes the answer for you.</li>
+    </ul>
+  </section>
+  </div>
+
+  <footer class="foot">
+    <p><a href="kit.html">Job kit</a> &nbsp;&middot;&nbsp; <a href="./#/test">Work test</a> &nbsp;&middot;&nbsp; <a href="record.html">My record</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'noticed.samples.v1';
+  var API = 'https://noticed-ai.hellomahendrasingh07.workers.dev/';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var TASKS = [
+    { id: 'email', name: 'Cold email', kind: 'Sales', max: 90,
+      brief: 'You sell BillEase, a billing app for small clinics. Write a cold email, under 90 words, to Dr. Rao, who owns a dental clinic in Pune with 3 doctors. The clinic still writes bills by hand, and patients wait about 10 minutes at the counter. Your goal is a 10 minute call, not a sale.' },
+    { id: 'opener', name: 'Call opener', kind: 'Sales', max: 70,
+      brief: 'You are calling Mr. Shah, who runs a 20 person logistics company in Ahmedabad. You sell a tool that tracks delivery vehicles on a phone. He did not ask for this call. Write what you say in the first 20 seconds, under 70 words, so that he does not hang up and agrees to one question.' },
+    { id: 'objection', name: 'Reply to "send me an email"', kind: 'Sales', max: 60,
+      brief: 'On a cold call, the prospect says: "I am busy, just send me an email." You know most of these emails are never read. Write what you say next, under 60 words, to keep the call alive for 30 more seconds without being pushy.' },
+    { id: 'complaint', name: 'Reply to an angry customer', kind: 'Support', max: 110,
+      brief: 'A customer writes: "I paid for the yearly plan 3 days ago and my account still shows Free. I have mailed twice. This is cheating." The payment did go through, and the plan was not switched on because of a fault on your side. Write your reply, under 110 words.' }
+  ];
+  function taskOf(id) { return TASKS.filter(function (t) { return t.id === id; })[0]; }
+  var words = function (s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; };
+  function tidy(s) { return String(s || '').replace(/\s*[\u2014\u2013]\s*/g, ', '); }
+  function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+  function day(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }); }
+
+  window.addEventListener('hashchange', function () { if (/[#&]s=/.test(location.hash)) location.reload(); });
+  /* ---- reading a shared link ---- */
+  var m = /[#&]s=([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (m) {
+    try {
+      var got = JSON.parse(b64d(m[1])), tk = taskOf(got.t);
+      if (!tk || !got.a) throw new Error('bad');
+      $('vTitle').textContent = 'Work sample: ' + tk.name.toLowerCase().replace(/^reply/, 'reply');
+      $('vBy').textContent = 'By ' + (String(got.n || 'a candidate').slice(0, 40)) + (got.d ? ' · written on ' + day(got.d) : '') + ' · ' + words(got.a) + ' words';
+      $('vTask').textContent = tk.brief;
+      $('vAns').textContent = String(got.a).slice(0, 1500);
+      $('view').hidden = false; $('make').hidden = true;
+      return;
+    } catch (e) { /* a broken link falls through to the normal page */ }
+  }
+
+  /* ---- writing one ---- */
+  var store = { v: 1, cid: '', name: '', draft: {}, made: [] };
+  try { var st = JSON.parse(localStorage.getItem(KEY) || 'null'); if (st && st.v === 1) store = Object.assign(store, st); } catch (e) {}
+  if (!store.draft || typeof store.draft !== 'object') store.draft = {};
+  if (!Array.isArray(store.made)) store.made = [];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  var saveT = null; function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 250); }
+  function note(text, ok) { var el = $('msg'); el.hidden = !text; el.textContent = text || ''; el.className = 'msg' + (ok ? ' ok' : ''); }
+  var cur = null;
+
+  $('tasks').innerHTML = TASKS.map(function (t) {
+    return '<button class="task" type="button" data-t="' + t.id + '" aria-pressed="false"><b>' + esc(t.name) + '</b><span>' + esc(t.kind) + ' · under ' + t.max + ' words</span></button>';
+  }).join('');
+  if (!store.name) {
+    try { var kit = JSON.parse(localStorage.getItem('noticed.kit.v3') || 'null'); if (kit && kit.me && kit.me.name) store.name = String(kit.me.name).split(/\s+/)[0]; } catch (e) {}
+  }
+  $('who').value = store.name || '';
+
+  function count() {
+    var n = words($('ans').value);
+    $('wc').textContent = n + ' words';
+    $('wc').style.color = cur && n > cur.max ? '#ff8a6a' : '';
+  }
+  function pick(id) {
+    cur = taskOf(id); if (!cur) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.task'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === id)); });
+    $('brief').textContent = cur.brief;
+    $('lim').textContent = 'keep it under ' + cur.max;
+    $('ans').value = store.draft[id] || '';
+    $('s2').hidden = false; $('s3').hidden = true; $('fb').hidden = true; $('got').hidden = true; note('');
+    count();
+    $('s2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('tasks').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (b) pick(b.getAttribute('data-t')); });
+  $('ans').addEventListener('input', function () { if (!cur) return; store.draft[cur.id] = this.value; count(); $('got').hidden = true; saveSoon(); });
+  $('ans').addEventListener('paste', function () { note('Pasted text is fine if you wrote it. If an AI wrote it, a hiring manager can usually tell.'); });
+
+  function ready() {
+    var n = words($('ans').value);
+    if (n < 15) { note('Write a little more first. This one needs at least 15 words.'); return false; }
+    if (n > cur.max + 15) { note('That is ' + n + ' words. The task asks for under ' + cur.max + '. Cut it, then try again.'); return false; }
+    return true;
+  }
+  $('skip').addEventListener('click', function () { if (!cur || !ready()) return; note(''); $('s3').hidden = false; $('s3').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('check').addEventListener('click', function () {
+    if (!cur || !ready()) return;
+    var btn = this, label = btn.textContent; btn.textContent = 'Reading...'; btn.disabled = true; note('');
+    if (!store.cid) { store.cid = 's' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); save(); }
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'sample', text: $('ans').value, cid: store.cid, ctx: { task: cur.brief } }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var er = new Error(d.error || 'error'); er.code = d.error; throw er; } return d; }); })
+      .then(function (d) {
+        var head = d.ready === 'yes' ? 'This is ready to send as proof.' : d.ready === 'almost' ? 'Almost there. Fix these, then it is ready.' : 'Not ready yet. Fix these first.';
+        $('fb').innerHTML = '<h3>' + esc(head) + '</h3>' +
+          (d.good && d.good.length ? '<h3>What works</h3><ul>' + d.good.map(function (x) { return '<li>' + esc(tidy(x)) + '</li>'; }).join('') + '</ul>' : '') +
+          (d.fix && d.fix.length ? '<h3>What to fix</h3><ul>' + d.fix.map(function (x) { return '<li>' + esc(tidy(x)) + '</li>'; }).join('') + '</ul>' : '');
+        $('fb').hidden = false; $('s3').hidden = false;
+        note('Change your answer above if you want, and check again. Or get your link below.', true);
+      })
+      .catch(function (e) { note(e && e.code === 'limit' ? 'That is the limit for checks today. You can still get your link.' : 'The check is busy right now. You can still get your link.'); $('s3').hidden = false; })
+      .then(function () { btn.textContent = label; btn.disabled = false; });
+  });
+
+  var lastLink = '';
+  $('mk').addEventListener('click', function () {
+    if (!cur || !ready()) return;
+    var name = $('who').value.trim().split(/\s+/)[0] || '';
+    if (!name) { $('who').focus(); return; }
+    store.name = name;
+    var when = new Date().toISOString().slice(0, 10);
+    lastLink = location.origin + location.pathname + '#s=' + b64e(JSON.stringify({ n: name, t: cur.id, a: tidy($('ans').value.trim()), d: when }));
+    $('link').value = lastLink; $('open').href = lastLink; $('got').hidden = false; $('done').hidden = true;
+    store.made.unshift({ t: cur.id, when: when, words: words($('ans').value), link: lastLink });
+    if (store.made.length > 30) store.made.length = 30;
+    save();
+  });
+  $('cp').addEventListener('click', function () {
+    function ok() { $('done').hidden = false; $('done').textContent = 'Link copied. Put it in your message as the proof line.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(lastLink).then(ok, function () { $('link').select(); document.execCommand('copy'); ok(); });
+    else { $('link').select(); document.execCommand('copy'); ok(); }
+  });
+  $('tokit').addEventListener('click', function () {
+    try {
+      var kit = JSON.parse(localStorage.getItem('noticed.kit.v3') || 'null');
+      if (!kit || kit.v !== 3) kit = { v: 3, me: {}, skills: [], projects: [], interns: [], job: { company: '', role: '', jd: '', url: '', musts: [], nices: [], parsed: false, have: {} }, people: [], msgs: {}, follow: {}, history: [], step: 'job' };
+      if (!Array.isArray(kit.projects)) kit.projects = [];
+      var nm = 'a work sample: ' + cur.name.toLowerCase();
+      kit.projects = kit.projects.filter(function (p) { return p.name !== nm; });
+      kit.projects.unshift({ id: 'i' + Math.random().toString(36).slice(2, 9), name: nm, link: lastLink, tags: cur.kind === 'Sales' ? 'Sales, Cold calling, Communication' : 'Customer support, Communication', bullets: 'Wrote ' + (cur.id === 'email' ? 'a cold email' : cur.id === 'opener' ? 'a cold call opener' : cur.id === 'objection' ? 'a reply to a common sales objection' : 'a reply to an angry customer') + ' in ' + words($('ans').value) + ' words, on a fixed task' });
+      localStorage.setItem('noticed.kit.v3', JSON.stringify(kit));
+      $('done').hidden = false; $('done').innerHTML = 'Added to your job kit. Your next message will point at it. <a href="kit.html">Open the job kit</a>';
+    } catch (e) { $('done').hidden = false; $('done').textContent = 'Could not save it here. Copy the link and paste it into your message.'; }
+  });
+})();
+</script>
+</body>
+</html>

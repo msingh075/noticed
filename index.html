@@ -1158,14 +1158,14 @@ document.getElementById('first').addEventListener('click',function(e){
     {
       id: 'test', word: 'WORK TEST', numeral: '20 MIN', role: 'ten questions, entry level sales',
       lead: 'Show how you sell before anyone reads your CV.',
-      work: 'You open a cold call, write the follow up email, and answer objections. You get a score out of 100 and what to fix. You keep the result and choose who sees it.',
+      work: 'You open a cold call, write the follow up email, and answer objections. You get a score out of 100 and what to fix. The score is for you. To show someone, write one short work sample and send the link.',
       meta: 'Six choices, four written answers.',
       tone: 'light', shape: 'watch',
       right: [
-        { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'The bar is 70', 'Free, and you keep the result'] },
-        { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
+        { label: 'What it is', items: ['The work, not general aptitude', 'Your call opening and your email', 'A score for you, the bar is 70', 'A work sample link to send as proof'] },
+        { label: 'Take it', links: [{ t: 'Start the work test', tag: '20 min', act: 'test' }, { t: 'Write a work sample', tag: '10 min', act: 'sample' }, { t: 'See the hiring view', tag: 'sample', act: 'hiring' }] }
       ],
-      pills: [{ t: 'the call', x: 18, y: 31, d: 'You write how you would open a cold call.', act: 'test', go: 'Start the work test' }, { t: 'the email', x: 79, y: 30, hot: 1, d: 'You write the follow up email after the call.', act: 'test', go: 'Start the work test' }, { t: 'bar 70', x: 77, y: 46, d: 'Score 70 or more out of 100 to pass.', act: 'hiring', go: 'See the hiring view' }]
+      pills: [{ t: 'the call', x: 18, y: 31, d: 'You write how you would open a cold call.', act: 'test', go: 'Start the work test' }, { t: 'the email', x: 79, y: 30, hot: 1, d: 'You write the follow up email after the call.', act: 'test', go: 'Start the work test' }, { t: 'proof link', x: 77, y: 46, d: 'One short task in your own words, with a link you can put in your message.', act: 'sample', go: 'Write a work sample' }]
     },
     {
       id: 'switch', word: 'SWITCH', numeral: '2 YEARS', role: 'since your best work',
@@ -1352,6 +1352,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'kit') location.href = 'kit.html';
       else if (a === 'kitx') location.href = 'kit.html#switch';
       else if (a === 'review') location.href = 'appraisal.html';
+      else if (a === 'sample') location.href = 'sample.html';
       else if (a === 'coach') location.href = 'coach.html';
       else if (a === 'postw') location.href = 'coach.html#post';
       else if (a === 'record') location.href = 'record.html';

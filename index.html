@@ -1180,16 +1180,16 @@ document.getElementById('first').addEventListener('click',function(e){
       pills: [{ t: 'jan to dec', x: 19, y: 31, d: 'We ask what you did, month by month. It takes about 15 minutes.' }, { t: 'matched points', x: 79, y: 33, hot: 1, d: 'Your work, picked to match the role you want.' }, { t: 'the message', x: 76, y: 47, d: 'Written from your own work. You send it yourself.', act: 'go:6', go: 'Why us' }]
     },
     {
-      id: 'appraisal', word: 'APPRAISAL', numeral: '1 LINE', role: 'a day, or catch up monthly',
+      id: 'appraisal', word: 'APPRAISAL', numeral: '15 MIN', role: 'to rebuild your whole year',
       lead: 'You did the work. Do not forget it in March.',
-      work: 'Write one line a day. Or catch up once a month. Missed days are fine. At review time it becomes your self review, with the source under every line. You also get one page your manager can take into the room.',
+      work: 'Go month by month and write one rough line for each. Your self review is then written from your own notes and nothing else. Not appraisal time yet? Add one line a month and it is done before March.',
       meta: 'March is not a memory test.',
       tone: 'light', shape: 'bars',
       right: [
-        { label: 'What you get', items: ['One line a day, or a monthly catch up', 'A self review, with sources', 'One page for your manager', 'Your company never sees your record'] },
-        { label: 'Next', links: [{ t: 'Start your record', tag: 'free', act: 'start' }] }
+        { label: 'What you get', items: ['Your year, month by month', 'A self review from your own notes', 'Answers to your company form', 'Your company never sees your record'] },
+        { label: 'Try it', links: [{ t: 'Write my self review', tag: 'free', act: 'review' }] }
       ],
-      pills: [{ t: '27 nov', x: 18, y: 32, d: 'One line about what you did that day. That is an entry.' }, { t: 'source under it', x: 78, y: 30, hot: 1, d: 'Every line in your self review shows the entry it came from.' }, { t: 'for your manager', x: 77, y: 47, d: 'One page your manager can take into the appraisal room.' }]
+      pills: [{ t: 'one line a month', x: 18, y: 32, d: 'What did you finish that month? One rough line is enough.', act: 'review', go: 'Write my self review' }, { t: 'only your notes', x: 78, y: 30, hot: 1, d: 'The self review uses what you wrote and nothing else. No invented results.', act: 'review', go: 'Write my self review' }, { t: 'company form', x: 77, y: 47, d: 'Paste the questions from your company form and each one gets answered.', act: 'review', go: 'Write my self review' }]
     },
     {
       id: 'why', word: 'WHY US', numeral: 'NOT GENERIC', role: 'why not a free AI tool',
@@ -1350,6 +1350,7 @@ document.getElementById('first').addEventListener('click',function(e){
       else if (a === 'start') go(8);
       else if (a === 'top') go(0);
       else if (a === 'kit') location.href = 'kit.html';
+      else if (a === 'review') location.href = 'appraisal.html';
       else if (a === 'coach') location.href = 'coach.html';
       else if (a === 'postw') location.href = 'coach.html#post';
       else if (a === 'record') location.href = 'record.html';

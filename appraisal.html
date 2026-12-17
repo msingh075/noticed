@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>noticed. your self review</title>
+<meta name="description" content="Rebuild your year in 15 minutes. Answer month by month and get your appraisal self review written from your own notes.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noticed.">
+<meta property="og:title" content="Rebuild your year in 15 minutes.">
+<meta property="og:description" content="Answer month by month. Get your appraisal self review, written from your own notes and nothing else.">
+<meta property="og:url" content="https://msingh075.github.io/noticed/appraisal.html">
+<meta property="og:image" content="https://msingh075.github.io/noticed/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0c'/%3E%3Ctext x='16' y='23' font-family='Helvetica,Arial' font-size='20' font-weight='bold' fill='%23ece9e3' text-anchor='middle'%3En%3C/text%3E%3Crect x='10' y='26' width='12' height='2' fill='%23ff4a1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--c-line:#ff4a1c;--c-card:#121213;--c-hair:rgba(236,233,227,.14);--c-hair2:rgba(236,233,227,.07);--c-dim:rgba(236,233,227,.6);--c-dim2:rgba(236,233,227,.4);--c-good:#7cc27f;--c-warn:#e0b056}
+html{background:#0b0b0c}
+body{margin:0;background:#0b0b0c;color:#ece9e3;font-family:'Archivo',system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow:auto;height:auto}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{border-bottom:1px solid var(--c-hair2);position:sticky;top:0;z-index:30;background:rgba(11,11,12,.92);backdrop-filter:blur(8px)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.home{font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+.home b{color:var(--c-line)}
+.count{font-size:12px;color:var(--c-dim)}
+.count b{color:#ece9e3;font-weight:500}
+.mast{padding:34px 0 6px}
+.mast h1{margin:0;font-size:clamp(26px,5.2vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:800;max-width:18ch}
+.mast h1 em{font-style:normal;color:var(--c-line)}
+.mast p{margin:14px 0 0;max-width:54ch;color:var(--c-dim);font-size:15px}
+.step{margin:22px 0;padding:20px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card)}
+.step[hidden]{display:none}
+.step h2{margin:0 0 4px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.step h2 span{color:var(--c-line);font-family:'JetBrains Mono',monospace;font-weight:500;font-size:13px;margin-right:8px}
+.hint{margin:0 0 14px;color:var(--c-dim);font:400 14px/1.5 'Archivo',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+label{display:block;font-size:13px;color:var(--c-dim);margin:14px 0 6px}
+textarea,input[type=text]{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:1px solid var(--c-hair);border-radius:8px;padding:12px;font:400 15px/1.5 'Archivo',system-ui,sans-serif}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--c-line);outline-offset:1px;border-color:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+button{font:500 14px 'Archivo',system-ui,sans-serif;border-radius:8px;padding:10px 16px;cursor:pointer;border:1px solid var(--c-hair);background:transparent;color:#ece9e3}
+button.go{background:var(--c-line);border-color:var(--c-line);color:#0b0b0c}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid #ece9e3;outline-offset:2px}
+.verdict{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid}
+.badge.yes{color:var(--c-good);border-color:var(--c-good)}
+.badge.maybe{color:var(--c-warn);border-color:var(--c-warn)}
+.badge.no{color:var(--c-line);border-color:var(--c-line)}
+.kind{font-size:13px;color:var(--c-dim)}
+ul.why{margin:0;padding:0;list-style:none}
+ul.why li{padding:7px 0 7px 22px;position:relative;font-size:14.5px;border-top:1px solid var(--c-hair2)}
+ul.why li:first-child{border-top:0}
+ul.why li::before{content:'';position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--c-dim2)}
+ul.why li.ok::before{background:var(--c-good)}
+ul.why li.fix::before{background:var(--c-line)}
+ul.why li.tip::before{background:var(--c-warn)}
+.angles{display:grid;gap:8px;margin-top:6px}
+.angle{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--c-hair);border-radius:8px;cursor:pointer;font-size:15px}
+.angle input{margin-top:4px;accent-color:var(--c-line)}
+.angle:has(input:checked){border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.quote{margin:10px 0 0;padding:10px 12px;border-left:2px solid var(--c-line);color:var(--c-dim);font-size:14px}
+.meter{display:flex;justify-content:space-between;font-size:12px;color:var(--c-dim);margin-top:6px}
+.state{font-weight:600}
+.state.ready{color:var(--c-good)}.state.almost{color:var(--c-warn)}.state.notyet{color:var(--c-line)}
+.done{margin-top:12px;font-size:14px;color:var(--c-good)}
+.why{margin:34px 0 6px}
+.why h2{font-size:19px;margin:0 0 6px;font-weight:700}
+.why ul{margin:0;padding:0;list-style:none}
+.why li{padding:10px 0;border-top:1px solid var(--c-hair2);font-size:14.5px;color:var(--c-dim)}
+.why li:first-child{border-top:0}
+.why li b{color:#ece9e3;font-weight:600}
+.proof{margin:34px 0 10px}
+.proof h2{font-size:19px;margin:0 0 4px;font-weight:700}
+.posts{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:14px}
+.post{display:block;padding:16px;border:1px solid var(--c-hair);border-radius:10px;background:var(--c-card);text-decoration:none}
+.post:hover{border-color:var(--c-line)}
+.post p{margin:0 0 12px;font-size:15px}
+.post .n{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--c-dim)}
+.post .n b{color:#ece9e3;font-weight:500}
+.post .n b.big{color:var(--c-line)}
+.foot{margin:30px 0 50px;padding-top:18px;border-top:1px solid var(--c-hair2);font-size:13px;color:var(--c-dim)}
+.foot a{color:#ece9e3}
+
+.tabs{display:flex;gap:8px;margin:22px 0 0}
+.tab{flex:1;padding:12px;font-size:15px;font-weight:600}
+.tab[aria-selected="true"]{background:#ece9e3;color:#0b0b0c;border-color:#ece9e3}
+.who{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:18px 0 0;padding:12px 16px;border:1px solid var(--c-hair);border-radius:10px;font-size:14px;color:var(--c-dim)}
+.who b{color:#ece9e3;font-weight:500}
+.who[hidden],.msg[hidden]{display:none}
+.who button{padding:6px 12px;font-size:13px}
+select{width:100%;box-sizing:border-box;background:#0b0b0c;color:#ece9e3;border:1px solid var(--c-hair);border-radius:8px;padding:12px;font:400 15px 'Archivo',system-ui,sans-serif}
+.tones{display:flex;gap:8px;flex-wrap:wrap}
+.tones label{margin:0;display:flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid var(--c-hair);border-radius:999px;font-size:14px;color:#ece9e3;cursor:pointer}
+.tones input{accent-color:var(--c-line)}
+.out{margin-top:16px;display:grid;gap:12px}
+.draft{border:1px solid var(--c-hair);border-radius:10px;padding:14px;background:#0b0b0c}
+.draft .lab{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--c-dim);margin-bottom:8px}
+.draft textarea{min-height:0;border:0;padding:0;background:transparent;resize:none;overflow:hidden}
+.draft textarea:focus{outline:0}
+.draft .row{margin-top:10px}
+.draft button{padding:8px 14px}
+.hooks{display:grid;gap:8px;margin-bottom:12px}
+.hook{text-align:left;font-weight:400;font-size:14.5px;line-height:1.4}
+.hook[aria-pressed="true"]{border-color:var(--c-line);background:rgba(255,74,28,.08)}
+.msg{margin:14px 0 0;font-size:14px;color:var(--c-warn)}
+.msg.ok{color:var(--c-good)}
+.busy{opacity:.6;pointer-events:none}
+
+.months{display:grid;gap:10px;margin-top:6px}
+.mo{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start}
+.mo .m{font-size:13px;color:var(--c-dim);padding-top:12px}
+.mo.has .m{color:#ece9e3}
+.mo textarea{min-height:0;height:48px;resize:none;overflow:hidden}
+.mo.later{opacity:.35}
+.bar{height:6px;border-radius:999px;background:var(--c-hair2);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--c-line);width:0}
+#review{min-height:320px;white-space:pre-wrap}
+@media(max-width:520px){#saved{display:none}.mo{grid-template-columns:1fr;gap:2px}.mo .m{padding-top:6px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="home" href="./">noticed<b>.</b></a>
+  <span style="display:flex;gap:16px;align-items:center"><a class="count mono" href="record.html">My record</a><span class="count mono" id="saved">saved in this browser</span></span>
+</div></header>
+
+<main class="wrap">
+  <section class="mast">
+    <h1>Rebuild your year. <em>In 15 minutes.</em></h1>
+    <p>Appraisal time is not a memory test. Go month by month, write one rough line for each, and get your self review written from your own notes and nothing else.</p>
+  </section>
+
+  <section class="step">
+    <h2><span>1</span>You</h2>
+    <label for="role">Your role and team</label>
+    <input type="text" id="role" maxlength="160" placeholder="For example: inside sales rep, SMB team">
+    <label for="cycle">Your review year</label>
+    <select id="cycle">
+      <option value="apr">April to March</option>
+      <option value="jan">January to December</option>
+    </select>
+  </section>
+
+  <section class="step">
+    <h2><span>2</span>Month by month</h2>
+    <p class="hint">One rough line a month is enough. What did you finish? Any number? Who did it help? Skip a month if nothing comes. Stuck? Open your sent mail, calendar or chat for that month.</p>
+    <div class="bar"><i id="barI"></i></div>
+    <div class="meter"><span id="filled">0 of 12 months</span><span>saved as you type</span></div>
+    <div class="months" id="months"></div>
+    <div class="row">
+      <button id="sample">Fill a sample year</button>
+      <button id="remind">Remind me every month</button>
+    </div>
+    <p class="hint" style="margin:12px 0 0">Not appraisal time yet? Come back once a month and add one line. In March it is already done.</p>
+  </section>
+
+  <section class="step">
+    <h2><span>3</span>Your self review</h2>
+    <label for="questions">Your company's questions <span class="mono" style="opacity:.6">optional</span></label>
+    <p class="hint" style="margin:2px 0 6px">If your form has its own questions, paste them here and each one gets answered. Leave it empty for a standard self review.</p>
+    <textarea id="questions" maxlength="1200" style="min-height:70px" placeholder="For example: What were your key achievements? Where did you fall short? What are your goals for next year?"></textarea>
+    <div class="row">
+      <button class="go" id="go">Write my self review</button>
+    </div>
+    <p class="msg" id="msg" hidden></p>
+    <div id="out" hidden>
+      <textarea id="review" aria-label="Your self review, you can edit it"></textarea>
+      <p class="hint" style="margin:8px 0 0">Read every line. Fill anything in [square brackets]. If a line says more than what happened, cut it. Your manager will ask.</p>
+      <div class="row">
+        <button class="go" id="copy">Copy my self review</button>
+        <span class="done" id="done" hidden style="margin:0">Copied.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <h2>Why this and not a chat tool?</h2>
+    <ul>
+      <li><b>It asks, month by month.</b> A blank chat box does not help you remember July.</li>
+      <li><b>Only your notes.</b> It is told never to add a result or a number you did not write.</li>
+      <li><b>It stays.</b> Your months are saved here, so next year you start with the list, not a blank page.</li>
+      <li><b>Your company never sees it.</b> No account, no login. Only the text is sent to our AI writer when you press the button, and it is not stored there.</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p><a href="coach.html">Comment and post</a> &nbsp;&middot;&nbsp; <a href="kit.html">Job kit</a> &nbsp;&middot;&nbsp; <a href="record.html">My record</a> &nbsp;&middot;&nbsp; <a href="./">Back to noticed</a></p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'noticed.review.v1';
+  var API = 'https://noticed-ai.hellomahendrasingh07.workers.dev/';
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var store = { v: 1, role: '', cycle: 'apr', months: {}, questions: '', review: '', when: '', cid: '' };
+  try { var got = JSON.parse(localStorage.getItem(KEY) || 'null'); if (got && got.v === 1) { store = Object.assign(store, got); if (!store.months || typeof store.months !== 'object') store.months = {}; } } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { $('saved').textContent = 'storage is off here'; } }
+  var saveT = null; function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 250); }
+  function note(text, ok) { var m = $('msg'); m.hidden = !text; m.textContent = text || ''; m.className = 'msg' + (ok ? ' ok' : ''); }
+  function tidy(s) { return String(s || '').replace(/\s*[\u2014\u2013]\s*/g, ', ').replace(/\*\*/g, ''); }
+
+  /* the 12 months of the review year that holds today */
+  function yearMonths() {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    var startM = store.cycle === 'jan' ? 0 : 3;
+    var startY = m >= startM ? y : y - 1;
+    var out = [];
+    for (var i = 0; i < 12; i++) {
+      var mm = (startM + i) % 12, yy = startY + Math.floor((startM + i) / 12);
+      out.push({ key: yy + '-' + (mm < 9 ? '0' : '') + (mm + 1), label: NAMES[mm] + ' ' + yy, later: yy > y || (yy === y && mm > m) });
+    }
+    return out;
+  }
+  function period() { var ms = yearMonths(); return ms[0].label + ' to ' + ms[11].label; }
+  function progress() {
+    var ms = yearMonths(), n = ms.filter(function (x) { return (store.months[x.key] || '').trim(); }).length;
+    $('filled').textContent = n + ' of 12 months';
+    $('barI').style.width = Math.round(n / 12 * 100) + '%';
+    return n;
+  }
+  function renderMonths() {
+    $('months').innerHTML = yearMonths().map(function (x) {
+      var v = store.months[x.key] || '';
+      return '<div class="mo' + (v.trim() ? ' has' : '') + (x.later && !v.trim() ? ' later' : '') + '"><label class="m mono" for="m-' + x.key + '" style="margin:0">' + esc(x.label) + '</label>' +
+        '<textarea id="m-' + x.key + '" data-m="' + x.key + '" maxlength="400" placeholder="' + (x.later ? 'Not here yet' : 'What did you finish? Any number?') + '">' + esc(v) + '</textarea></div>';
+    }).join('');
+    Array.prototype.forEach.call($('months').querySelectorAll('textarea'), grow);
+    progress();
+  }
+  function grow(t) { t.style.height = '48px'; if (t.scrollHeight > 50) t.style.height = (t.scrollHeight + 2) + 'px'; }
+  function notes() {
+    return yearMonths().map(function (x) { var v = (store.months[x.key] || '').trim(); return v ? x.label + ': ' + v : ''; }).filter(Boolean).join('\n');
+  }
+
+  /* start from what this browser already knows */
+  if (!store.role) {
+    try { var coach = JSON.parse(localStorage.getItem('noticed.coach.v1') || 'null'); if (coach && coach.profile && coach.profile.role) store.role = coach.profile.role; } catch (e) {}
+  }
+  $('role').value = store.role || '';
+  $('cycle').value = store.cycle === 'jan' ? 'jan' : 'apr';
+  $('questions').value = store.questions || '';
+  if (store.review) { $('out').hidden = false; $('review').value = store.review; }
+  renderMonths();
+
+  $('role').addEventListener('input', function () { store.role = this.value; saveSoon(); });
+  $('questions').addEventListener('input', function () { store.questions = this.value; saveSoon(); });
+  $('cycle').addEventListener('change', function () { store.cycle = this.value; save(); renderMonths(); });
+  $('review').addEventListener('input', function () { store.review = this.value; saveSoon(); });
+  $('months').addEventListener('input', function (e) {
+    var k = e.target.getAttribute && e.target.getAttribute('data-m'); if (!k) return;
+    store.months[k] = e.target.value; grow(e.target);
+    var row = e.target.parentNode; row.classList.toggle('has', !!e.target.value.trim()); row.classList.remove('later');
+    progress(); saveSoon();
+  });
+
+  $('sample').addEventListener('click', function () {
+    if (progress() && !window.confirm('This replaces what you typed for this year with a sample. Go ahead?')) return;
+    var S = ['Joined the SMB team, finished product training in 2 weeks.', 'Booked 14 meetings, target was 10.', '', 'Closed my first deal, 3.2 lakh. Wrote the objection sheet the team now uses.', '', 'Trained 2 new joiners on cold calling.', 'Missed quota, was on leave for 9 days.', 'Highest meetings in the team, 22.', '', 'Started handling renewals for 6 accounts.', '', ''];
+    yearMonths().forEach(function (x, i) { if (!x.later) store.months[x.key] = S[i] || ''; });
+    if (!store.role) { store.role = 'Inside sales rep, SMB team'; $('role').value = store.role; }
+    save(); renderMonths();
+  });
+
+  $('remind').addEventListener('click', function () {
+    var d = new Date(); d.setDate(28); if (d < new Date()) d.setMonth(d.getMonth() + 1);
+    var ymd = d.toISOString().slice(0, 10).replace(/-/g, ''), e = new Date(d.getTime() + 86400000).toISOString().slice(0, 10).replace(/-/g, '');
+    var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//noticed//review//EN', 'BEGIN:VEVENT', 'UID:r' + Date.now() + '@noticed',
+      'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z', 'DTSTART;VALUE=DATE:' + ymd, 'DTEND;VALUE=DATE:' + e,
+      'RRULE:FREQ=MONTHLY;BYMONTHDAY=28', 'SUMMARY:One line for this month, for your appraisal',
+      'DESCRIPTION:What did you finish this month? Add one line in noticed. It takes a minute.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    try {
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'monthly-line.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      note('Reminder saved. Open the file to add it to your calendar. It repeats on the 28th of every month.', true);
+    } catch (err) { note('Could not make the reminder here. Put a note on the 28th of every month.'); }
+  });
+
+  $('go').addEventListener('click', function () {
+    var text = notes(), btn = this;
+    if (!($('role').value || '').trim()) { note('Tell us your role first, in a few words.'); $('role').focus(); return; }
+    if (progress() < 3 || text.split(/\s+/).length < 20) { note('Fill at least 3 months first. Rough lines are fine.'); return; }
+    if (!store.cid) { store.cid = 'r' + Math.random().toString(36).slice(2, 12) + Date.now().toString(36); save(); }
+    var label = btn.textContent; btn.textContent = 'Writing...'; btn.disabled = true; note('');
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: 'review', text: text, cid: store.cid, ctx: { role: store.role, period: period(), questions: store.questions || '' } }) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) { var er = new Error(d.error || 'error'); er.code = d.error; throw er; } return d; }); })
+      .then(function (d) {
+        store.review = tidy(d.review); store.when = new Date().toISOString(); save();
+        $('out').hidden = false; $('review').value = store.review; $('done').hidden = true;
+        note('Written from your ' + progress() + ' months. Edit anything, then copy it.', true);
+        $('out').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      })
+      .catch(function (e) { note(e && e.code === 'limit' ? 'That is the limit for today. Your months are saved, so come back tomorrow.' : 'The writer is busy right now. Try again in a minute.'); })
+      .then(function () { btn.textContent = label; btn.disabled = false; });
+  });
+
+  $('copy').addEventListener('click', function () {
+    var text = tidy($('review').value);
+    function ok() { $('done').hidden = false; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, function () { $('review').select(); document.execCommand('copy'); ok(); });
+    else { $('review').select(); document.execCommand('copy'); ok(); }
+  });
+})();
+</script>
+</body>
+</html>

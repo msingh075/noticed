@@ -1602,7 +1602,7 @@ document.getElementById('first').addEventListener('click',function(e){
       }
       function build() {
         size();
-        N = narrow ? 1500 : 4600;
+        N = narrow ? 2400 : 4600;
         var r = points(want);
         tgt = r[0]; hot = r[1];
         cur = tgt.map(function (p) { return [p[0], p[1], p[2]]; });
@@ -1614,8 +1614,9 @@ document.getElementById('first').addEventListener('click',function(e){
         var r = points(name), i;
         tgt = r[0]; hot = r[1];
         /* the old object breaks up a little before the new one forms */
-        if (!reduce && !narrow) for (i = 0; i < N; i++) {
-          cur[i][0] += (rnd(i, 21) - 0.5) * 0.5; cur[i][1] += (rnd(i, 22) - 0.5) * 0.5; cur[i][2] += (rnd(i, 23) - 0.5) * 0.5;
+        var sp = narrow ? 0.8 : 0.5;
+        if (!reduce) for (i = 0; i < N; i++) {
+          cur[i][0] += (rnd(i, 21) - 0.5) * sp; cur[i][1] += (rnd(i, 22) - 0.5) * sp; cur[i][2] += (rnd(i, 23) - 0.5) * sp;
         }
       }
 
@@ -1627,15 +1628,15 @@ document.getElementById('first').addEventListener('click',function(e){
         var fol = 1 - Math.exp(-dt * 4);
         tilt += (tx - tilt) * fol; lean += (ty - lean) * fol;
         ctx.clearRect(0, 0, W, H);
-        var cx = W / 2, cy = narrow ? H * 0.2 : H * 0.47;
-        var R = narrow ? Math.min(W * 0.2, H * 0.11) : Math.min(W * 0.15, H * 0.28);
-        var rr = (reduce ? 0.35 : (narrow ? 0.38 * Math.sin(t * 0.3) : 0.55 * Math.sin(t * 0.45))) + lean;
+        var cx = W / 2, cy = narrow ? H * 0.195 : H * 0.47;
+        var R = narrow ? Math.min(W * 0.27, H * 0.125) : Math.min(W * 0.15, H * 0.28);
+        var rr = (reduce ? 0.35 : (narrow ? 0.6 * Math.sin(t * 0.5) : 0.55 * Math.sin(t * 0.45))) + lean;
         var tb = 0.16 + tilt;
         var f = 2.4, cosr = Math.cos(rr), sinr = Math.sin(rr), cost = Math.cos(tb), sint = Math.sin(tb);
-        var rad = narrow ? 60 : 110, rad2 = rad * rad, ease = reduce ? 1 : 1 - Math.exp(-dt * 5.5);
+        var rad = narrow ? 70 : 110, rad2 = rad * rad, ease = reduce ? 1 : 1 - Math.exp(-dt * (narrow ? 3.6 : 5.5));
         var i, pass, c, g;
         for (pass = 0; pass < 2; pass++) {
-          ctx.fillStyle = 'rgba(' + (pass ? acc : col) + ',' + (pass ? 0.95 : 0.62) + ')';
+          ctx.fillStyle = 'rgba(' + (pass ? acc : col) + ',' + (pass ? 0.95 : (narrow ? 0.86 : 0.62)) + ')';
           for (i = 0; i < N; i++) {
             if (hot[i] !== pass) continue;
             c = cur[i]; g = tgt[i];
@@ -1651,7 +1652,7 @@ document.getElementById('first').addEventListener('click',function(e){
               var d = Math.sqrt(d2) || 1, k = 1 - d / rad;
               sx += dx / d * k * k * 54; sy += dy / d * k * k * 54;
             }
-            var s = (narrow ? (pass ? 2.2 : 1.8) : (pass ? 1.7 : 1.25)) * sc;
+            var s = (narrow ? (pass ? 2.3 : 1.9) : (pass ? 1.7 : 1.25)) * sc;
             ctx.fillRect(sx, sy, s, s);
           }
         }
@@ -1668,13 +1669,14 @@ document.getElementById('first').addEventListener('click',function(e){
         rz = setTimeout(function () { rz = null; if (Math.abs(window.innerHeight - H) > 1) size(); }, 250);
       });
       window.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;   /* a finger scrolling is not a hover */
-        px = e.clientX; py = e.clientY;
+        px = e.clientX; py = e.clientY;          /* a finger parts the dots too */
+        if (e.pointerType !== 'mouse') return;   /* but only a mouse leans the object */
         tx = (e.clientY / window.innerHeight - 0.5) * 0.5;
         ty = (e.clientX / window.innerWidth - 0.5) * 0.9;
       }, { passive: true });
       document.addEventListener('pointerleave', function () { px = py = -9999; });
-      window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') { px = py = -9999; } }, { passive: true });
+      window.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') { px = e.clientX; py = e.clientY; } }, { passive: true });
+      ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function (e) { if (e.pointerType !== 'mouse') { px = py = -9999; } }, { passive: true }); });
       document.addEventListener('visibilitychange', function () {
         if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
         else if (!raf) { raf = requestAnimationFrame(draw); }
